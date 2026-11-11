@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "FlightControllerV2")(type "KiCad")(uri "/Users/isaac/Documents/Kicad Projects/vigilant-upgoer/PCB-files/Flight controller v2/FlightControllerV2.pretty")(options "")(descr ""))
+)

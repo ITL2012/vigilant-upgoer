@@ -1,0 +1,27 @@
+# --- agent / editor / tool backups -------------------------------------------------
+# These are pre-edit snapshots taken by agents, the KiCad MCP and VS Code's local
+# history.  Git history *is* the backup now, so keeping ~48 MB of duplicate snapshots
+# in the tree just makes every `git status` noisy.  The dated *.bak files this session
+# produced are covered here too.
+**/.agent-backups/
+**/.mcp-backups/
+**/.history/
+*.bak
+*.bak-*
+*.pre-*.kicad_*
+*.kicad_*.2[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-*.bak
+.v4_provisional.kicad_sch
+
+# --- macOS / KiCad cruft -----------------------------------------------------------
+.DS_Store
+._*
+*~Power board*.lck
+~*.lck
+*.lck
+
+# --- KiCad per-user state (regenerated, churny, no design content) -----------------
+*.kicad_prl
+
+# --- Python -----------------------------------------------------------------------
+__pycache__/
+*.py[cod]

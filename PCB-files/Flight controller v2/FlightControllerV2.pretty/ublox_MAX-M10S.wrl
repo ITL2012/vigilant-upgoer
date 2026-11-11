@@ -1,0 +1,14 @@
+#VRML V2.0 utf8
+# u-blox MAX-M10S module body - 9.7 x 10.1 x 2.5 mm ceramic LCC
+# (u-blox UBX-20053088, Fig. 29). Centred on X/Y, sitting on the PCB.
+# Licence: none required for a dimensional placeholder.
+
+DEF MAXM10S Transform {
+  translation 0 0 0.4921259842519685
+  children [
+    Shape {
+      appearance Appearance { material Material { diffuseColor 0.88 0.88 0.86 } }
+      geometry Box { size 3.8188976377952755 3.976377952755905 0.984251968503937 }
+    }
+  ]
+}
