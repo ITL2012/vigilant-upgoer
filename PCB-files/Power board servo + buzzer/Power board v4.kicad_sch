@@ -502,9 +502,8 @@
 			)
 			(embedded_fonts no)
 		)
-	(symbol "Transistor_FET:Q_PMOS_GDS"
+	(symbol "Transistor_FET:IRF7404"
 			(pin_names
-				(offset 0)
 				(hide yes)
 			)
 			(exclude_from_sim no)
@@ -523,7 +522,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "Q_PMOS_GDS"
+			(property "Value" "IRF7404"
 				(at 5.08 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -534,8 +533,21 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" ""
-				(at 5.08 2.54 0)
+			(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+				(at 5.08 -1.905 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+						(italic yes)
+					)
+					(justify left)
+				)
+			)
+			(property "Datasheet" "http://www.infineon.com/dgdl/irf7404.pdf?fileId=5546d462533600a4015355fa2b5b1b9e"
+				(at 5.08 -3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(hide yes)
@@ -543,9 +555,10 @@
 					(font
 						(size 1.27 1.27)
 					)
+					(justify left)
 				)
 			)
-			(property "Datasheet" ""
+			(property "Description" "-6.7A Id, -20V Vds, P-Channel HEXFET Power MOSFET, SO-8"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -556,7 +569,7 @@
 					)
 				)
 			)
-			(property "Description" "P-MOSFET transistor, gate/drain/source"
+			(property "ki_keywords" "P-Channel MOSFET"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -567,7 +580,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "transistor PMOS P-MOS P-MOSFET"
+			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -578,7 +591,7 @@
 					)
 				)
 			)
-			(symbol "Q_PMOS_GDS_0_1"
+			(symbol "IRF7404_0_1"
 				(polyline
 					(pts
 						(xy 0.254 1.905) (xy 0.254 -1.905)
@@ -722,7 +735,7 @@
 				)
 				(polyline
 					(pts
-						(xy 2.921 -0.381) (xy 3.683 -0.381)
+						(xy 2.794 -0.508) (xy 2.921 -0.381) (xy 3.683 -0.381) (xy 3.81 -0.254)
 					)
 					(stroke
 						(width 0)
@@ -745,11 +758,11 @@
 					)
 				)
 			)
-			(symbol "Q_PMOS_GDS_1_1"
-				(pin input line
-					(at -5.08 0 0)
+			(symbol "IRF7404_1_1"
+				(pin passive line
+					(at 2.54 -5.08 90)
 					(length 2.54)
-					(name "G"
+					(name "S"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -765,9 +778,10 @@
 					)
 				)
 				(pin passive line
-					(at 2.54 5.08 270)
+					(at 2.54 -5.08 90)
 					(length 2.54)
-					(name "D"
+					(hide yes)
+					(name "S"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -785,6 +799,7 @@
 				(pin passive line
 					(at 2.54 -5.08 90)
 					(length 2.54)
+					(hide yes)
 					(name "S"
 						(effects
 							(font
@@ -793,6 +808,99 @@
 						)
 					)
 					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "G"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(hide yes)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(hide yes)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 2.54 5.08 270)
+					(length 2.54)
+					(hide yes)
+					(name "D"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2509,7 +2617,7 @@
 			)
 			(embedded_fonts no)
 		)
-	(symbol "Transistor_BJT:Q_NPN_CBE"
+	(symbol "Transistor_BJT:Q_NPN_BEC"
 			(pin_names
 				(offset 0)
 				(hide yes)
@@ -2530,7 +2638,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "Q_NPN_CBE"
+			(property "Value" "Q_NPN_BEC"
 				(at 5.08 -1.27 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2563,7 +2671,7 @@
 					)
 				)
 			)
-			(property "Description" "NPN transistor, collector/base/emitter"
+			(property "Description" "NPN transistor, base/emitter/collector"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2585,7 +2693,7 @@
 					)
 				)
 			)
-			(property "Sim.Pins" "1=C 2=B 3=E"
+			(property "Sim.Pins" "1=B 2=E 3=C"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -2607,7 +2715,7 @@
 					)
 				)
 			)
-			(symbol "Q_NPN_CBE_0_1"
+			(symbol "Q_NPN_BEC_0_1"
 				(polyline
 					(pts
 						(xy -2.54 0) (xy 0.635 0)
@@ -2644,7 +2752,7 @@
 					)
 				)
 			)
-			(symbol "Q_NPN_CBE_1_1"
+			(symbol "Q_NPN_BEC_1_1"
 				(polyline
 					(pts
 						(xy 0.635 0.635) (xy 2.54 2.54)
@@ -2681,10 +2789,10 @@
 						(type outline)
 					)
 				)
-				(pin passive line
-					(at 2.54 5.08 270)
+				(pin input line
+					(at -5.08 0 0)
 					(length 2.54)
-					(name "C"
+					(name "B"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2699,10 +2807,10 @@
 						)
 					)
 				)
-				(pin input line
-					(at -5.08 0 0)
+				(pin passive line
+					(at 2.54 -5.08 90)
 					(length 2.54)
-					(name "B"
+					(name "E"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2718,9 +2826,9 @@
 					)
 				)
 				(pin passive line
-					(at 2.54 -5.08 90)
+					(at 2.54 5.08 270)
 					(length 2.54)
-					(name "E"
+					(name "C"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -4923,7 +5031,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "41a95fc5-9e33-4180-9f0e-1a31a2ed29c2")
+		(uuid "d75eca52-8a4f-415b-b8b4-e592054ed036")
 (property "Reference" "J1"
 					(at 58.4200 44.4500 0)
 					(show_name no)
@@ -4934,7 +5042,7 @@
 						)
 					)
 				)
-(property "Value" "LiPo 2S"
+(property "Value" "LiPo 2S (JST VH)"
 					(at 58.4200 44.4500 0)
 					(show_name no)
 					(do_not_autoplace no)
@@ -4944,7 +5052,7 @@
 						)
 					)
 				)
-(property "Footprint" "Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal"
+(property "Footprint" "Connector_JST:JST_VH_B2PS-VH_1x02_P3.96mm_Horizontal"
 					(at 58.4200 44.4500 0)
 					(hide yes)
 					(show_name no)
@@ -4967,10 +5075,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "3f527059-19ea-43bf-96a1-1bdb54e60bef")
+			(uuid "9a06c5cd-1110-4a02-9fa3-f09e5669f612")
 		)
 		(pin "2"
-			(uuid "59856b7a-f3a8-4d22-bf69-a02aaca609b0")
+			(uuid "fc951823-a712-4271-b81b-7808e10adde6")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -4991,7 +5099,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "80edaab3-358a-4d9c-82e9-4d566e9ae4b0")
+		(uuid "cb03576d-f9ad-41ce-83d9-bc8148bc8e48")
 (property "Reference" "F1"
 					(at 58.4200 59.6900 0)
 					(show_name no)
@@ -5035,10 +5143,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "89bddb75-48e5-46dc-972f-c81971bfd815")
+			(uuid "08e7c816-d70a-4f9c-b3e7-e328bd701a2b")
 		)
 		(pin "2"
-			(uuid "25335c2c-000c-4cee-9613-061f3d9ed3b5")
+			(uuid "412c05e4-91be-48eb-b5da-3031e108d0b7")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5059,7 +5167,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "efe03507-01d9-4613-863e-34562d5452d5")
+		(uuid "349f54d3-6975-4364-8bf6-139b6b3eb0b3")
 (property "Reference" "D1"
 					(at 58.4200 74.9300 0)
 					(show_name no)
@@ -5103,10 +5211,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "1331b26a-a705-4d40-ae7d-b2e96f4e3ca5")
+			(uuid "0335eac6-7110-4e33-9d19-fcf08e5c14a7")
 		)
 		(pin "2"
-			(uuid "b2b3309b-7879-4886-88be-4386d57cf279")
+			(uuid "958b2937-5e1e-432e-abcd-da5dee8f9e12")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5118,7 +5226,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_FET:Q_PMOS_GDS")
+		(lib_id "Transistor_FET:IRF7404")
 		(at 58.4200 90.1700 0)
 		(unit 1)
 		(body_style 1)
@@ -5127,7 +5235,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f9e95302-b123-40e6-9937-8c4e69c3539f")
+		(uuid "91749774-1cb6-4e81-8fb7-65f2137f88ec")
 (property "Reference" "Q1"
 					(at 58.4200 90.1700 0)
 					(show_name no)
@@ -5171,13 +5279,28 @@
 					)
 				)
 		(pin "1"
-			(uuid "e5794f06-f1cf-4549-a86e-78f560f89ef0")
+			(uuid "7fbafbda-f162-43b5-8146-a9d66e33660b")
 		)
 		(pin "2"
-			(uuid "266f79fe-aac7-403b-8c84-3ce8f49ab9db")
+			(uuid "71121567-90e7-4cef-85df-d78dd0fc0304")
 		)
 		(pin "3"
-			(uuid "4643b87a-0f5a-482d-9cfd-edc51121309e")
+			(uuid "d981f087-cd8f-4d47-9c7e-0c8d1290f205")
+		)
+		(pin "4"
+			(uuid "9c7c9f5b-9187-41c8-a000-02a383648598")
+		)
+		(pin "5"
+			(uuid "0b8e6cb0-c712-456c-8409-06ac33a1804c")
+		)
+		(pin "6"
+			(uuid "ee2cb2fa-d343-4d61-b872-9b8d5322c57c")
+		)
+		(pin "7"
+			(uuid "772033db-f560-4a49-81f7-733d7b8014eb")
+		)
+		(pin "8"
+			(uuid "62be3ba4-299d-4609-8ded-63155e782567")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5198,7 +5321,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5e48613a-1188-452e-a143-43f6e8090855")
+		(uuid "db2f24b7-f799-4e5c-97d8-b34d109f0860")
 (property "Reference" "R1"
 					(at 58.4200 105.4100 0)
 					(show_name no)
@@ -5242,10 +5365,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "b285bdf9-e371-47f0-ba13-d8048d178f56")
+			(uuid "fb7796cd-3b6c-4b5f-9376-5e5b8fa5b713")
 		)
 		(pin "2"
-			(uuid "61ed679e-8acf-4d1e-b9ed-8d2f01aa88de")
+			(uuid "689f9077-32f1-4133-a170-a550e0bb89ab")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5266,7 +5389,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6b40ccb8-a4fd-44da-852b-46f965820063")
+		(uuid "4096d030-1f12-4345-b389-dea1479858ba")
 (property "Reference" "C1"
 					(at 58.4200 120.6500 0)
 					(show_name no)
@@ -5310,10 +5433,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "9caaa9ba-c94e-4552-b783-a2a996b75672")
+			(uuid "1654e6d3-ac7d-41e1-99cf-1132c49004f9")
 		)
 		(pin "2"
-			(uuid "64a9ed37-ee76-4cb3-9d2c-62554868c8a2")
+			(uuid "19b571f4-5536-40c7-8f6f-952ae915d9b8")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5334,7 +5457,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "20f56a51-2a7a-41a7-8113-93adf693f850")
+		(uuid "e27f3f3d-9ce2-47f0-8a9e-0651bdc4a4da")
 (property "Reference" "C2"
 					(at 58.4200 135.8900 0)
 					(show_name no)
@@ -5378,10 +5501,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "88fb1a0d-c2d0-4288-a076-cb770095a3b2")
+			(uuid "9251c262-c6a4-44b4-aecb-ea5779a69cdc")
 		)
 		(pin "2"
-			(uuid "4310eff6-92ed-41e9-a1c0-a7c948aeb981")
+			(uuid "8c2dcc7f-4a5f-4d6d-bf7b-1a1224ba675c")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5402,7 +5525,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e85c4058-608e-44dc-ad0b-e1116f1d9c60")
+		(uuid "bcff2afd-1221-44e4-a059-cf827cf0aa6a")
 (property "Reference" "C3"
 					(at 58.4200 151.1300 0)
 					(show_name no)
@@ -5446,10 +5569,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "548011f9-cf6b-43b8-9468-c585e796c8fd")
+			(uuid "5393d86d-3412-4f13-a88d-f85cc8f76263")
 		)
 		(pin "2"
-			(uuid "65d3af9f-8101-4709-8718-ffe02e6d3f10")
+			(uuid "72e4eb9a-c394-4eab-bc04-a5795b090e41")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5470,7 +5593,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "adc1753f-7e49-4f40-a1c0-394ace768f8a")
+		(uuid "3ca45bc7-6afe-4795-a6a1-6b97e1984ba1")
 (property "Reference" "U1"
 					(at 149.8600 44.4500 0)
 					(show_name no)
@@ -5514,31 +5637,31 @@
 					)
 				)
 		(pin "1"
-			(uuid "618eeaf0-b134-4581-a147-1db43af6015a")
+			(uuid "3413a1c7-cd0b-4efd-9878-45f9cc6cbae3")
 		)
 		(pin "2"
-			(uuid "359b10cd-8a15-4c17-b8f0-4d7c9219b8b2")
+			(uuid "d8abb0f1-d0d4-4888-8baa-522befa6dc6f")
 		)
 		(pin "3"
-			(uuid "e350af07-9522-407e-a842-e3c5e4691851")
+			(uuid "09a631c1-326e-488f-aad1-1c3168d711c1")
 		)
 		(pin "4"
-			(uuid "22a3a453-f02d-4714-ad1d-6bddcc30df44")
+			(uuid "7f5485f2-9a85-4b8b-893b-af0a36027e7d")
 		)
 		(pin "5"
-			(uuid "42b64732-4548-4ac7-a1f8-59d0119c9c77")
+			(uuid "825ab689-7345-4e7e-a1e4-e8d31dcfce80")
 		)
 		(pin "6"
-			(uuid "7e9147fd-5ac2-4eef-841b-5fd37920d246")
+			(uuid "a04087fa-1f7f-4367-85a8-f5f923d80533")
 		)
 		(pin "7"
-			(uuid "56fea0cd-fe16-4f6e-ad52-c72422a0cb06")
+			(uuid "9393621a-1e3d-4c49-a1eb-373dacaa85d9")
 		)
 		(pin "8"
-			(uuid "db2130b7-cf40-48b0-8b06-0cae425baa9f")
+			(uuid "f1a63317-e384-4127-bdaf-963abec2065b")
 		)
 		(pin "9"
-			(uuid "158f0739-1fd1-467e-aa73-1baa268cfa8a")
+			(uuid "29ff31a7-6bfb-4c3b-bef9-3f3d5d3adf19")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5559,7 +5682,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "74b1b377-19c6-4d30-afdc-3411a5906260")
+		(uuid "3ac49df3-c7ab-4cb5-8c65-9e94192dbdaf")
 (property "Reference" "L1"
 					(at 149.8600 59.6900 0)
 					(show_name no)
@@ -5603,10 +5726,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "8b3bbcbb-3f26-45e0-945c-8726362bb8c9")
+			(uuid "b72c975b-a066-435a-bab0-f5494cde1256")
 		)
 		(pin "2"
-			(uuid "b8327fae-10c2-4612-aa44-cfc3754d64ee")
+			(uuid "df593620-12cd-471c-8448-6f083c4bf616")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5627,7 +5750,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ffafe4c7-cb46-45f0-a54c-dae94633f7a2")
+		(uuid "fa567775-7c04-4ca5-9817-1803215270e5")
 (property "Reference" "D2"
 					(at 149.8600 74.9300 0)
 					(show_name no)
@@ -5638,7 +5761,7 @@
 						)
 					)
 				)
-(property "Value" "SS310"
+(property "Value" "SS10P6"
 					(at 149.8600 74.9300 0)
 					(show_name no)
 					(do_not_autoplace no)
@@ -5648,7 +5771,7 @@
 						)
 					)
 				)
-(property "Footprint" "Diode_SMD:D_SMA"
+(property "Footprint" "Diode_SMD:D_SMC"
 					(at 149.8600 74.9300 0)
 					(hide yes)
 					(show_name no)
@@ -5671,10 +5794,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "4a9cc6a2-9a0e-43d7-867e-0ef0509e0548")
+			(uuid "279c1af2-3d45-4830-9377-177b223b87c8")
 		)
 		(pin "2"
-			(uuid "65656951-77a5-46c2-8a1d-938333b2ee5c")
+			(uuid "a956e70a-99b7-48ff-b8a2-3f75179243d0")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5695,7 +5818,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c485b388-58f3-43fb-b6c8-ae4215d362da")
+		(uuid "fb2d459d-51fd-4eb6-849e-74c8708f1a66")
 (property "Reference" "C4"
 					(at 149.8600 90.1700 0)
 					(show_name no)
@@ -5739,10 +5862,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "7e208133-a3ba-4a1d-8ed9-2e2deca626dd")
+			(uuid "a4c1fe45-2072-4105-832a-509a9c924e37")
 		)
 		(pin "2"
-			(uuid "7dbac13c-8d69-4e44-a0b0-dc7c41db4a9f")
+			(uuid "73af77f9-5b4d-4343-96e6-942aa9b42b0b")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5763,7 +5886,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ea810e93-9382-4e68-92b4-16fffd9b4b6a")
+		(uuid "9d6a1b39-5166-40f4-94c1-f23ffc70a601")
 (property "Reference" "R15"
 					(at 149.8600 105.4100 0)
 					(show_name no)
@@ -5807,10 +5930,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "ec1b1a76-8948-425f-b486-2e3f9dd37602")
+			(uuid "52f1e8e6-fcf2-45aa-af38-af25cfc8a460")
 		)
 		(pin "2"
-			(uuid "0d275668-0979-477c-9a44-7aaff61b653f")
+			(uuid "96243084-057a-4860-be77-7101c84bdfe9")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5831,7 +5954,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "341a2cc3-e198-4b70-8e5b-e1392b114448")
+		(uuid "18a6cc01-2dcb-495a-ae65-26c1daa1c3f7")
 (property "Reference" "C5"
 					(at 149.8600 120.6500 0)
 					(show_name no)
@@ -5875,10 +5998,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "63cdd867-01df-4273-91f5-d463cc1ab2d8")
+			(uuid "b17bd997-9cc1-4583-93cb-f88b85d1f946")
 		)
 		(pin "2"
-			(uuid "8f1e8672-ce10-4fb5-b1ea-7c460d07e72d")
+			(uuid "173e063d-43bb-4952-af2e-1ee6fbc86a9e")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5899,7 +6022,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "43d8a546-9e60-46f3-9e0b-bd4ec4ac3743")
+		(uuid "72fd36a8-6c40-4c3c-a3bd-5e505d01055f")
 (property "Reference" "C17"
 					(at 149.8600 135.8900 0)
 					(show_name no)
@@ -5943,10 +6066,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "5e5f978e-a478-4565-97af-74c18256df18")
+			(uuid "5929fcd0-ec60-4ab4-9474-924f02168f80")
 		)
 		(pin "2"
-			(uuid "baca8f92-114c-40d9-b75d-6e5b7fcdd40c")
+			(uuid "b86ce366-333a-4b10-8d88-48fadd90d5a4")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -5967,7 +6090,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "31790c3f-f84e-486b-bc18-68e3ab027500")
+		(uuid "974893bc-f75b-4a1c-9e7f-a07905581f07")
 (property "Reference" "R2"
 					(at 149.8600 151.1300 0)
 					(show_name no)
@@ -6011,10 +6134,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "dc115b59-4b4f-413b-894b-0644309567e4")
+			(uuid "7b44b53d-46b3-4d89-b7d4-d96084f761f5")
 		)
 		(pin "2"
-			(uuid "f47eb617-7130-4521-b7c6-adcf44f2739a")
+			(uuid "d4c9cd9f-653e-401a-8b81-1b9bb2c6090c")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6035,7 +6158,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e9c4e5b4-35e0-4d35-b046-b280936fede6")
+		(uuid "247f475e-1514-44fe-9806-b03772342f41")
 (property "Reference" "R16"
 					(at 149.8600 166.3700 0)
 					(show_name no)
@@ -6079,10 +6202,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "8ec8f0ea-e19f-4322-9c7a-e2ea83a29903")
+			(uuid "471d351e-a93b-4951-b1b3-eebcc1154398")
 		)
 		(pin "2"
-			(uuid "c6be26c6-7183-4d00-84fc-215ea26906c9")
+			(uuid "a639741a-7cee-469f-9dd6-4b03f168b6e6")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6103,7 +6226,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "4b6f2b22-6347-4ae2-98f3-2b86553ce421")
+		(uuid "ad5385fe-659f-425c-94d6-fb2df3186f55")
 (property "Reference" "R17"
 					(at 149.8600 181.6100 0)
 					(show_name no)
@@ -6147,10 +6270,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "26b2c3fa-1c4c-4fbb-8e1f-53bfb44980f8")
+			(uuid "88acfecd-36aa-4d39-8e9d-f2a0e26c7cbc")
 		)
 		(pin "2"
-			(uuid "f90a1b83-fe17-4ac9-acc5-f79ce243954a")
+			(uuid "67aaf501-83cd-422c-972e-27b791224d83")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6171,7 +6294,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "247fb168-c7a9-47d2-8eb9-4d11cbb419e0")
+		(uuid "b4be2acf-9d41-4f2f-a99e-55a90c61542f")
 (property "Reference" "R3"
 					(at 149.8600 196.8500 0)
 					(show_name no)
@@ -6215,10 +6338,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "fd983f1a-2976-4e5a-9df2-52133bcfcd4f")
+			(uuid "108495bf-7be9-47d2-bb98-17b261fdcb24")
 		)
 		(pin "2"
-			(uuid "584b7361-86dd-49e3-a3cd-e29c8a46403e")
+			(uuid "ed8b8332-c009-40c8-95b0-cd88df824fd3")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6239,7 +6362,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a6338e21-1160-4641-8275-77904a9d726d")
+		(uuid "d31850ce-f338-49a1-95c7-7e854ee7408d")
 (property "Reference" "R4"
 					(at 149.8600 212.0900 0)
 					(show_name no)
@@ -6283,10 +6406,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "9a253815-e027-4f9c-89be-9178c435e697")
+			(uuid "1e57683f-87f7-469d-8218-e2d98e659843")
 		)
 		(pin "2"
-			(uuid "a137617e-b146-4404-94dd-7ac582c2c312")
+			(uuid "6295f3fd-2ebc-4167-a7ad-372b6f8247ff")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6307,7 +6430,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "1d2cbd6f-1305-45e8-b2b8-4c712cc5908a")
+		(uuid "69f74c5c-a8f0-4a96-8fb3-92ea5fe266aa")
 (property "Reference" "R5"
 					(at 149.8600 227.3300 0)
 					(show_name no)
@@ -6351,10 +6474,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "b04b57d9-6143-435b-a5dd-04260ce8e37b")
+			(uuid "a2b472be-df4b-42cc-9cfb-faf1b2837dce")
 		)
 		(pin "2"
-			(uuid "f218e49b-da98-4c63-a6ac-91200e752434")
+			(uuid "13d99ca2-5c43-4b0f-979d-644fb46042bf")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6375,7 +6498,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d4930122-2d09-4a68-bdc1-1fae1f5e08d4")
+		(uuid "96f4f279-520a-4da6-80f2-35de56350796")
 (property "Reference" "C6"
 					(at 149.8600 242.5700 0)
 					(show_name no)
@@ -6419,10 +6542,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "757a428f-8401-44a1-aa60-6dae4fef11af")
+			(uuid "b3353b2a-bfb5-4c44-8d5b-e01f6c654dd8")
 		)
 		(pin "2"
-			(uuid "7afdebea-91ee-4aa4-a920-1fea0a4bc746")
+			(uuid "22d40d13-f836-441a-991f-ed8218376c57")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6443,7 +6566,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0f53efff-5a3f-475e-ab79-f3e7b623f789")
+		(uuid "91e19c86-0a48-4d31-bc65-c9e1704f84a3")
 (property "Reference" "C7"
 					(at 149.8600 257.8100 0)
 					(show_name no)
@@ -6487,10 +6610,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "bc46c329-0d81-4f52-8c15-36ff80004c29")
+			(uuid "d68f1b8e-8d56-4d67-898d-8d1d48e90ad1")
 		)
 		(pin "2"
-			(uuid "7952ba46-8bc3-4c45-a082-51227ff1ac99")
+			(uuid "9e5dfb74-40d7-40a6-88c1-56ca82b7992f")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6511,7 +6634,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a4814338-360e-4fa3-b0ab-daf20575033c")
+		(uuid "47321fcf-c567-4f09-87f9-229a4d7d87c7")
 (property "Reference" "U2"
 					(at 248.9200 44.4500 0)
 					(show_name no)
@@ -6555,37 +6678,37 @@
 					)
 				)
 		(pin "1"
-			(uuid "b76308c4-718d-4d29-a7e5-e7e1f7696325")
+			(uuid "f636c01b-2e3a-4e53-b5bc-c2f4eb526664")
 		)
 		(pin "2"
-			(uuid "ca9889c4-876f-4fee-bdf4-f9d65703f08a")
+			(uuid "5f035ae7-ae36-4d5b-8858-d699b6109c7a")
 		)
 		(pin "3"
-			(uuid "8abb0f92-5cb1-4868-b20d-3b0b4ded025c")
+			(uuid "0c3d93e3-a4dd-4055-9b2c-8eec6b390880")
 		)
 		(pin "4"
-			(uuid "b866d271-9e06-4cdb-b43e-d74d1e395d70")
+			(uuid "1fcb40b3-89e3-428c-9119-0b7483973133")
 		)
 		(pin "5"
-			(uuid "dca007c7-409e-4f04-81d9-ff67b50838fb")
+			(uuid "00275a66-7499-4a25-98e3-d0a4192ed767")
 		)
 		(pin "6"
-			(uuid "9f3512a1-d28b-4dea-90de-15098d90e023")
+			(uuid "a54031f8-1f61-412e-9734-ef1cb9e5b821")
 		)
 		(pin "7"
-			(uuid "ab8d9ce3-61c1-48b8-a31a-18fe8ef60dae")
+			(uuid "c661efc0-ab1c-4fbe-ba69-a468456c0474")
 		)
 		(pin "8"
-			(uuid "445a2d77-519c-4fac-970b-0e9ea1ab7cd7")
+			(uuid "ca1f539d-459f-4baf-81c9-21882d67f7b4")
 		)
 		(pin "9"
-			(uuid "00c820d3-3bd1-4180-b88c-6afafb763b05")
+			(uuid "aacd51f2-f7f7-4e93-889b-7f8af4c99ef3")
 		)
 		(pin "10"
-			(uuid "0d6531f6-cd84-49aa-99ae-9fb7500019d7")
+			(uuid "5145bac8-2dba-443f-810e-df72a6fa9254")
 		)
 		(pin "11"
-			(uuid "ded835c9-936f-482f-92d2-08094fcec454")
+			(uuid "e8ddd4fc-20da-49ba-b234-3610704664d7")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6606,7 +6729,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "be175567-14ac-4fb1-9966-e734c0ec420c")
+		(uuid "481bd329-e9ed-442f-9645-254718c803d9")
 (property "Reference" "L2"
 					(at 248.9200 59.6900 0)
 					(show_name no)
@@ -6650,10 +6773,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "3137ebea-19ef-45c1-b738-67a31f093d61")
+			(uuid "46e7b37b-d700-4998-abe3-91c798dfe46d")
 		)
 		(pin "2"
-			(uuid "3251c30a-eff2-4a6d-83c6-2bed623aca9d")
+			(uuid "0db85798-b2b1-419e-b41d-e55f6e79caf3")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6674,7 +6797,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "042f4f4d-a7aa-4199-872f-a9dcf5b82491")
+		(uuid "5ca6c93a-7159-47ae-ad1d-f43105b329d4")
 (property "Reference" "R9"
 					(at 248.9200 74.9300 0)
 					(show_name no)
@@ -6718,10 +6841,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "d38ad290-f320-44db-a764-adae621daccb")
+			(uuid "eb5aff84-3dad-4081-b318-1af33ea31939")
 		)
 		(pin "2"
-			(uuid "332cdd11-b34c-48a3-881c-d19b79cb4d50")
+			(uuid "9bed1b9b-2bbb-4ef7-b221-3641e32689a7")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6742,7 +6865,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "92d1cc78-8462-46e8-97db-d23b82a4ba68")
+		(uuid "27229676-2634-4760-9b47-90bd3444016f")
 (property "Reference" "R13"
 					(at 248.9200 90.1700 0)
 					(show_name no)
@@ -6786,10 +6909,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "d7de6001-99e6-468b-8b70-45d574391519")
+			(uuid "a9b3b5e5-9efc-454b-b017-70f5dbca3571")
 		)
 		(pin "2"
-			(uuid "f880d997-47ca-415e-b0ae-8b6041ffa886")
+			(uuid "c768836b-9575-45ed-a11b-2dc712db5f90")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6810,7 +6933,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "a935b0e5-2659-4fbd-b34d-4f2d87f2d621")
+		(uuid "646b03c8-6a19-41d3-8ed8-b2f71c971a17")
 (property "Reference" "R14"
 					(at 248.9200 105.4100 0)
 					(show_name no)
@@ -6854,10 +6977,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "aa167421-fc44-4b73-9a72-9228a8d22a65")
+			(uuid "094111cd-3db7-4b14-a416-a0dcaa51077a")
 		)
 		(pin "2"
-			(uuid "c10a843d-7a6d-4ded-8d7f-371c38b4b334")
+			(uuid "4d0b669c-90ad-480a-b4c0-d3dfc4f42f0e")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6878,7 +7001,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d5df5dcf-d519-418b-82ea-90d53f469c27")
+		(uuid "6c30c078-79cb-49ac-a60a-8a5cf109a2a0")
 (property "Reference" "C10"
 					(at 248.9200 120.6500 0)
 					(show_name no)
@@ -6922,10 +7045,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "0dca515b-a3a1-450b-9c8c-7f4527f26ec9")
+			(uuid "8f5971c5-de9b-4b74-aa23-8aa21b65366c")
 		)
 		(pin "2"
-			(uuid "73f0c6c1-05c3-497e-b46d-f3811abf3f19")
+			(uuid "0b394669-bff5-4c56-812a-3355db68169b")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -6946,7 +7069,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cbe4e1a6-7e4b-46ef-b9a0-ec0866e0e947")
+		(uuid "928c10c7-94f7-43fa-baed-6499c1d77d1f")
 (property "Reference" "C11"
 					(at 248.9200 135.8900 0)
 					(show_name no)
@@ -6990,10 +7113,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "275ec110-26ae-45aa-a557-c552d3f13d3b")
+			(uuid "eda1d40d-2e93-45d0-8ec6-4092b542122c")
 		)
 		(pin "2"
-			(uuid "871ad1be-271e-4f19-844c-d8928ea29cf8")
+			(uuid "f1d66d71-4c60-4a21-8ebf-9b08d8a43b05")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7014,7 +7137,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "0ff2f06d-6730-4245-a0e5-7ca026f4f57f")
+		(uuid "b30c634d-dbc9-4486-8f58-d1c8198d7c14")
 (property "Reference" "C12"
 					(at 248.9200 151.1300 0)
 					(show_name no)
@@ -7058,10 +7181,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "9e099dae-d578-4faa-b247-6a0f73890013")
+			(uuid "23b50f95-5375-42f2-a7d0-60fbbea22d6a")
 		)
 		(pin "2"
-			(uuid "a258cc49-e88f-459b-a8f5-66bcfbf66357")
+			(uuid "eb69bb09-0016-44ad-acba-e04804e58494")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7082,7 +7205,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "86c8bdbd-05b3-4071-93fa-ac659a854c51")
+		(uuid "5e9beb04-7a88-469b-99e1-9fdadbb69bca")
 (property "Reference" "C13"
 					(at 248.9200 166.3700 0)
 					(show_name no)
@@ -7126,10 +7249,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "2fb494d5-3bcb-4ae4-ac84-2fec5f3b48dc")
+			(uuid "61669210-a333-4a1f-bc76-a3fdba5949ed")
 		)
 		(pin "2"
-			(uuid "b3f58c89-764b-4534-8b15-31f6da1c5c38")
+			(uuid "a5e77772-abec-4eaa-8164-3b0fc72832ea")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7150,7 +7273,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ed990703-f1fd-4832-9445-f31ad27bf353")
+		(uuid "fee409a0-b308-40c2-9315-cf9c13c03240")
 (property "Reference" "R8"
 					(at 248.9200 181.6100 0)
 					(show_name no)
@@ -7194,10 +7317,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "ddb848dd-a74b-4a5f-bde7-000109683677")
+			(uuid "882bfcb6-c5ec-4dd3-8111-c0c4ec554913")
 		)
 		(pin "2"
-			(uuid "40049398-abe9-43cd-a719-88b196a6cf75")
+			(uuid "fac60555-78f1-4dc9-8571-5b2158440ad1")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7218,7 +7341,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "ee66b65a-7485-4dbd-b3a8-736d7691c002")
+		(uuid "eac27d9b-f0c7-4c87-aa2f-bf19634a844e")
 (property "Reference" "U4"
 					(at 347.9800 44.4500 0)
 					(show_name no)
@@ -7262,22 +7385,22 @@
 					)
 				)
 		(pin "1"
-			(uuid "42486522-ffd7-498a-a2b4-e544a5db02ea")
+			(uuid "c2a19809-3594-4d3b-bb6a-71ab353a5d76")
 		)
 		(pin "2"
-			(uuid "164860a7-fb30-4b2e-90e3-f5fd26f9d318")
+			(uuid "a92b1727-65c8-4583-b4fa-4534954beb7e")
 		)
 		(pin "3"
-			(uuid "5f5b3b7f-76ff-4daf-85e6-98dde92f16bc")
+			(uuid "9487820b-8722-4670-8403-54ba35fa1cf1")
 		)
 		(pin "4"
-			(uuid "ffac1532-4ca6-4684-8a60-d970bbff5391")
+			(uuid "09a7c697-50cb-43d3-9e0e-0541d229207e")
 		)
 		(pin "5"
-			(uuid "f8d3e4a7-39ed-4f52-acd2-75035d464245")
+			(uuid "2308c6a4-747c-4a0b-93b6-42257019a02c")
 		)
 		(pin "6"
-			(uuid "23c47b79-19de-46e1-9cac-df6e4f8dcb03")
+			(uuid "50649fa5-3e24-4e81-a72d-d9d45c009a87")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7298,7 +7421,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "7ec49f64-4e63-4655-b956-4aad4d6057ac")
+		(uuid "1a89fed6-2a10-4507-b605-d54c8792765c")
 (property "Reference" "R10"
 					(at 347.9800 59.6900 0)
 					(show_name no)
@@ -7342,10 +7465,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "6c1ced12-241c-464c-8877-d206e53f1f63")
+			(uuid "2d79aa13-2405-412e-aec6-cc0d197f6e2a")
 		)
 		(pin "2"
-			(uuid "81b7819c-b2b5-4215-b82c-d669dfb83814")
+			(uuid "3ad5d716-83c6-4424-9406-61a9bce798de")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7366,7 +7489,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "62e1bb78-1b2f-427a-865d-08fc6691abd5")
+		(uuid "85629738-231e-41dc-b823-9cbd31ba52ae")
 (property "Reference" "R11"
 					(at 347.9800 74.9300 0)
 					(show_name no)
@@ -7410,10 +7533,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "904a2c17-7d71-4af9-89cf-61de80b0327e")
+			(uuid "3e4d9b35-df10-408b-bd32-6da861c65dec")
 		)
 		(pin "2"
-			(uuid "e312b0aa-9797-44ef-bcf2-fb5444f26964")
+			(uuid "10754378-90e0-42f9-a584-be2390c73c82")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7434,7 +7557,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b84f6687-85b6-409f-a10d-d74b52e862a5")
+		(uuid "14e4fe8a-f257-4f1d-affa-5d5a5ec0aeb8")
 (property "Reference" "C14"
 					(at 347.9800 90.1700 0)
 					(show_name no)
@@ -7478,10 +7601,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "4447f089-93c4-43c1-921d-e826eec5b6c0")
+			(uuid "8b26b325-0aa4-4e5d-9135-dfec09b6f1d7")
 		)
 		(pin "2"
-			(uuid "9b4503ac-c586-4a1c-aa57-08928df2f504")
+			(uuid "3bc54879-8aba-411f-9524-b4eea031b5fb")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7493,7 +7616,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_FET:Q_PMOS_GDS")
+		(lib_id "Transistor_FET:IRF7404")
 		(at 447.0400 44.4500 0)
 		(unit 1)
 		(body_style 1)
@@ -7502,7 +7625,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "f17aaed1-2988-4fe5-ab79-52c3f9f4f54c")
+		(uuid "60ce8618-a093-4c6f-af9c-853f6e720dfb")
 (property "Reference" "Q2"
 					(at 447.0400 44.4500 0)
 					(show_name no)
@@ -7546,13 +7669,28 @@
 					)
 				)
 		(pin "1"
-			(uuid "22ba53f4-ba5e-448e-9029-1e5a1c6ab205")
+			(uuid "3dab6e1c-2ebe-4188-90a9-8fab362e91cf")
 		)
 		(pin "2"
-			(uuid "93670860-5b44-4abe-93ed-b2fdfe601a8d")
+			(uuid "3c62ffa9-b6a9-4aae-b062-36a646466ae1")
 		)
 		(pin "3"
-			(uuid "a43c2ddb-de99-4ff0-80e7-b5a78a716707")
+			(uuid "8507580b-5451-4b77-a458-cd8d42cc16ee")
+		)
+		(pin "4"
+			(uuid "a3e6c991-4180-4126-b492-4518a0f508de")
+		)
+		(pin "5"
+			(uuid "1612912a-d205-4eac-a7c7-a8b55bd29bf6")
+		)
+		(pin "6"
+			(uuid "de4475c7-bc6e-46eb-b055-2ffa905e5685")
+		)
+		(pin "7"
+			(uuid "982ce595-03fa-4246-9049-44b68d6dd956")
+		)
+		(pin "8"
+			(uuid "4ddaf954-53d7-4a65-a947-c7e1eb6be54b")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7573,7 +7711,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bd51148e-2b03-4ebd-9a9c-680a02f6a758")
+		(uuid "3be47a15-7ea7-4023-8a92-3bb8d1564f72")
 (property "Reference" "Q3"
 					(at 447.0400 59.6900 0)
 					(show_name no)
@@ -7617,13 +7755,13 @@
 					)
 				)
 		(pin "1"
-			(uuid "24c1e922-6ff1-438a-95d4-0ab5ebba206f")
+			(uuid "668a7fe9-7588-43db-9f79-e609dc7f8573")
 		)
 		(pin "2"
-			(uuid "57685e64-87db-4237-bc30-bdef4cab0586")
+			(uuid "f885bc7f-011f-4793-8f0d-376c7a9fbd51")
 		)
 		(pin "3"
-			(uuid "295020cb-0a7a-4ce1-8986-eeffe8769a9c")
+			(uuid "d4bda77a-fb70-4ff7-a372-7138d13cd523")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7644,7 +7782,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5bcd5db8-7bef-4ece-9ea2-f604fe7f5909")
+		(uuid "f09fe24f-612f-4974-9b65-be853a55fe33")
 (property "Reference" "R6"
 					(at 447.0400 74.9300 0)
 					(show_name no)
@@ -7688,10 +7826,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "a7f8dcc5-fabe-4c62-99f7-fd01e46ad578")
+			(uuid "97511225-3f37-4531-833d-eafa7473858d")
 		)
 		(pin "2"
-			(uuid "a338ebb0-0d9d-46b1-9315-c3939c8b3886")
+			(uuid "ee0bcad9-d2d1-4af5-8664-0793683cc669")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7712,7 +7850,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "d647a925-83f4-432d-9186-680cefa5849d")
+		(uuid "7fa7c197-afa2-48fd-b189-29aed658a3ec")
 (property "Reference" "R7"
 					(at 447.0400 90.1700 0)
 					(show_name no)
@@ -7756,10 +7894,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "087ac8a5-0b1e-4ddc-b5b3-21ff04b81bec")
+			(uuid "09e07441-45c7-4a44-8ce1-ab64e3d006df")
 		)
 		(pin "2"
-			(uuid "2f9ec9f3-4d89-497b-bcb8-2c93fce2fb31")
+			(uuid "00ab7a78-1ee3-4d2b-8f3e-a10f1415cb51")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7780,7 +7918,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "9a693853-d5fd-4ee4-b6b3-4f5bb023cd87")
+		(uuid "0a6b4481-e6d5-46b2-bf3c-9b64ed376d4f")
 (property "Reference" "C15"
 					(at 447.0400 105.4100 0)
 					(show_name no)
@@ -7824,10 +7962,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "430d3181-1629-4399-9bae-e99dd89d1a07")
+			(uuid "5e603951-583d-493b-8d87-3ef91e1f4919")
 		)
 		(pin "2"
-			(uuid "c61787c7-4ed6-4644-bd80-f6deda35bcad")
+			(uuid "1eccaa40-55c9-4118-91d6-854fbd90507d")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7848,7 +7986,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "cb4e763f-552c-49bd-8d40-67d6f581698d")
+		(uuid "775e8607-acf3-449c-95e5-fd103aa87acf")
 (property "Reference" "C16"
 					(at 447.0400 120.6500 0)
 					(show_name no)
@@ -7892,10 +8030,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "3d90f187-d9e8-46ff-896f-6170b8d8df78")
+			(uuid "59980161-30a8-44f8-8187-4072199e2109")
 		)
 		(pin "2"
-			(uuid "ad584829-ec22-46f3-9def-842b28653224")
+			(uuid "eaa99afb-611a-4dbe-a669-73dbf56525a3")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7907,7 +8045,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Transistor_BJT:Q_NPN_CBE")
+		(lib_id "Transistor_BJT:Q_NPN_BEC")
 		(at 546.1000 44.4500 0)
 		(unit 1)
 		(body_style 1)
@@ -7916,7 +8054,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "3a7dfd03-1056-4c5a-a425-73141b1ac2b1")
+		(uuid "66e9af1b-c9c4-4970-90df-94ebea33cfd6")
 (property "Reference" "Q4"
 					(at 546.1000 44.4500 0)
 					(show_name no)
@@ -7960,13 +8098,13 @@
 					)
 				)
 		(pin "1"
-			(uuid "46569903-8c68-420a-aa6c-66b13e63192c")
+			(uuid "94b118e4-ff4d-43f2-b92b-186992e7e7aa")
 		)
 		(pin "2"
-			(uuid "f4872c8d-88ac-4d04-b713-1227bd7345c1")
+			(uuid "680d1dd6-e761-4643-b0e1-c5a666ca5de9")
 		)
 		(pin "3"
-			(uuid "e3e55a19-ba8b-4381-bf0b-5fd36275a73a")
+			(uuid "e0b62c53-f0c0-448e-8526-bd38d93f7abb")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -7987,7 +8125,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "77c69941-59e3-4f4a-ab74-f1869827ca5e")
+		(uuid "a1a62712-4226-41e7-9f06-381faa8930d1")
 (property "Reference" "R12"
 					(at 546.1000 59.6900 0)
 					(show_name no)
@@ -8031,10 +8169,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "b86c33a5-3e2d-485a-92b3-0a93b58a1dbe")
+			(uuid "4e9d358e-faf3-42e3-be65-08529c3855d6")
 		)
 		(pin "2"
-			(uuid "aaffb4b2-8103-41a8-8472-67c3aaec8373")
+			(uuid "46e774db-cad9-48cb-8381-bf11d17570d4")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -8055,7 +8193,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8b0e6023-91cc-4f99-a152-efa090798c67")
+		(uuid "31b33eda-5fb6-4fdc-8614-f8f01436a50a")
 (property "Reference" "LS1"
 					(at 546.1000 74.9300 0)
 					(show_name no)
@@ -8099,10 +8237,10 @@
 					)
 				)
 		(pin "1"
-			(uuid "d83d5168-69ec-4407-9b57-a4d6c34b9967")
+			(uuid "d273b182-d78b-4b98-b53d-910fddbf3d25")
 		)
 		(pin "2"
-			(uuid "c61f95ed-27e8-4d4f-8796-567577403670")
+			(uuid "296cd840-7b12-4473-9a3f-6f161a5de825")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -8123,7 +8261,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "90a338f9-a6fb-4947-a7b5-1ba85ff35dbf")
+		(uuid "93885090-ca62-43aa-bd0c-fd73e3fa484a")
 (property "Reference" "J13"
 					(at 645.1600 44.4500 0)
 					(show_name no)
@@ -8167,13 +8305,13 @@
 					)
 				)
 		(pin "1"
-			(uuid "084394dc-4a36-41c4-a313-c5a8233d4a4b")
+			(uuid "60cbced6-c236-417b-bfe6-1d185eea2852")
 		)
 		(pin "2"
-			(uuid "9110325b-4bda-4a6e-a800-789fd1c8f766")
+			(uuid "d75290c1-a9bf-439a-a4f2-b304cae8ec37")
 		)
 		(pin "3"
-			(uuid "45f21aff-4c3f-4926-afec-73356c5b31ef")
+			(uuid "b95193d8-9c17-42dd-83cb-d1bb592ddc71")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -8194,7 +8332,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "6d72b317-3917-4e2c-9a2c-ff51a6eee585")
+		(uuid "c23f7dff-748a-4cdf-95b9-708d47ee290c")
 (property "Reference" "J14"
 					(at 645.1600 59.6900 0)
 					(show_name no)
@@ -8238,13 +8376,13 @@
 					)
 				)
 		(pin "1"
-			(uuid "d40595b1-b29a-4ae5-9add-605b54ffdcbe")
+			(uuid "1825ac8d-162e-4280-b3f6-6aae9d246eac")
 		)
 		(pin "2"
-			(uuid "1cef4223-0963-4385-95f1-335ec6d9e014")
+			(uuid "5a2b32f0-98fb-4ddc-b91b-9fda369b20a8")
 		)
 		(pin "3"
-			(uuid "7fcdd3bf-11af-4cc2-9cd6-2bee10599702")
+			(uuid "3203ff4e-5a7d-4f02-b0d8-7b6b8c5bc3e8")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -8265,7 +8403,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "35b8d0b9-aeac-4871-b385-f44dab3e3334")
+		(uuid "74a9fe77-16f6-41df-a4fc-5df6934a8d09")
 (property "Reference" "J15"
 					(at 645.1600 74.9300 0)
 					(show_name no)
@@ -8309,13 +8447,13 @@
 					)
 				)
 		(pin "1"
-			(uuid "8e5c2ddc-b3db-406d-998d-240d2390031e")
+			(uuid "232158d5-35d5-4626-a664-65058fddf057")
 		)
 		(pin "2"
-			(uuid "3d0ddba7-f682-4cfd-a6af-a6239b053a4d")
+			(uuid "733eae41-d699-400c-8483-756ca05d2dd5")
 		)
 		(pin "3"
-			(uuid "78b99a19-73dc-49e1-a8bc-c3e8d7ed9d01")
+			(uuid "26904d46-b1c5-40d4-8ecb-1c4b34712f81")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -8336,7 +8474,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "b0e45883-4ddc-43a9-9b11-3fc8c160a047")
+		(uuid "d5e8df72-1e6e-4c63-b7ed-e55a48dd703d")
 (property "Reference" "J16"
 					(at 645.1600 90.1700 0)
 					(show_name no)
@@ -8380,13 +8518,13 @@
 					)
 				)
 		(pin "1"
-			(uuid "a7a2ae9d-d393-4df6-bf98-ba7c418a2851")
+			(uuid "982229fd-29fb-4d1a-8332-e574781c9837")
 		)
 		(pin "2"
-			(uuid "43ce346b-a9c1-4db4-a335-172a1397b4be")
+			(uuid "ce458459-24c9-4395-9f7f-e73ea1f1df3e")
 		)
 		(pin "3"
-			(uuid "dd1adcf5-2380-4c0b-be41-3021ea2234d5")
+			(uuid "30a91f77-c487-4ec3-8f10-7424ddd00ace")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -8407,7 +8545,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "263aa269-45bb-4ac2-b378-8e3b3010d3a2")
+		(uuid "2c9f9be2-1863-4d39-abc0-5d0da7f4f1ef")
 (property "Reference" "J17"
 					(at 645.1600 105.4100 0)
 					(show_name no)
@@ -8451,13 +8589,13 @@
 					)
 				)
 		(pin "1"
-			(uuid "f1be25c4-b262-4814-8e1b-b0edf18b051f")
+			(uuid "fe2ab06c-4b5b-445e-85b7-5264bda489bb")
 		)
 		(pin "2"
-			(uuid "ea088c7c-1e26-44ad-a402-fdfa060aa1b4")
+			(uuid "65f0bbc2-4d82-47a4-a22d-f186fa954dfc")
 		)
 		(pin "3"
-			(uuid "41fb3813-c8d0-4f89-97ac-10abda2330a7")
+			(uuid "bfa475f3-6b53-450d-82ec-cc7166d0eaa3")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -8478,7 +8616,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "bde8bab8-0d51-4a80-8b14-74809deba6b2")
+		(uuid "7e712e11-8c47-4634-8ced-e6818be07314")
 (property "Reference" "J18"
 					(at 645.1600 120.6500 0)
 					(show_name no)
@@ -8522,13 +8660,13 @@
 					)
 				)
 		(pin "1"
-			(uuid "a6959a44-cfd4-47f6-baea-d79ed96e76f3")
+			(uuid "51ab86b1-0a3c-46c3-83cf-795588cc6249")
 		)
 		(pin "2"
-			(uuid "db56b3c5-43ac-430e-96ec-6795c4307216")
+			(uuid "6114c02d-061e-4123-b325-458a51a41b9a")
 		)
 		(pin "3"
-			(uuid "2ca6bce7-0ca1-4e17-9953-0b424cd00269")
+			(uuid "5af6485e-57bc-44dc-b4fe-46c3b7b2702c")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -8549,7 +8687,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c58f918a-fb96-4165-a237-ea2a9990bcf6")
+		(uuid "7e0e2c3d-cf8c-451a-b065-9c9b2c003660")
 (property "Reference" "J19"
 					(at 645.1600 135.8900 0)
 					(show_name no)
@@ -8593,13 +8731,13 @@
 					)
 				)
 		(pin "1"
-			(uuid "54d15339-d30b-4ea7-956d-8f516173aa87")
+			(uuid "e4b8f568-fa2c-4724-9ebf-71577eeeb5ed")
 		)
 		(pin "2"
-			(uuid "a9f05a27-93a0-4698-9ab3-1aa48a503d4c")
+			(uuid "7da1ff80-669a-4a02-bf91-55bb58404ee6")
 		)
 		(pin "3"
-			(uuid "9b2745a0-f19e-471b-bc9e-6ec63a6e3aab")
+			(uuid "716004e9-b0e1-4678-a2c2-c324ebdc9f66")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -8620,7 +8758,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e263b844-2f03-4efb-b22e-ea4ba6efe41b")
+		(uuid "21b5948d-d8ce-4c27-8c4c-2ad4c2b1e76b")
 (property "Reference" "J20"
 					(at 645.1600 151.1300 0)
 					(show_name no)
@@ -8664,13 +8802,13 @@
 					)
 				)
 		(pin "1"
-			(uuid "b73db35d-b3c2-44a4-9c9a-d6d98ef6fdd4")
+			(uuid "7be6225a-0522-4d33-a4d3-ea39a4b9130a")
 		)
 		(pin "2"
-			(uuid "3163f07a-a1d9-42ab-bcbd-172c1eaef7b6")
+			(uuid "132c8c45-c555-48c4-8a38-04b7d7f5336e")
 		)
 		(pin "3"
-			(uuid "70ec4dd4-e569-4e08-9e3c-afd38d068f14")
+			(uuid "53dc8b5c-bcfe-4a4c-abde-6e428b420424")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -8691,7 +8829,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "5521ff8d-17d6-479f-8053-064842675c1e")
+		(uuid "ee311bb7-9e44-4a9d-8800-d1db1882229b")
 (property "Reference" "J7"
 					(at 744.2200 44.4500 0)
 					(show_name no)
@@ -8735,154 +8873,154 @@
 					)
 				)
 		(pin "1"
-			(uuid "b0770e94-0f21-4e65-9c02-6d606ae7438e")
+			(uuid "87b86ff1-4a81-4983-9cb8-f4acff88a300")
 		)
 		(pin "2"
-			(uuid "d52152cd-d705-440b-b246-7fda5757733e")
+			(uuid "216c9a2c-8782-47c5-a49d-c74ce7442c1f")
 		)
 		(pin "3"
-			(uuid "edce7fef-f6fe-4397-9754-1cd39c294b09")
+			(uuid "a335ccae-4900-4a47-b353-56f5c297bacc")
 		)
 		(pin "4"
-			(uuid "68b4d43a-77df-48aa-85eb-e9686a886514")
+			(uuid "da90c509-987c-4b12-8ebb-a5693b053de3")
 		)
 		(pin "5"
-			(uuid "dd1fa004-917d-4571-8f50-d3b027535229")
+			(uuid "4ccfd406-0adb-4974-b1d9-aa7a1538dff6")
 		)
 		(pin "6"
-			(uuid "4cb0494f-5791-4a6e-9807-49bdd76c2e27")
+			(uuid "e70da701-e586-4abf-9ea1-71257703d5ed")
 		)
 		(pin "7"
-			(uuid "5ba6d6dd-0a25-4b2c-854b-f8cf49bb5f93")
+			(uuid "0df108c7-a618-4967-a9ac-be25993a6201")
 		)
 		(pin "8"
-			(uuid "8c6ec727-3911-4ed2-bdc0-c10fe46d30fa")
+			(uuid "75bd6724-fdc6-4577-9961-10df76a75c94")
 		)
 		(pin "9"
-			(uuid "7ae969f5-b08b-40c9-a292-1539f0a5140b")
+			(uuid "3989e894-4a11-49e7-bcc6-ff01ee6b976f")
 		)
 		(pin "10"
-			(uuid "0f58e3b9-ab16-4bad-8f70-65766c1fc4dc")
+			(uuid "dc191125-08b4-4489-9a1e-3d47299d06aa")
 		)
 		(pin "11"
-			(uuid "4da45b25-8122-4aeb-9a35-01f493d149ed")
+			(uuid "085b255f-4360-4016-9e98-1c3907bda74b")
 		)
 		(pin "12"
-			(uuid "4c9fb4ee-dbe5-4db8-846d-26e18a107b03")
+			(uuid "259bb3d6-56cf-4f2f-b53c-e825bcc2edbb")
 		)
 		(pin "13"
-			(uuid "1e7f5b81-e022-457a-a16f-68f03ff4a760")
+			(uuid "eddcc0a1-7f23-46b3-b70d-b71245836a54")
 		)
 		(pin "14"
-			(uuid "303f97c6-7304-4490-bd6a-fef651c7dc34")
+			(uuid "b3b3b5e1-9358-4fca-92f4-0518b0c66f5b")
 		)
 		(pin "15"
-			(uuid "202be335-22a2-4406-bc94-bc6612b272d6")
+			(uuid "c3ce2f72-e4d2-4027-b6f3-003c00e1c44a")
 		)
 		(pin "16"
-			(uuid "7f270cde-d7ea-46d7-98a5-62522e954a66")
+			(uuid "c3cae362-744d-4310-90fa-688a8f03cce7")
 		)
 		(pin "17"
-			(uuid "5c201d09-bd7b-482d-89f8-80a8cfad8767")
+			(uuid "a856c287-b521-4d04-a001-5f8c328c1a99")
 		)
 		(pin "18"
-			(uuid "049018fa-cf9e-41aa-b213-fde1b81c4020")
+			(uuid "d7d1ebbd-c498-4db2-84fa-4f23a70af59a")
 		)
 		(pin "19"
-			(uuid "98d3c1c4-91b9-4769-9013-4ce0f637b7cb")
+			(uuid "0dd33667-2178-413c-a39c-e919950fe92c")
 		)
 		(pin "20"
-			(uuid "4bcac6df-dd9b-4889-bd0c-6fc30aee749d")
+			(uuid "24c874ed-deb8-43eb-b497-ea8a714f52ab")
 		)
 		(pin "21"
-			(uuid "f4f06acb-947b-404a-aae8-76e63cc97818")
+			(uuid "5c652163-11f9-4557-a09a-1a3b4e41b718")
 		)
 		(pin "22"
-			(uuid "58c02bc7-f362-4244-8361-9b9aa83123e8")
+			(uuid "993a4a83-cee8-4d09-8b02-86c18c28ae0d")
 		)
 		(pin "23"
-			(uuid "2dee9c2f-7a5d-40b8-b5f1-0832fc79e1cc")
+			(uuid "1540603e-41f7-417c-8525-9593cc1dc2c1")
 		)
 		(pin "24"
-			(uuid "65ff9fef-fd41-4677-8282-440e222693e0")
+			(uuid "195e106d-e391-47b2-8c80-714a8caaac93")
 		)
 		(pin "25"
-			(uuid "a84cff5c-91b3-4109-af17-6341b0ef4a2e")
+			(uuid "6e1418cd-7461-4eb8-8a1f-65d37ce03f53")
 		)
 		(pin "26"
-			(uuid "4c17d90a-1478-4415-8fcb-6b08127853e1")
+			(uuid "326665e1-cdbc-48a1-aae1-46e2d8ef2c72")
 		)
 		(pin "27"
-			(uuid "49de5f1d-e9be-4a5f-93af-461fc1d52b42")
+			(uuid "38ed1c9f-190a-41a8-b08d-e83a7bfb76c4")
 		)
 		(pin "28"
-			(uuid "e91bddbf-306f-4272-9709-01678adfa6bf")
+			(uuid "d9d37365-e294-4788-9421-912d691e2421")
 		)
 		(pin "29"
-			(uuid "503ca501-3563-41da-89fa-34aff1bc9996")
+			(uuid "88f0806f-feab-436b-989f-6a48f5a79037")
 		)
 		(pin "30"
-			(uuid "92588251-4a7e-4f7e-bd12-13fccf309de6")
+			(uuid "917c482e-84fb-441d-84c0-b591ed60dcd8")
 		)
 		(pin "31"
-			(uuid "e6007a15-2c14-4d3e-88ca-a1bc417ccc6f")
+			(uuid "b270f32d-66c4-4324-bb63-2988b0c022f0")
 		)
 		(pin "32"
-			(uuid "dd41afde-065c-43ee-9b2b-902732651152")
+			(uuid "ed98c422-c472-4eff-bd62-2292044044f8")
 		)
 		(pin "33"
-			(uuid "47deb90d-7b4f-4538-ad40-0232905250e5")
+			(uuid "0cb9e341-4fc7-41d0-ae21-c8fc9818fe42")
 		)
 		(pin "34"
-			(uuid "dd03dbe0-3aac-448c-9117-2f807744c408")
+			(uuid "8d9a1c04-a2b1-4215-8ce3-1a58706a8876")
 		)
 		(pin "35"
-			(uuid "60b3ef70-b21b-4d42-8fee-a6f88dd8a949")
+			(uuid "188a7a8c-1981-4f7b-b25e-3c9f16320ac5")
 		)
 		(pin "36"
-			(uuid "74544edd-9fa3-4e24-83d2-5731013a0dde")
+			(uuid "49bc1190-c83f-4c81-9a75-c5fba14755a7")
 		)
 		(pin "37"
-			(uuid "c4252ddc-4bbc-4e9a-9083-89385a1fc03b")
+			(uuid "ef9c2dd7-a128-4d06-872b-62ec09c7e1a5")
 		)
 		(pin "38"
-			(uuid "d7150252-9884-4815-adee-b8f655dc95b2")
+			(uuid "887b7557-f675-4eca-a384-ba093425fe42")
 		)
 		(pin "39"
-			(uuid "1c4b078b-9a5e-4869-b071-7001197c93ab")
+			(uuid "cfb9c307-4e47-417c-87c9-2501cb81d1da")
 		)
 		(pin "40"
-			(uuid "aa363934-2116-4a0c-a92b-1a962b1c3b98")
+			(uuid "bb7a01c2-5f95-4d58-b6e9-f937df2d8ffd")
 		)
 		(pin "41"
-			(uuid "78ea1dbb-6230-4716-ad63-6b1454d04b3f")
+			(uuid "357972fd-d65b-45d8-90ce-6db02f405c27")
 		)
 		(pin "42"
-			(uuid "c0f7890b-b514-4947-92b6-f4a2c3936d65")
+			(uuid "fd916d3c-3faa-4ae7-bc0e-43d61eba3904")
 		)
 		(pin "43"
-			(uuid "578683c8-115b-4b96-8ef7-60e0b8544766")
+			(uuid "911c17f5-819e-4af2-8d1f-6609856960d8")
 		)
 		(pin "44"
-			(uuid "21223657-f673-461d-8128-3be503578dba")
+			(uuid "bb4ec122-861c-4a41-bb6d-da3b72f95759")
 		)
 		(pin "45"
-			(uuid "67512ba3-9e42-42ce-9b91-5bf86e59044e")
+			(uuid "2a5746dc-28ee-4a1d-9313-1e838f1cc8a1")
 		)
 		(pin "46"
-			(uuid "7b579e2a-5477-44b8-b8c0-c1e0cfc8d77d")
+			(uuid "40be726b-3892-4c4a-8ea7-0c768f88ac25")
 		)
 		(pin "47"
-			(uuid "2ea061d8-f718-4e62-abb3-982e1d21afb4")
+			(uuid "865ad0ef-1aaf-4db0-a390-fa65d6a19e4c")
 		)
 		(pin "48"
-			(uuid "b95e9893-41dd-4906-8ed8-5b9bcdfaafd3")
+			(uuid "9fb4adce-5edf-4c12-b048-6e7d4143a77a")
 		)
 		(pin "49"
-			(uuid "69c921a1-464a-4fee-8189-9c369f9c7eab")
+			(uuid "0c3df652-7903-403c-a9f6-2dcffb0dc3a2")
 		)
 		(pin "50"
-			(uuid "87f8272a-6dc8-46c6-ac0a-15a88a6b9c1e")
+			(uuid "c134fddc-5ff6-469e-a0aa-7d420606a200")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -8903,7 +9041,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "c78b5823-962f-46e7-995c-6478699daab8")
+		(uuid "859ea97d-747c-42d7-83fa-ec195c1d6fd5")
 (property "Reference" "H1"
 					(at 58.4200 299.7200 0)
 					(show_name no)
@@ -8947,7 +9085,7 @@
 					)
 				)
 		(pin "1"
-			(uuid "255b53bf-893a-494b-8f1e-f90ba02261ac")
+			(uuid "fcd1b565-1a73-48f7-9000-7ac253f710c1")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -8968,7 +9106,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "2671d5da-34d1-4fb3-84bd-968e68214ed5")
+		(uuid "98a887a9-f8f5-465a-b54e-e77deb5958a6")
 (property "Reference" "H2"
 					(at 58.4200 320.0400 0)
 					(show_name no)
@@ -9012,7 +9150,7 @@
 					)
 				)
 		(pin "1"
-			(uuid "12d53cf0-901b-4c06-bf8b-6f60d388b736")
+			(uuid "dcf140b0-0e9f-4fe1-bd22-a4fe7c82d7b1")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -9033,7 +9171,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "8f015203-1dce-494b-ab61-c3850ce8ebf1")
+		(uuid "2035324e-fbfd-4692-9ff5-19ce1755852d")
 (property "Reference" "H3"
 					(at 58.4200 340.3600 0)
 					(show_name no)
@@ -9077,7 +9215,7 @@
 					)
 				)
 		(pin "1"
-			(uuid "951be39c-6ceb-4132-9507-5dd596f9a22a")
+			(uuid "30136bad-4d72-4141-8def-2eb630758a0f")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -9098,7 +9236,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "e39d9b81-41ef-4712-973b-e980499db161")
+		(uuid "588b1cfa-814d-440a-97e0-56da46c6d8c1")
 (property "Reference" "H4"
 					(at 58.4200 360.6800 0)
 					(show_name no)
@@ -9142,7 +9280,7 @@
 					)
 				)
 		(pin "1"
-			(uuid "f121c208-cc9d-482b-915f-3cfbbb5a9293")
+			(uuid "221296e0-febb-4b2d-8a13-c1059d57bb6e")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -9163,7 +9301,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "30260a51-0a06-4766-9e4b-6288ca35ec61")
+		(uuid "5bddb72c-6da6-4400-822a-ea021be76a70")
 (property "Reference" "#FLG01"
 					(at 149.8600 299.7200 0)
 					(show_name no)
@@ -9207,7 +9345,7 @@
 					)
 				)
 		(pin "1"
-			(uuid "a35427d0-eeea-48d0-8925-3404f28e5377")
+			(uuid "f27907d9-8e49-4158-b79f-499fb01d40dd")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -9228,7 +9366,7 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "57e244ac-58bb-43e9-915c-b36c44541f48")
+		(uuid "9f6ca87e-8047-4ef8-849c-baafc95abaeb")
 (property "Reference" "#FLG03"
 					(at 149.8600 314.9600 0)
 					(show_name no)
@@ -9272,7 +9410,7 @@
 					)
 				)
 		(pin "1"
-			(uuid "ca21df49-eab1-4ad8-bc65-ac3d30fad48a")
+			(uuid "d3bd7a6e-f4dd-4ca5-9f92-44a076eb11e9")
 		)
 		(instances
 			(project "Power board servo + buzzer"
@@ -9291,7 +9429,7 @@
 				(size 4 4)
 			)
 		)
-		(uuid "a47fdad3-59b3-45e2-801e-b340ed208c2f")
+		(uuid "158d7bd7-0794-450b-bb9a-36e2018d5e96")
 	)
 	(label "V_BAT"
 		(at 53.3400 44.4500 0)
@@ -9301,7 +9439,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "00109887-1317-4a83-b65b-63465930c324")
+		(uuid "4f9911c7-6049-45f6-a8c6-a65c33b7a893")
 	)
 
 	(label "V_BAT"
@@ -9312,7 +9450,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "013d81ec-fddf-437b-bf49-ff18cc791e2f")
+		(uuid "13bca36f-d56b-423a-95a6-c6010ef987ec")
 	)
 
 	(label "V_BAT_FUSED"
@@ -9323,7 +9461,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "45370256-88ae-48bd-a7a5-7e723cbfd8fc")
+		(uuid "4b7d9b18-b85c-4a2c-b3ce-2d99fe1e87be")
 	)
 
 	(label "V_BAT_FUSED"
@@ -9334,7 +9472,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ed81979d-8264-4806-ad92-30f1f840c731")
+		(uuid "c59c4378-3fe0-4ba0-9b78-5b0896e8d1e2")
 	)
 
 	(label "V_BAT_FUSED"
@@ -9345,7 +9483,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "32dd2711-1afc-4496-b528-1fb38c869e49")
+		(uuid "c4da99d0-814f-47e4-8462-aaddae3734d8")
 	)
 
 	(label "Q1_GATE"
@@ -9356,7 +9494,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "9c0dda91-a518-4833-80b9-34fe167fa713")
+		(uuid "72d9fde8-814b-4de3-881e-976684dbfb78")
 	)
 
 	(label "Q1_GATE"
@@ -9367,7 +9505,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b729a19d-25e1-4ab2-b9ec-2dc3f712865d")
+		(uuid "a5927d9d-aa86-4d8f-98ec-d52a018102f7")
 	)
 
 	(label "BATT_PROTECTED"
@@ -9378,7 +9516,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "21d5d2cf-64e4-4bd6-bd18-6c12b871089a")
+		(uuid "9f4eca4f-c9b4-4861-9b15-e58d822872e2")
 	)
 
 	(label "BATT_PROTECTED"
@@ -9389,7 +9527,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "167d4b82-0036-433c-84b0-0e2dbda660e5")
+		(uuid "8a31a7c0-1f20-48e9-a0b2-26a982b86065")
 	)
 
 	(label "BATT_PROTECTED"
@@ -9400,7 +9538,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b7e1384a-4a95-4d78-864c-743e7bb031f9")
+		(uuid "6e319e81-c622-4080-8e81-b3f933e83133")
 	)
 
 	(label "BATT_PROTECTED"
@@ -9411,7 +9549,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "abfd71f7-57a6-4625-8c11-8f0a79decbbf")
+		(uuid "8c610392-2e0b-432b-bee6-69066a2a078d")
 	)
 
 	(label "BATT_PROTECTED"
@@ -9422,7 +9560,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "65259dba-df84-4b55-9ee2-87679daaae8d")
+		(uuid "c8180a9d-b0b1-4f73-9c5a-6a87199194f7")
 	)
 
 	(label "BATT_PROTECTED"
@@ -9433,7 +9571,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a3f4b88d-82db-41e9-82f8-c656636d8fbe")
+		(uuid "6db40284-476a-46b7-a7a8-1d8c3c952ca1")
 	)
 
 	(label "BATT_PROTECTED"
@@ -9444,7 +9582,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c70a1d44-5751-486d-b00f-3010789b27f3")
+		(uuid "7e054342-fd4f-45a9-a97a-4eeb2baf35ba")
 	)
 
 	(label "BATT_PROTECTED"
@@ -9455,7 +9593,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0486e345-6e02-4b1b-9ece-bc7e03b3f043")
+		(uuid "9b90360a-7eb4-46e9-9a7f-ccf3585a53d7")
 	)
 
 	(label "BATT_PROTECTED"
@@ -9466,7 +9604,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "29585015-3a50-4088-8eba-ebcce01dab32")
+		(uuid "34e26b2e-e6d2-466f-bfaa-093c1b3fd198")
 	)
 
 	(label "BATT_PROTECTED"
@@ -9477,7 +9615,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "118aff50-c991-417a-ab9c-0e804fff9db7")
+		(uuid "a3163a28-bc8c-4728-847c-32958be468e5")
 	)
 
 	(label "SW"
@@ -9488,7 +9626,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b6c68347-6517-4723-99d8-b6fd4bb9359a")
+		(uuid "b96d3e80-22bd-45ca-8ca1-3def9b61e53d")
 	)
 
 	(label "SW"
@@ -9499,7 +9637,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "efbd9a1f-b023-4852-8f35-8348ffc6fce3")
+		(uuid "b0adac97-d6dc-4546-9c80-3169d007dcb2")
 	)
 
 	(label "SW"
@@ -9510,7 +9648,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "110cbb5d-c8d4-4f94-825c-4289fadf2007")
+		(uuid "04985dba-f765-4e6c-af94-b5d5fd358f5b")
 	)
 
 	(label "BOOT"
@@ -9521,7 +9659,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "db8ca22c-a574-4585-8b1e-958f1a8f8c9e")
+		(uuid "4d03472d-3ef2-45be-a64e-bef766b7d8ed")
 	)
 
 	(label "BOOT"
@@ -9532,7 +9670,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f0b1a447-9734-4ee7-8925-72a31024ea16")
+		(uuid "c927714a-c72f-43e6-ad1c-8de5f99a4756")
 	)
 
 	(label "COMP"
@@ -9543,7 +9681,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "bc1690d3-1d10-4a54-a87e-aebcd171e58c")
+		(uuid "398a4bcd-bc78-42a9-bc4b-ec8c3c344f2e")
 	)
 
 	(label "COMP"
@@ -9554,7 +9692,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7264bf4e-2c60-4f88-9809-68310c7bdddb")
+		(uuid "95837b10-5256-4344-9ea6-74cc8fe32dcd")
 	)
 
 	(label "COMP"
@@ -9565,7 +9703,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d153d531-83a3-467e-836f-108e1ec8e967")
+		(uuid "dfbabf03-31b4-4195-a11e-5a717446a2e0")
 	)
 
 	(label "COMP_RC"
@@ -9576,7 +9714,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a441a2f7-5f5f-4096-81b6-a3e876bd388c")
+		(uuid "37a300c5-c33d-44e6-b504-e81eea6ec747")
 	)
 
 	(label "COMP_RC"
@@ -9587,7 +9725,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "27103cf6-331e-4ad5-b450-7a6196302e39")
+		(uuid "cc88e08c-cf57-4ea9-a62a-747daaebcde9")
 	)
 
 	(label "RT"
@@ -9598,7 +9736,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "b94e271b-8391-48d6-8df6-dbc76d569e76")
+		(uuid "ba664b2f-4a27-406a-ab3a-e154ba64ef26")
 	)
 
 	(label "RT"
@@ -9609,7 +9747,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "afb674e6-06dc-4229-82ef-2efe5fa07658")
+		(uuid "e6e8c77b-4a6c-4d58-ac67-93afa6ae575a")
 	)
 
 	(label "FB"
@@ -9620,7 +9758,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "078d7859-1bac-462a-8ba7-1a64c590c989")
+		(uuid "f08a6b62-adde-4ffb-9edb-bcea6b6f6ff1")
 	)
 
 	(label "FB"
@@ -9631,7 +9769,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c9ced110-37af-46cf-86d6-fa067811a280")
+		(uuid "3823c715-e4a4-4565-bede-6ab886d2d712")
 	)
 
 	(label "FB"
@@ -9642,7 +9780,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8afa4279-b8de-45e2-9b8e-6f3d09fea126")
+		(uuid "80e03084-e565-4db6-9b91-173f120c206c")
 	)
 
 	(label "FB"
@@ -9653,7 +9791,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "735a182a-ada8-4463-9862-24f159ce356d")
+		(uuid "3cd22340-0c82-4d2d-b383-5eed0db8bea5")
 	)
 
 	(label "EN_SERVO"
@@ -9664,7 +9802,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "15e15a3d-4238-4c54-a953-8e1bce93800a")
+		(uuid "919a762d-68be-437e-8d17-0fe693ac9744")
 	)
 
 	(label "EN_SERVO"
@@ -9675,7 +9813,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "159c1b9a-e929-49fa-a3fa-8b5a32333c3c")
+		(uuid "4bf4b95a-fec9-4594-b77f-04eb74693052")
 	)
 
 	(label "EN_SERVO"
@@ -9686,7 +9824,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8120ee99-0bf4-4b6e-8737-b7d59066084d")
+		(uuid "a135fb9e-fd47-4318-8eb4-e98b6adafe0f")
 	)
 
 	(label "SERVO_RAIL_SW"
@@ -9697,7 +9835,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c1e6dbd8-432a-40f6-829e-0b99acf48060")
+		(uuid "3e1eaed6-1baf-4bc1-815f-75f600d0c330")
 	)
 
 	(label "SERVO_RAIL_SW"
@@ -9708,7 +9846,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fd44f978-cfc1-4f92-82cf-bd9825591811")
+		(uuid "a9e21bb9-876c-45c7-a167-0a2f9f672cc5")
 	)
 
 	(label "SERVO_RAIL_SW"
@@ -9719,7 +9857,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c24e3c72-667d-45b3-928b-49d686a77070")
+		(uuid "0d3ec8a7-7336-4fbb-8822-5cf70804de3c")
 	)
 
 	(label "SERVO_RAIL_SW"
@@ -9730,7 +9868,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8b3965b7-4c30-400d-85ab-5afe77ce7a8e")
+		(uuid "a727fac9-0a08-4afc-b85e-afcbc0a3ebd2")
 	)
 
 	(label "SERVO_RAIL_SW"
@@ -9741,7 +9879,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1d14764e-d95f-4099-a2d9-aba6fe1844fd")
+		(uuid "08f85404-6029-4d05-87e5-8631dfe152a2")
 	)
 
 	(label "SERVO_RAIL_SW"
@@ -9752,7 +9890,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d248a97e-dffd-407e-821c-55529402d09b")
+		(uuid "c0f47065-145e-4ff8-a8f5-9a2323fee24f")
 	)
 
 	(label "DAC_OUT"
@@ -9763,7 +9901,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c9dd04a0-5886-4cac-8fc8-062a6ad743f0")
+		(uuid "91963b20-97ff-468b-9c14-833e90c2883a")
 	)
 
 	(label "DAC_OUT"
@@ -9774,7 +9912,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2d88790b-c51b-41ab-a907-ddde1f17818b")
+		(uuid "7d305b97-35f5-40b9-95cf-4bf2dfa84762")
 	)
 
 	(label "SW_GATE"
@@ -9785,7 +9923,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1748d661-578d-44d0-9cf2-70eff5ca8ad8")
+		(uuid "82833ed1-ce35-45ec-99f3-5619082e8c69")
 	)
 
 	(label "SW_GATE"
@@ -9796,7 +9934,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0b9b34e7-ed09-4d72-b690-6fb44075707d")
+		(uuid "534052a7-b1ae-4aad-8248-6dd8aed9ee2d")
 	)
 
 	(label "SW_GATE"
@@ -9807,7 +9945,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ab371ba4-ac11-47df-8d43-399b29e967c7")
+		(uuid "968fed9e-9c67-4f73-ab9e-42f4935e2a60")
 	)
 
 	(label "SERVO_RAIL"
@@ -9818,7 +9956,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "a296a8d6-a5cc-459f-b435-559d45adadee")
+		(uuid "7da74fc4-4a66-477b-82f5-0d1ea819e8dc")
 	)
 
 	(label "SERVO_RAIL"
@@ -9829,7 +9967,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "be25721e-88a7-49f3-b4a5-7c9753e29927")
+		(uuid "dec6437e-08cf-427e-8f16-b155be8de550")
 	)
 
 	(label "SERVO_RAIL"
@@ -9840,7 +9978,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "227ade41-eabf-4c80-9625-9cd89296dee5")
+		(uuid "f865e243-879a-4a9b-b5d5-f89980339f6c")
 	)
 
 	(label "SERVO_RAIL"
@@ -9851,7 +9989,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "31db82c4-e20b-4226-aecb-82544eefbc2b")
+		(uuid "0a94f9c0-1b77-4724-a503-bd8188fb8126")
 	)
 
 	(label "SERVO_RAIL"
@@ -9862,7 +10000,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ff581cbb-0be3-4971-90c4-a4148149493e")
+		(uuid "c6a70dc1-da2e-4599-876e-b0c5da827d76")
 	)
 
 	(label "SERVO_RAIL"
@@ -9873,7 +10011,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "7b88a616-e49c-4641-9788-158781bf0392")
+		(uuid "955dfef0-d95a-494b-ba77-f77d5e733ae1")
 	)
 
 	(label "SERVO_RAIL"
@@ -9884,7 +10022,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4fbbeac6-19d3-4101-9645-5b5e4bd98fdf")
+		(uuid "fa9d1b03-672c-4711-8f30-2b39e0f91f2d")
 	)
 
 	(label "SERVO_RAIL"
@@ -9895,7 +10033,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ef1f1614-680d-48ca-a2f2-a724f355b897")
+		(uuid "05ed3314-d2a0-4b05-b12e-02802f3d2f44")
 	)
 
 	(label "SERVO_RAIL"
@@ -9906,7 +10044,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "025a11c1-ca38-4936-83d6-3ed1ab4b438f")
+		(uuid "a5a4c99b-f32e-44ce-b21d-33eb4f80d054")
 	)
 
 	(label "SERVO_RAIL"
@@ -9917,7 +10055,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "30677b54-0ac1-4668-9808-794d09136895")
+		(uuid "d6e6e141-e78a-4717-9467-476d36b69972")
 	)
 
 	(label "SERVO_RAIL"
@@ -9928,7 +10066,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "309025a6-61f7-4763-b2dc-3385b4076779")
+		(uuid "1a7c7ec7-4256-4681-9100-0dbda0143080")
 	)
 
 	(label "+3V3_RAW"
@@ -9939,7 +10077,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "cf8c911b-2b57-485e-ada4-7b11c315a5e2")
+		(uuid "32896f27-4c3f-4824-8606-f990bba56413")
 	)
 
 	(label "+3V3_RAW"
@@ -9950,7 +10088,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "fcc01287-5879-439b-b23e-f78c9a819751")
+		(uuid "08851b6d-fcb7-4d7c-bb5e-cf1d27b20bcb")
 	)
 
 	(label "+3V3_RAW"
@@ -9961,7 +10099,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "19fc85e0-1c6c-4a94-aaae-3970a10a1cc2")
+		(uuid "f8f35635-f641-412f-b351-4606b6ec59d9")
 	)
 
 	(label "+3V3_RAW"
@@ -9972,7 +10110,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "74663e74-42a0-4aa2-b2c6-e6769aaa9830")
+		(uuid "3a496c97-6b2e-4e22-811d-cf592302c31b")
 	)
 
 	(label "+3V3_RAW"
@@ -9983,7 +10121,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "5dda8abd-8542-4afc-917c-3a0b05efd31f")
+		(uuid "1f87a067-b3e7-4a01-bf6e-7c6347eb14f0")
 	)
 
 	(label "+3V3_RAW"
@@ -9994,7 +10132,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "10a8fea5-19cc-4e02-9e7b-632e5ff884f9")
+		(uuid "6e1a9d11-9278-4506-a4ee-a3b6283f456e")
 	)
 
 	(label "+3V3_RAW"
@@ -10005,7 +10143,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1debd302-56b5-49d0-8969-313dcff8b3c9")
+		(uuid "78ac730d-41c8-4eaf-9dca-cbff26390931")
 	)
 
 	(label "+3V3_RAW"
@@ -10016,7 +10154,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6dff49ad-2186-4c06-85ea-314e3211796f")
+		(uuid "976e0b51-e110-4ea4-9f2f-54cc294e7127")
 	)
 
 	(label "+3V3_RAW"
@@ -10027,7 +10165,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "741f694e-8b36-4ed5-9031-5f6ce7dbcadb")
+		(uuid "098abaf0-18a6-40b7-b4f5-cbbef52018e3")
 	)
 
 	(label "+3V3_RAW"
@@ -10038,7 +10176,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "34ca6f36-fe43-41a6-a9eb-1bffed44d279")
+		(uuid "68aa1bf4-0c9f-4991-93b7-df4819c71f0b")
 	)
 
 	(label "+3V3_RAW"
@@ -10049,7 +10187,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f60a8084-d62c-41f1-bb61-fcfe3de04972")
+		(uuid "71ac07f9-daef-42bc-85b7-7bc4d31a32bb")
 	)
 
 	(label "+3V3_RAW"
@@ -10060,7 +10198,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "91cdfb2f-94fa-4b3f-b652-56566630be0f")
+		(uuid "bf553bd3-6cef-4c9e-99de-9f4e43a00779")
 	)
 
 	(label "+3V3_RAW"
@@ -10071,7 +10209,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "68561b3e-aa7a-44ea-9c07-761e6e6d7c9b")
+		(uuid "d53fe91b-965a-4478-8a14-d4a8becd3ece")
 	)
 
 	(label "+3V3_RAW"
@@ -10082,7 +10220,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f76e8b55-d225-48b8-9e7c-2865b7926ccc")
+		(uuid "20ae2bcb-0489-496d-b611-3a6b3d9cb9cb")
 	)
 
 	(label "+3V3_RAW"
@@ -10093,7 +10231,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "615a2b8c-60e2-4879-ad58-3fbc4ed6fbe0")
+		(uuid "b4900fd6-c100-4276-9d86-8ba4753641c7")
 	)
 
 	(label "SW_A"
@@ -10104,7 +10242,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a8d6f6ec-b60d-4473-81e7-07ebad48553f")
+		(uuid "4de5590a-7116-40c1-a0d0-bee9c186d684")
 	)
 
 	(label "SW_A"
@@ -10115,7 +10253,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "56885d04-709d-4ecf-992a-966d36c0844a")
+		(uuid "d7b2abaa-a7e1-4909-a5db-0576a8003166")
 	)
 
 	(label "SW_B"
@@ -10126,7 +10264,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "3a095070-da42-4519-8371-a617be8a1422")
+		(uuid "5b023f9e-b210-4594-bcd7-746d7ae68d8c")
 	)
 
 	(label "SW_B"
@@ -10137,7 +10275,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c0eb1d48-b1ed-4eaa-ae8c-af6a238c7383")
+		(uuid "d1bf4084-4337-4047-af76-bc200db050fc")
 	)
 
 	(label "FB33"
@@ -10148,7 +10286,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6f43e622-5537-4881-8f9d-4463f103b18f")
+		(uuid "87f2b432-06cc-4126-ae18-bd627bc12367")
 	)
 
 	(label "FB33"
@@ -10159,7 +10297,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "064522c7-35f7-46d2-86ac-43e6252e80d5")
+		(uuid "2e9d6077-28a2-4534-872c-3ea3d076af12")
 	)
 
 	(label "FB33"
@@ -10170,7 +10308,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "227f4a91-53e8-44da-9a77-ce79356ad148")
+		(uuid "b535c364-f3ad-4ce3-84bf-51043e68b773")
 	)
 
 	(label "VAUX33"
@@ -10181,7 +10319,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "635e96d9-076e-4527-aa43-85d97d619685")
+		(uuid "d724447d-47a3-45c7-b0e4-da58aa7a8ed9")
 	)
 
 	(label "VAUX33"
@@ -10192,7 +10330,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "cbf4be7b-3405-4c4a-b819-2d689bb58515")
+		(uuid "7363ab20-2360-47fc-af6b-1f2c0fb4d7c4")
 	)
 
 	(label "EN33"
@@ -10203,7 +10341,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "8a82fb37-17ad-42ee-92bc-af17ae9a0cd6")
+		(uuid "08f4e655-a8c7-4b5f-b394-cc64b400303e")
 	)
 
 	(label "EN33"
@@ -10214,7 +10352,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0fbefdce-be8b-4e0e-971b-0f7c31cb5b1d")
+		(uuid "9713a451-45da-4e35-ad53-051fba6d50b9")
 	)
 
 	(label "PG33"
@@ -10225,7 +10363,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9635a980-a82c-4ff3-87a6-b1aecbda0973")
+		(uuid "e59e9093-a646-470b-8929-16df5d7c0d48")
 	)
 
 	(label "PG33"
@@ -10236,7 +10374,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "aee21f22-289f-4ba4-aec9-787415e4e988")
+		(uuid "b04840d4-ab55-44f6-830a-ebc66bde9829")
 	)
 
 	(label "I2C1_SDA"
@@ -10247,7 +10385,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "939e0ec7-2b28-466f-9f1e-89d400455201")
+		(uuid "4103b2d5-7fbf-4f7c-830a-72435fa9d2fa")
 	)
 
 	(label "I2C1_SDA"
@@ -10258,7 +10396,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7a60b8f6-00fe-4ff6-b0f8-b7c33ea6449c")
+		(uuid "5f7ccdcf-b261-4143-98e3-6261db2a4995")
 	)
 
 	(label "I2C1_SDA"
@@ -10269,7 +10407,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ebbfb687-741e-4d13-84a0-cb7283df7a1f")
+		(uuid "6a91edde-0151-4b78-90ea-06bb7d26a2ef")
 	)
 
 	(label "I2C1_SCL"
@@ -10280,7 +10418,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f8178726-afcb-42c5-8ff3-1ad7deabfcad")
+		(uuid "321bbe71-120b-4b00-b535-db25dffeacca")
 	)
 
 	(label "I2C1_SCL"
@@ -10291,7 +10429,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d0cdb06c-a79b-4a82-8a1d-e124d272d5ef")
+		(uuid "2618b110-f692-4ffb-a206-cc07d3e97cb5")
 	)
 
 	(label "I2C1_SCL"
@@ -10302,7 +10440,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "674eb801-ead5-4acf-873d-c74c7ea02f3c")
+		(uuid "9199fd03-694c-4a5c-b110-4b514910afa2")
 	)
 
 	(label "GPIO_B"
@@ -10313,7 +10451,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "2368572c-b65d-4117-a836-71e1fec46fdd")
+		(uuid "e63b0736-e08c-4d68-880c-bae614bf363b")
 	)
 
 	(label "GPIO_B"
@@ -10324,7 +10462,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "1b113ad1-429b-4f0e-82c0-abe50a04c5b1")
+		(uuid "5d62b3f6-97de-4941-af93-7b4c027a8d79")
 	)
 
 	(label "BUZZ_BASE"
@@ -10335,7 +10473,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ba2f2350-a014-4187-8651-778587d9f3b7")
+		(uuid "a326c121-df9b-4702-a0b9-286a471acfb3")
 	)
 
 	(label "BUZZ_BASE"
@@ -10346,7 +10484,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f850d3a7-e648-47bd-a0c4-cd40ad3c26c9")
+		(uuid "a5691885-f2bc-4b3e-b20f-2b6103f74192")
 	)
 
 	(label "BUZZ_N"
@@ -10357,7 +10495,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ebcf7aa2-3599-49e6-8aef-36e121bb392e")
+		(uuid "07882ef9-328a-4a15-8733-45d6924cff09")
 	)
 
 	(label "BUZZ_N"
@@ -10368,7 +10506,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "a7121e4d-4f44-4a67-ae06-e91894930b4b")
+		(uuid "82e13bb4-140c-404c-9b09-5e7859925cdb")
 	)
 
 	(label "SERVO_EN"
@@ -10379,7 +10517,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "79b6046c-fc1e-44ad-a403-38d095337e2a")
+		(uuid "c39b30ec-4212-4d43-89ad-c7d4ccf22f0b")
 	)
 
 	(label "SERVO_EN"
@@ -10390,7 +10528,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ea7348ba-811b-479b-b30a-e18f9b7cb407")
+		(uuid "637dad06-d7d2-4e00-a95b-6ea49d853c47")
 	)
 
 	(label "SERVO_EN"
@@ -10401,7 +10539,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "3e9559ef-95f9-4451-8a9f-d4d28ad8ee44")
+		(uuid "e781ce04-183c-4844-922d-4903a6964975")
 	)
 
 	(label "PWM1"
@@ -10412,7 +10550,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c2628c10-4d76-43b0-8668-f596681301db")
+		(uuid "441951b4-d411-4ac0-9ecb-bb9bd9bccf25")
 	)
 
 	(label "PWM1"
@@ -10423,7 +10561,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d1d15737-1f2e-45ac-9a35-5c2cfd85feb1")
+		(uuid "d97a9d17-dfbe-4e8f-a4aa-665300b1bc96")
 	)
 
 	(label "PWM2"
@@ -10434,7 +10572,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "90632a32-a41c-41ae-bd95-b5bd6c38f4ea")
+		(uuid "ca1c9808-20c7-456d-95e0-3997e61a0c10")
 	)
 
 	(label "PWM2"
@@ -10445,7 +10583,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "9d268247-bd41-472c-8894-68b38e9d0389")
+		(uuid "be342340-0fbb-4710-94b3-381814e8dc0b")
 	)
 
 	(label "PWM3"
@@ -10456,7 +10594,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "cc6131f7-352b-4083-9ddf-d293e89aef4c")
+		(uuid "e8adc0f3-fac3-406a-b7fa-f3a9a698bc4c")
 	)
 
 	(label "PWM3"
@@ -10467,7 +10605,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "040b6939-10c8-4122-b9c2-8eb816c9b29e")
+		(uuid "c42202c3-5860-41d0-9c59-5dfb4c854111")
 	)
 
 	(label "PWM4"
@@ -10478,7 +10616,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "21ba026f-804f-4f5a-9a0c-e51f57ac0d6c")
+		(uuid "0b932734-747b-4783-923d-e1ce3add7ea9")
 	)
 
 	(label "PWM4"
@@ -10489,7 +10627,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "19a3016c-80f7-4985-888f-c905c87c78d5")
+		(uuid "612f4c28-da23-49cc-90c4-68a16878c3cc")
 	)
 
 	(label "PWM5"
@@ -10500,7 +10638,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "38527cd9-4914-434d-8cbf-2e2873cc5406")
+		(uuid "48165d08-748d-4f35-a6c2-faa2feac6c0f")
 	)
 
 	(label "PWM5"
@@ -10511,7 +10649,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f04659dc-c314-41a4-ac0f-0ebdb244248d")
+		(uuid "8fb6a90c-680b-4372-8924-ececd3a47bcc")
 	)
 
 	(label "PWM6"
@@ -10522,7 +10660,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "0d5a63af-1ab4-4710-95a6-e2b421e18aa9")
+		(uuid "9e6f78d2-1752-4f5d-bc66-26dc27060158")
 	)
 
 	(label "PWM6"
@@ -10533,7 +10671,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "91150bb9-f7e0-48a8-a688-2711d98cbb27")
+		(uuid "7bbdfdd5-4e18-45cf-9172-9dd0d7877c86")
 	)
 
 	(label "PWM7"
@@ -10544,7 +10682,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f01ad044-1703-40a1-9f4e-e5ed59eca326")
+		(uuid "1940f036-7190-4447-841c-39e5c0756fa9")
 	)
 
 	(label "PWM7"
@@ -10555,7 +10693,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c2b66cb9-1dbf-48c7-b093-ae1a2fdd71be")
+		(uuid "a0afcd3b-9f6d-4059-803a-d51ca1f703ea")
 	)
 
 	(label "PWM8"
@@ -10566,7 +10704,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "867eb402-0a04-4a4f-aa05-8931d872cfb3")
+		(uuid "d14dab6a-84c2-41df-b066-b23e0dd94a28")
 	)
 
 	(label "PWM8"
@@ -10577,7 +10715,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "21ba29c6-fbed-4e79-ae01-e9b1ad5d9e0e")
+		(uuid "dd9ded9e-1ab4-4944-bdc1-e9daa5221f5c")
 	)
 
 	(label "GND"
@@ -10588,7 +10726,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "7364523a-3db1-4e87-8c44-c4146d0568db")
+		(uuid "80ba0057-5ccb-4360-ad03-e8bed542e7dc")
 	)
 
 	(label "GND"
@@ -10599,7 +10737,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "04d4050a-3c40-417a-bf3a-62a7d03b81e4")
+		(uuid "aa33991d-7624-4341-8309-d711692ae474")
 	)
 
 	(label "GND"
@@ -10610,7 +10748,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "28444847-94b9-4e8d-87e1-7adfb3a14c43")
+		(uuid "6d5e3bfd-75a0-4787-9d6c-0375ec69c832")
 	)
 
 	(label "GND"
@@ -10621,7 +10759,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "f1de6eea-6e4f-4e09-9b6e-cca40d3d5192")
+		(uuid "7a89559d-d535-4dc7-af7d-c81e719c53c8")
 	)
 
 	(label "GND"
@@ -10632,7 +10770,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b46778ba-6e43-4373-984b-466d316f6b3c")
+		(uuid "35524634-2ab2-481c-be48-4273123ccce0")
 	)
 
 	(label "GND"
@@ -10643,7 +10781,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7ac1c5a0-03fe-4d95-b15c-58fd5e838a1e")
+		(uuid "34989fe5-ce84-41dc-b9eb-a1fc8dcbbb3c")
 	)
 
 	(label "GND"
@@ -10654,7 +10792,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7548e6dd-d66f-4617-becb-9181fff6a3c7")
+		(uuid "3184196f-dd57-4a19-94d5-556357264f20")
 	)
 
 	(label "GND"
@@ -10665,7 +10803,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "0d8e3695-d194-4ffa-8d6a-19642d79ca31")
+		(uuid "73a94a32-ffab-4ab1-b7cf-a1f51ccc5bfe")
 	)
 
 	(label "GND"
@@ -10676,7 +10814,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "dd32bbe6-39ae-4a7b-b8dc-0d8092578eab")
+		(uuid "615c2412-ee43-4bf1-8ad8-9a0b677cbdf8")
 	)
 
 	(label "GND"
@@ -10687,7 +10825,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "9b5d59d7-742b-4001-96df-757c6f4a7bf7")
+		(uuid "d95c457f-0121-4ddb-beb5-4ac7184d6ba2")
 	)
 
 	(label "GND"
@@ -10698,7 +10836,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8d5400d6-a46a-41ca-bd48-0810b8c5377b")
+		(uuid "eb02d5cd-d88a-4dc6-882c-294b4aa3e321")
 	)
 
 	(label "GND"
@@ -10709,7 +10847,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "aa0b89f0-bfd5-48b6-834c-b9ff5d034174")
+		(uuid "3e37e6b4-fa0f-4e8c-b19a-08ac4373b6bb")
 	)
 
 	(label "GND"
@@ -10720,7 +10858,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "62aaf19a-e710-4b44-ac08-7f6c026cc58e")
+		(uuid "4d3190b0-5bff-40ac-a7cd-401eb0b859f2")
 	)
 
 	(label "GND"
@@ -10731,7 +10869,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "130a888e-1fd8-4a33-a8d8-d030de70df6a")
+		(uuid "4ed92da8-8392-40b8-9f2d-de4b0fabf9e0")
 	)
 
 	(label "GND"
@@ -10742,7 +10880,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "95efc28e-99a7-4382-b20c-43f1370179e8")
+		(uuid "e9ee140f-9381-4ed7-ba99-0a5c36497f1e")
 	)
 
 	(label "GND"
@@ -10753,7 +10891,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "4d0caba0-0361-4468-994c-50dd4f12c3b0")
+		(uuid "1ec1511e-c37f-49fa-aafc-fa3c09d3469f")
 	)
 
 	(label "GND"
@@ -10764,7 +10902,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "38720817-7db9-4e39-ac5e-d5c1c0d5d19c")
+		(uuid "94a19a3d-c0de-4f1b-8ad3-2ff8993eb52e")
 	)
 
 	(label "GND"
@@ -10775,7 +10913,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6798235b-578c-42e5-b860-c452ecf2b75e")
+		(uuid "72e6cf44-c2e6-4e2d-83a0-f55709589c01")
 	)
 
 	(label "GND"
@@ -10786,7 +10924,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6363be71-3485-448f-be72-f523508f444e")
+		(uuid "fa26d7ed-8bdc-4119-83ca-3e6c5f76e60f")
 	)
 
 	(label "GND"
@@ -10797,7 +10935,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "260df722-23cd-42fd-b88f-5c349fbe2b61")
+		(uuid "dfc1abfa-796b-4870-8be0-836175de60a4")
 	)
 
 	(label "GND"
@@ -10808,7 +10946,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "174c733e-31b0-4388-93a8-7d60b434a26d")
+		(uuid "f0bbaa36-729e-4db4-ae52-6d59e57685ab")
 	)
 
 	(label "GND"
@@ -10819,7 +10957,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c80e3e01-400a-413f-b4a1-311d1222e56d")
+		(uuid "cdba6072-b850-4efb-a9e8-7643231bc6fd")
 	)
 
 	(label "GND"
@@ -10830,7 +10968,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "2f642583-6a1d-49f1-92e6-c32ef0b360ad")
+		(uuid "ec650638-287e-443c-977a-1a9bcd79212c")
 	)
 
 	(label "GND"
@@ -10841,7 +10979,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "b721d198-9663-47a0-88a0-4162f9361766")
+		(uuid "142f8f21-7233-4606-ab93-96b2209e641f")
 	)
 
 	(label "GND"
@@ -10852,7 +10990,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "96610bcc-67dc-40a2-afe7-2f5078cbe260")
+		(uuid "9020c5d9-0c42-41e5-87f1-bcf1c2400de0")
 	)
 
 	(label "GND"
@@ -10863,7 +11001,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "29cb29ab-567b-4f73-8264-1a4584414a75")
+		(uuid "352036d3-914c-4f9c-b7e4-0c4706d7888e")
 	)
 
 	(label "GND"
@@ -10874,7 +11012,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ee650700-5616-461d-b073-7a15dd197489")
+		(uuid "3132e8d1-771f-4b80-8685-ef5fea8eee10")
 	)
 
 	(label "GND"
@@ -10885,7 +11023,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "9b405940-471b-431f-b405-0f6357799a9b")
+		(uuid "472503a3-ffac-47e1-b2ce-0a897f77ef17")
 	)
 
 	(label "GND"
@@ -10896,7 +11034,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "06dc78c8-282e-4f82-ad5b-6a7e8cef1865")
+		(uuid "e5d77c32-87c0-433a-8811-9eca58bbadcf")
 	)
 
 	(label "GND"
@@ -10907,7 +11045,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "777cc11f-476f-443e-9789-e855ad7c9eaf")
+		(uuid "a93651f7-3550-48b4-bfc9-ca9011bd3c65")
 	)
 
 	(label "GND"
@@ -10918,7 +11056,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "244f8489-e1d6-4b42-a962-df567aba1564")
+		(uuid "2297d84d-b81f-497e-a211-ab639dfedaba")
 	)
 
 	(label "GND"
@@ -10929,7 +11067,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ba0d9afd-2358-42f9-8d4d-9c14ccdef739")
+		(uuid "159446da-5265-485b-b068-411969a2d65d")
 	)
 
 	(label "GND"
@@ -10940,7 +11078,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "6df57894-68bf-4b7f-839b-957217b2bd6c")
+		(uuid "4d90f24a-c59e-457c-a725-70406a78ebc7")
 	)
 
 	(label "GND"
@@ -10951,7 +11089,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "bb7955a7-80e1-4a8f-bb84-5c4f220cc1e1")
+		(uuid "5310f5ed-5994-4b1c-8257-427195b6ce79")
 	)
 
 	(label "GND"
@@ -10962,7 +11100,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "b22c18dc-0201-47b2-86d8-77e24258ccd6")
+		(uuid "5ac13fee-c258-4e1c-b36b-ed4ccd56f502")
 	)
 
 	(label "GND"
@@ -10973,7 +11111,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "c55692d8-01b3-4f7a-ba9b-6c7cdcf06a5e")
+		(uuid "93e4d3e9-1776-48d5-a144-a108104a0dc3")
 	)
 
 	(label "GND"
@@ -10984,7 +11122,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "52462e48-232f-419c-b587-e6b7f88ce26d")
+		(uuid "09c5aece-2ecb-400b-a02c-6f7e77d0e8b9")
 	)
 
 	(label "GND"
@@ -10995,7 +11133,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "7b9049c7-cc83-4c02-bce6-62ac8bcd06f6")
+		(uuid "a7349707-ce1b-44c3-9773-601191275fa6")
 	)
 
 	(label "GND"
@@ -11006,7 +11144,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "8e8e833c-22a9-48d8-bd16-2603f8eda6c3")
+		(uuid "a51e5315-c182-426d-8b4b-85a44ead94c6")
 	)
 
 	(label "GND"
@@ -11017,7 +11155,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "d6845912-e6d4-43e7-8f70-7a8e9ffe068e")
+		(uuid "a1934169-383e-4795-b2e8-eef4fdc91d98")
 	)
 
 	(label "GND"
@@ -11028,7 +11166,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "ffe6f567-deae-4dc6-8050-3d1628297876")
+		(uuid "facb5f00-fe18-45f4-856a-701c5b669f5d")
 	)
 
 	(label "GND"
@@ -11039,7 +11177,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "c7a65079-536a-4dc0-8825-8d8712a36d46")
+		(uuid "85457262-acf4-4175-be27-8d2ae784255c")
 	)
 
 	(label "GND"
@@ -11050,7 +11188,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "daab84e6-d4cc-49c5-9bc5-be5ac2c5b1fa")
+		(uuid "257cbaae-b1d8-431e-99c8-84f329f81685")
 	)
 
 	(label "GND"
@@ -11061,7 +11199,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "814a6cdb-a95b-4f0a-92f7-a1b8794026ed")
+		(uuid "df477c3c-db85-42c2-b1f3-b5e7a1ef1909")
 	)
 
 	(label "GND"
@@ -11072,7 +11210,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "2dd18b75-99b3-40dc-865d-fc9dc8548664")
+		(uuid "bb8d544c-6385-457c-ab81-797f2d1048d3")
 	)
 
 	(label "GND"
@@ -11083,7 +11221,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "2f24a68c-a1de-40a1-8b8b-79e86379156c")
+		(uuid "b850a01d-d8d9-42bc-8345-6508b8dcd302")
 	)
 
 	(label "GND"
@@ -11094,7 +11232,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "1736f2e0-17a1-45ab-a5d8-98656059eb47")
+		(uuid "4012e9a0-bd4a-42b5-b42a-142dc557591f")
 	)
 
 	(label "GND"
@@ -11105,7 +11243,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "e3153ec5-3d50-4955-a8b6-c3bf29784681")
+		(uuid "690733b1-7bee-4a21-b868-ec7440fddde7")
 	)
 
 	(label "GND"
@@ -11116,7 +11254,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "1ff53e67-4afd-4146-a286-95a037d702c7")
+		(uuid "cc5583a9-3ed4-4d89-a51f-ce0efc150049")
 	)
 
 	(label "GND"
@@ -11127,7 +11265,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "bf9beddc-e09d-4ebd-afbe-890b61d880fd")
+		(uuid "97dfc419-88ff-44af-b6a7-ace783d45c2c")
 	)
 
 	(label "GND"
@@ -11138,7 +11276,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "afcfd1df-4dda-43c8-8445-d670602c8479")
+		(uuid "ef357b8f-348e-44c6-adcd-2ee26817a3a1")
 	)
 
 	(label "GND"
@@ -11149,7 +11287,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "4adbbc19-a9b4-4b00-aa39-6562e19ddab0")
+		(uuid "83b56597-f676-4a0d-abde-f78d4bbf8909")
 	)
 
 	(label "GND"
@@ -11160,7 +11298,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "f7598a1e-a3e4-4e48-9b32-0e6c0b59fade")
+		(uuid "ade36c78-f3ef-4aac-b86d-7db8eeb60fa0")
 	)
 
 	(label "GND"
@@ -11171,7 +11309,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "6f16794c-0b20-4bc8-988d-2f7366e248ee")
+		(uuid "9c755666-b156-4948-a9cc-7d9e7f25735f")
 	)
 
 	(label "GND"
@@ -11182,7 +11320,7 @@
 			)
 			(justify right bottom)
 		)
-		(uuid "db6a2497-14b6-4729-a9e7-55c90a8b7f9a")
+		(uuid "46ebfc10-8beb-4639-9e33-6adabdf18909")
 	)
 
 	(label "GND"
@@ -11193,117 +11331,117 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "d145296d-6715-4234-a206-e48e8b318faa")
+		(uuid "47e60fda-4ad6-4d42-a95a-af40ae219b30")
 	)
 
 	(no_connect
 		(at 739.1400 -1.2700)
-		(uuid "bc6b4ca4-c6b0-463a-afcd-ab2858a55138")
+		(uuid "25f695ec-5e55-4422-acb6-45b2f054facc")
 	)
 
 	(no_connect
 		(at 739.1400 1.2700)
-		(uuid "fd54c6dc-d54e-4853-99ea-abe0d1c04d3b")
+		(uuid "4e45fe8e-4129-4440-b9bd-2a94b396637f")
 	)
 
 	(no_connect
 		(at 739.1400 6.3500)
-		(uuid "5eac54b1-b2a0-440f-9e38-86d821fca963")
+		(uuid "294cf1e7-fdfa-4d41-a877-9769ab7181cb")
 	)
 
 	(no_connect
 		(at 739.1400 11.4300)
-		(uuid "0f978108-4b19-4ecf-8826-0a49232f1736")
+		(uuid "2b9c00b8-650e-4abb-8bf6-ea9a7e6d06b1")
 	)
 
 	(no_connect
 		(at 739.1400 13.9700)
-		(uuid "5251204a-9282-4122-b074-18158812c270")
+		(uuid "1de964d7-c8e2-4f38-94e8-aea64bffa4f6")
 	)
 
 	(no_connect
 		(at 739.1400 19.0500)
-		(uuid "a70dae41-4af4-4337-9fe4-52066342b3bb")
+		(uuid "ac089de1-ab00-499a-9539-21bb9530a278")
 	)
 
 	(no_connect
 		(at 739.1400 21.5900)
-		(uuid "e94cb7fe-24ca-441d-978b-f6596add6fbf")
+		(uuid "1daa9d02-cd56-4e6f-9fd4-1f0de9ba8999")
 	)
 
 	(no_connect
 		(at 739.1400 34.2900)
-		(uuid "a5ce0b50-fd5b-4b67-84bb-c674fd6894e8")
+		(uuid "4e49ba69-1483-4368-9f40-c63a7fefe5f4")
 	)
 
 	(no_connect
 		(at 739.1400 36.8300)
-		(uuid "4930862f-4a76-49da-8e3a-2b9c66e3f252")
+		(uuid "379d91c9-7b98-4f5f-aa3a-77a74e7c1184")
 	)
 
 	(no_connect
 		(at 739.1400 39.3700)
-		(uuid "e42d1f9e-3a84-460f-b259-d157dc7605d0")
+		(uuid "5798d7a3-70db-4032-b61c-8bd4e4436313")
 	)
 
 	(no_connect
 		(at 739.1400 41.9100)
-		(uuid "60f94028-b47e-476b-b8c7-08818b11b0db")
+		(uuid "23cf4f66-015f-4904-b306-dd7e203b0a66")
 	)
 
 	(no_connect
 		(at 739.1400 46.9900)
-		(uuid "d7976e8a-5c08-4f45-95bc-111e3fcb74c6")
+		(uuid "b0fd00dc-9ee2-4773-b837-a37f5da74f9e")
 	)
 
 	(no_connect
 		(at 739.1400 49.5300)
-		(uuid "3b0bbba8-dd54-4449-a7af-64d990dafc93")
+		(uuid "939b86dc-b0c4-40f0-8df0-1c2af76b0872")
 	)
 
 	(no_connect
 		(at 739.1400 52.0700)
-		(uuid "b05389d4-0c17-4190-aa2d-2056db81a078")
+		(uuid "de03866e-e647-4595-a468-ea350c47e151")
 	)
 
 	(no_connect
 		(at 739.1400 54.6100)
-		(uuid "574e4c27-f686-4300-8a65-1e92a424d1a7")
+		(uuid "70b2d27b-7a96-448e-b91e-e14b97a08660")
 	)
 
 	(no_connect
 		(at 739.1400 59.6900)
-		(uuid "5d9b2545-b2c5-4916-a29f-8be34d0f7fc7")
+		(uuid "2d8c78b6-7cb1-49f3-ab9a-2424edb946b7")
 	)
 
 	(no_connect
 		(at 739.1400 62.2300)
-		(uuid "0cf73ec9-e875-4884-9dde-b4590fea19c7")
+		(uuid "57ad5405-261c-49cd-a5b5-0739c4b396d0")
 	)
 
 	(no_connect
 		(at 739.1400 87.6300)
-		(uuid "34bb449b-b30f-4931-ba5e-3c5caae275f7")
+		(uuid "7345ed77-5169-4474-8e73-74b905e20d43")
 	)
 
 	(no_connect
 		(at 739.1400 90.1700)
-		(uuid "62dd7a2b-006d-4a2e-afd6-8a4b3cf02d69")
+		(uuid "23af2470-b07f-468a-96f9-27c0792339f1")
 	)
 
 	(no_connect
 		(at 739.1400 100.3300)
-		(uuid "846ee39e-3313-4b0d-a6a1-b3b489431ec9")
+		(uuid "18bcd371-39cd-49e7-a209-bb1a4cfac1ba")
 	)
 
 	(no_connect
 		(at 739.1400 102.8700)
-		(uuid "6d35eda3-63d8-4f32-9008-6b665f28fc71")
+		(uuid "dd52b589-8413-4bab-a7d6-1f5f14373ab6")
 	)
 
 	(no_connect
 		(at 739.1400 105.4100)
-		(uuid "9d3b8d78-5137-440a-852f-285b437fbc0c")
+		(uuid "061d3bba-49bc-48c9-b96d-219a4053a092")
 	)
 
 )
