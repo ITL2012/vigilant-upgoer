@@ -15,4 +15,5 @@
   (lib (name "MountingHole")(type "KiCad")(uri "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/MountingHole.pretty")(options "")(descr ""))
   (lib (name "Package_SO")(type "KiCad")(uri "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Package_SO.pretty")(options "")(descr ""))
   (lib (name "Connector_FFC-FPC")(type "KiCad")(uri "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Connector_FFC-FPC.pretty")(options "")(descr ""))
+  (lib (name "Package_SON")(type "KiCad")(uri "/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/Package_SON.pretty")(options "")(descr ""))
 )

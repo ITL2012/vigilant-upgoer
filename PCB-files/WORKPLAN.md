@@ -95,9 +95,22 @@ From the main board's exported netlist; J1 and J2 verified identical pin-for-pin
    ERC is 0 errors, 1 warning — the same pre-existing benign one.
 3. **Rewrite `RIBBON_STANDARD.md`** against §2. It is the contract for two other boards and it is
    currently 10 pins out (it says a 40-pin `FH12-40S`).
-4. **BOM** per board with LCSC codes. Still to settle: the 6 A polyfuse, the SS310, the M2.5
-   standoffs, the Wio-S3 (**must be the -N variant, SKU 100079384**, or the board has no antennas),
-   and the servos (6 V or 8.4 V — it decides the rail cap).
+4. **BOM / sourcing — started, NOT finished.** The **power board v4 has been fully audited
+   line-by-line** and five real faults fixed: a 2 A JST PH on the 6 A pack feed; a **3-pin symbol on
+   an 8-pad SO-8** putting the gate on a source pad; the **MMBT3904's base and collector swapped**;
+   a **2 x 2 mm land pattern for a 3 x 3 mm TPS63060** (leads miss by ~0.46 mm per side — fatal);
+   and an SS310/SMA catch diode below TI's stated peak-current rule. All detail, with citations and
+   the verified DigiKey data, in `Power board servo + buzzer/SOURCING_v4.md`.
+   **BLOCKER: the TPS63060DSCR 3.3 V regulator is out of stock at DigiKey with a 20-week lead time**
+   — the document lists three options; none is chosen yet.
+   **Still to do:** source the ~30 remaining power-board lines, and **audit the main board's and
+   daughterboard's BOMs the same way** (neither has been). Also still to settle: the 6 A polyfuse,
+   the M2.5 standoffs, the Wio-S3 (**must be the -N variant, SKU 100079384**, or the board has no
+   antennas), and the servos (6 V or 8.4 V — it decides the rail cap).
+   Sourcing method: DigiKey's search pages are Cloudflare-walled in a browser, but **`web_extract`
+   reads product-detail URLs**, and the saved full text in `~/.hermes/cache/web/*.md` should be
+   **grepped** (`Supplier Device Package`, `In Stock`, `Unit Price`) rather than read — the pages are
+   100 KB of navigation with the data in the middle.
 5. **Route all three boards.** Nothing is routed anywhere: **0 track segments on all three**.
    Freerouting **is now installed** (`~/.kicad-mcp/freerouting.jar`, 64 MB, Java 25 present), so
    `export_dsn` → route → `import_ses` is available — but the daughterboard and power board have no
