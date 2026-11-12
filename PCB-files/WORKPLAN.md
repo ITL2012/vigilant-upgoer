@@ -111,14 +111,25 @@ From the main board's exported netlist; J1 and J2 verified identical pin-for-pin
    is now login-gated, so both live in the project's own `PowerBoard.kicad_sym` / `PowerBoard.pretty`;
    the footprint is TI's RNM0015A geometry cross-checked against the drawing's stated dimensions.
    v4 is back to **0 errors, 0 warnings, 37/37 nets, J7 50/50**.
-   **Still to do:** source the ~30 remaining power-board lines, and **audit the main board's and
-   daughterboard's BOMs the same way** (neither has been). Also still to settle: the 6 A polyfuse,
-   the M2.5 standoffs, the Wio-S3 (**must be the -N variant, SKU 100079384**, or the board has no
-   antennas), and the servos (6 V or 8.4 V — it decides the rail cap).
-   Sourcing method: DigiKey's search pages are Cloudflare-walled in a browser, but **`web_extract`
-   reads product-detail URLs**, and the saved full text in `~/.hermes/cache/web/*.md` should be
-   **grepped** (`Supplier Device Package`, `In Stock`, `Unit Price`) rather than read — the pages are
-   100 KB of navigation with the data in the middle.
+   **The main board and daughterboard are now audited too** — `Flight controller v2/BOM_AUDIT.md`
+   and `Daughterboard GPS + Wio-S3/BOM_AUDIT.md`. Those turned up a **third won't-work fault**: the
+   two 74AHCT1G125 level shifters need **4.5-5.5 V** and the daughterboard feeds them 3.3 V, so they
+   were both broken *and* unnecessary (V_IO = 3.3 V makes the GNSS's I/O 3.3 V CMOS) — **removed,
+   UART wired straight through**. Also: **D1 (WS2812B) marked DNP** (3.5-5.3 V part on a 3.3 V rail),
+   **U9 switched to ST's own HLGA-10 land pattern**, and **F1's value now names the part**
+   (Eaton PTSLR06036V150).
+   **Two parts are OBSOLETE and need a substitution decision — same package, so no PCB change:**
+   **LIS3MDL → LIS2MDLTR** (both `LGA 2x2 12 leads`) and **LSM6DS3TR → LSM6DSOTR or LSM6DS3TR-C**
+   (all `LGA-14L 2.5x3`). Neither replacement is comfortably in stock — general MEMS shortage.
+   **U1 STM32H7R3Z8T6** has a 52-week DigiKey lead; **ST's own eStore has it in stock at $8.61**.
+   **Still to source:** ~30 power-board lines, and on the main board U6 APS6404L, U8 BMP581,
+   J3 GCT USB4105, J11 DM3D-SF, D2 PESD5V0S2BA, Q1 DMP2035U, F1, plus the passives. Also still to
+   settle: the 6 A polyfuse, the M2.5 standoffs, the Wio-S3 (**must be the -N variant, SKU
+   100079384**, or the board has no antennas), and the servos (6 V or 8.4 V — decides the rail cap).
+   Sourcing method: a browser and `curl` are both Cloudflare-walled, but **`web_extract` reads
+   DigiKey SEARCH pages** (`/en/products/result?keywords=…`) as well as product-detail URLs — so
+   five parts resolve per call and the DigiKey part number, package and price come back directly.
+   Its *filter* pages are the ones that return 100 KB of navigation.
 5. **Route all three boards.** Nothing is routed anywhere: **0 track segments on all three**.
    Freerouting **is now installed** (`~/.kicad-mcp/freerouting.jar`, 64 MB, Java 25 present), so
    `export_dsn` → route → `import_ses` is available — but the daughterboard and power board have no

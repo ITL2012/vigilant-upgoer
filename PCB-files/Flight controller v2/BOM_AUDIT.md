@@ -63,6 +63,35 @@ The 6 V rating against a 3.3 V rail is 1.8×, which is fine. **F1's value now re
 "Polyfuse 1.5A PTSLR06036V150".** (The 8 V members of the same series stop at 1.0 A hold in 0603,
 so the 6 V part is the one that reaches 1.5 A.)
 
+### 1.4 **U5 (LIS3MDL) is obsolete — the replacement is the same package**  (BOM only, PCB unaffected)
+
+ST's own product page for the LIS3MDL says: **"Obsolete. Out of Production."** The footprint is
+right (DigiKey and SnapEDA both give **12-LGA (2x2) / VFLGA-12, 12 pins**, matching
+`Package_LGA:LGA-12_2x2mm_P0.5mm`), so **the board does not change** — but the part cannot be
+ordered new.
+
+ST's active replacement is the **LIS2MDLTR**, and its package is **`LGA2X2X0.7 12 LEADS`** — a
+**LGA-12 2 × 2 mm**, the same land pattern. So it is a **drop-in on the existing footprint**;
+firmware needs updating (different WHO_AM_I and register set). Stock: 20,000 at Future Electronics
+($1.41 at 10k), $2.53 1-off at Newark, 32-week lead.
+
+### 1.5 **U7 (LSM6DS3TR) is obsolete too — same story**  (BOM only, PCB unaffected)
+
+ST has moved the LSM6DS3TR to obsolete and no authorised distributor has orderable stock. The
+footprint is confirmed right by DigiKey's own field: **`Supplier Device Package 14-LGA (2.5x3)`**,
+matching `Package_LGA:LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y`.
+
+Two same-package options, and **both fit the existing footprint**:
+
+| part | status | package | DigiKey | stock / price |
+|---|---|---|---|---|
+| LSM6DS3TR-C | Active, same die family as the -TR | 14-VFLGA, `14-LGA (2.5x3)` | `/18085098` | **0 — backorder** |
+| **LSM6DSOTR** | **Active**, ST's recommended replacement | **`LGA 14L 2.5x3x0.86 mm`** | `/9586579` | 0 at Mouser, **$6.92 1-off**, 4,931 on order |
+
+**Neither is comfortably available** — there is a general MEMS shortage and both ST IMUs are
+affected. This is a purchasing risk, not a design fault: the board accepts either, and DigiKey's own
+substitute list for the LSM6DS3TR-C names the LSM6DSOTR ("MFR Recommended", 64 in stock).
+
 ## 2. Checked and correct — the noteworthy ones
 
 | ref | part | checked |
@@ -85,14 +114,32 @@ so the 6 V part is the one that reaches 1.5 A.)
 | C13–C15 | 2.2 µF, 0603 | the STM32H7's VCAP1–3 — 2.2 µF is what the part requires ✓ |
 | C39–C41 | 10 µF, **0603** | exists at 10 V+; the rail is 3.3 V so 10 V X5R is ample ✓ |
 
-## 3. Still to source on DigiKey
+## 3. Sourcing — DigiKey data gathered so far (2026-11-11)
 
-U1 STM32H7R3Z8T6, U2/U3 W25Q128JVS, U5 LIS3MDL, U6 APS6404L-3SQN-ZR, U7 LSM6DS3, U8 BMP581,
-U9 LPS22HH, U10 USBLC6-2SC6, J3 GCT USB4105, J11 Hirose DM3D-SF, D2 PESD5V0S2BA, Q1 DMP2035U,
-SW1/SW2 TL3342, F1 PTSLR06036V150, plus the passives (the 0603s are best ordered as one series,
-e.g. Yageo RC0603FR-07).
+**Verified on DigiKey** — the DigiKey part number, the package DigiKey itself states, and the price:
 
-**M2.5 standoffs** are still needed and their length is set by the stack — not yet chosen.
+| ref | part | DigiKey PN | DigiKey package field | price (1-off) | note |
+|---|---|---|---|---|---|
+| U1 | STM32H7R3Z8T6 | **497-STM32H7R3Z8T6-ND** | `144-LQFP (20x20)` ✓ | — | DigiKey lead 52 wk; **ST's own eStore has it in stock, $8.61 (1-9), $6.90 (10-24)** |
+| U2, U3 | W25Q128JVSIQ | — | `8SOIC` ✓ | **$4.21** | |
+| U9 | LPS22HH | — | — | — | ST datasheet: HLGA-10L 2.0 × 2.0 × 0.73 mm ✓ |
+| U10 | USBLC6-2SC6 | `/1040559` (ST), `4518-USBLC6-2SC6CT-ND` (UMW) | `SOT-23-6` ✓ | ~$0.81 (UMW) | LCSC/JLCPCB **C7519** |
+| J1, J2 | FH12-50S-0.5SH | `/273536` (and `(55)` = `/1110330`) | — | — | Hirose; the series datasheet lists 30/40/45/50/53 contacts |
+| SW1, SW2 | TL3342 | base product `/472571` | — | — | E-Switch |
+| U5 | LIS3MDLTR | `/4309733` | `12-LGA (2x2)` ✓ | — | **obsolete — use LIS2MDLTR** |
+| U7 | LSM6DS3TR | — | — | — | **obsolete — use LSM6DSOTR** (`/9586579`) |
+| D1 | WS2812B | — | — | — | DNP, not ordered |
+| U1… | STM32H7S3Z8T6 | `/22485821` | 144-LQFP | $11.10 | the -S3 variant, same package, if the -R3 is unobtainable |
+
+**Method note that makes this affordable:** DigiKey's *search* pages
+(`/en/products/result?keywords=…`) are **readable with `web_extract`**, not just product-detail
+URLs — so five parts can be resolved per call. Its *filter* pages are the ones that come back as
+100 KB of navigation.
+
+**Still to source:** U6 APS6404L-3SQN-ZR, U8 BMP581, J3 GCT USB4105, J11 Hirose DM3D-SF,
+D2 PESD5V0S2BA, Q1 DMP2035U, F1 PTSLR06036V150, and the passives (the 0603s are best ordered as one
+series, e.g. Yageo RC0603FR-07). **M2.5 standoffs** are still needed and their length is set by the
+stack.
 
 ## 4. Unchanged open items
 
