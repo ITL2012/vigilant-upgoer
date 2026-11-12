@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/Users/isaac/Documents/Kicad Projects/vigilant-upgoer/PCB-files/Flight controller v2/Flight controller v2.kicad_sch")
-		(date "2026-11-12T00:31:45")
+		(date "2026-11-12T04:00:21")
 		(tool "Eeschema 10.0.6")
 		(sheet
 			(number "1")
@@ -93,7 +93,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "74eed0ad-02cd-42c0-90f4-73b7e08b2cf2")
+			(tstamps "e0f31430-f871-45f1-8102-7451ea688a16")
 			(units
 				(unit
 					(name "A")
@@ -147,7 +147,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a59728ae-ee47-4857-a669-c32ae07bc019")
+			(tstamps "66faf8e3-875d-4a16-8873-a5ac86c6bb42")
 			(units
 				(unit
 					(name "A")
@@ -201,7 +201,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4356f987-7c4e-405d-b7ef-f290f802ff78")
+			(tstamps "efbcf1a5-c4ed-4d37-bcb8-2bd6ea0505cb")
 			(units
 				(unit
 					(name "A")
@@ -255,7 +255,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2dc36b6d-37c8-48ca-bc0c-46783f1b6225")
+			(tstamps "94a5ed0e-3ddc-4d0b-ad0e-5c09355736e5")
 			(units
 				(unit
 					(name "A")
@@ -309,7 +309,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "56a841fc-c4de-4244-991c-45de869a112a")
+			(tstamps "0c220de8-ecd8-4392-9ebe-acd7740bbe0c")
 			(units
 				(unit
 					(name "A")
@@ -363,7 +363,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "bc9de993-2873-4193-876e-cd25dcf4a604")
+			(tstamps "c01fa5a9-6b88-4215-b238-3b9f317402ab")
 			(units
 				(unit
 					(name "A")
@@ -417,7 +417,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "95213f1e-44fa-40de-8898-a2b215a50b11")
+			(tstamps "ac39d9ca-37db-4999-b197-b25ee818a8aa")
 			(units
 				(unit
 					(name "A")
@@ -471,7 +471,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "174c948d-9e46-4310-b6c2-258afe391c89")
+			(tstamps "f54fbf5e-c9dd-4bb0-962e-e6905d271f27")
 			(units
 				(unit
 					(name "A")
@@ -525,7 +525,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "05e79101-33a3-45db-be59-14320524f6c0")
+			(tstamps "6950f436-f27f-4017-898f-d7bb991cb819")
 			(units
 				(unit
 					(name "A")
@@ -579,7 +579,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e4baa88b-4bb7-4c2f-833f-b9d6ffd07251")
+			(tstamps "97df494a-3906-48a4-972a-532a0f1fc386")
 			(units
 				(unit
 					(name "A")
@@ -633,7 +633,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e236a168-f51b-4e38-813a-cf9887c7c8b2")
+			(tstamps "601c9709-8640-4db6-ae05-4b1f33f96010")
 			(units
 				(unit
 					(name "A")
@@ -687,7 +687,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7c60921b-941a-4b39-b537-b938cbd4d186")
+			(tstamps "afb1549d-abad-4253-bf07-e75e19c60f5a")
 			(units
 				(unit
 					(name "A")
@@ -741,7 +741,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c128d991-04b5-42d8-8f63-9c7db23eda33")
+			(tstamps "2d53b6fd-d708-417e-9e0f-cec08938e1e9")
 			(units
 				(unit
 					(name "A")
@@ -795,7 +795,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1311dbfc-b388-40ff-bb1c-39df35e58b8a")
+			(tstamps "3787424b-9754-4b5c-a697-78145bbb87ac")
 			(units
 				(unit
 					(name "A")
@@ -849,7 +849,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4a52ee5d-ba92-46ce-9a7b-6fae058de065")
+			(tstamps "b41c20ad-8122-41f7-86d1-7c668737c416")
 			(units
 				(unit
 					(name "A")
@@ -903,7 +903,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "bc870dfa-6c90-4fc9-9b8b-e7cf8493ba3a")
+			(tstamps "cdd077ee-c557-41d4-91d7-f4b85f371531")
 			(units
 				(unit
 					(name "A")
@@ -957,7 +957,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3ca51e12-06fc-47fb-bd9c-1ba45133458b")
+			(tstamps "a069cfa5-dd59-45e9-8c07-230dbc58fa27")
 			(units
 				(unit
 					(name "A")
@@ -1011,7 +1011,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ac969580-a46f-4a7b-b3c9-91d31cdf9d8b")
+			(tstamps "2b1b3d1e-d460-47a9-940a-3e21227a1778")
 			(units
 				(unit
 					(name "A")
@@ -1065,7 +1065,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cae6de9a-0b3a-43ad-bada-4839357cd936")
+			(tstamps "cce59917-8ce8-4546-b725-dd5dc685ea63")
 			(units
 				(unit
 					(name "A")
@@ -1119,7 +1119,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "512e0340-8fd8-40a2-8b64-61944c5d566b")
+			(tstamps "33eaefe5-0ea0-4968-a26f-f2ddf2c3dbe2")
 			(units
 				(unit
 					(name "A")
@@ -1173,7 +1173,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ed948da2-0b37-4762-b7a3-91d204ec24b4")
+			(tstamps "78a97831-165a-4741-b07d-b7fe2d307206")
 			(units
 				(unit
 					(name "A")
@@ -1227,7 +1227,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d21829ba-d609-488f-8aaa-6338f073be8a")
+			(tstamps "5a0dfae4-229d-4031-a099-cafa318d7888")
 			(units
 				(unit
 					(name "A")
@@ -1281,7 +1281,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8989f764-e110-44f9-a92d-9f680d59be7f")
+			(tstamps "338b43ce-4f8b-4203-924c-6c7743f15bbd")
 			(units
 				(unit
 					(name "A")
@@ -1335,7 +1335,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fbbed6da-9a68-4d0c-ae9a-354dfe16a90a")
+			(tstamps "20e7380a-5ca9-4798-85f5-28323304a3ea")
 			(units
 				(unit
 					(name "A")
@@ -1389,7 +1389,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "781f7904-d929-4c09-9242-91bd7049246a")
+			(tstamps "d5d3d414-046b-46ec-a68c-bbfa8d1862fd")
 			(units
 				(unit
 					(name "A")
@@ -1443,7 +1443,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c44c90b8-43f4-43d3-b525-e6c78ea7c2a2")
+			(tstamps "3a72cdb1-5446-4237-b656-273900899ef5")
 			(units
 				(unit
 					(name "A")
@@ -1497,7 +1497,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cfba52c0-aada-4c42-851b-6e8c4bdcc024")
+			(tstamps "084b4c8b-7bf2-4c47-aff2-05f5dc7ff1bf")
 			(units
 				(unit
 					(name "A")
@@ -2216,22 +2216,22 @@
 		)
 		(comp
 			(ref "D1")
-			(value "WS2812B")
-			(footprint "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm")
+			(value "RGB LED common anode")
+			(footprint "LED_SMD:LED_Cree-PLCC4_3.2x2.8mm_CCW")
 			(datasheet "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf")
 			(description "RGB LED with integrated controller")
 			(fields
 				(field
-					(name "Footprint") "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm")
+					(name "Footprint") "LED_SMD:LED_Cree-PLCC4_3.2x2.8mm_CCW")
 				(field
 					(name "Datasheet") "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf")
 				(field
 					(name "Description") "RGB LED with integrated controller")
 			)
 			(libsource
-				(lib "LED")
-				(part "WS2812B")
-				(description "RGB LED with integrated controller")
+				(lib "Device")
+				(part "LED_ARGB")
+				(description "RGB LED, anode/red/green/blue")
 			)
 			(property
 				(name "Sheetname")
@@ -2242,15 +2242,12 @@
 				(value "Flight controller v2.kicad_sch")
 			)
 			(property
-				(name "dnp")
-			)
-			(property
 				(name "ki_keywords")
-				(value "RGB LED NeoPixel addressable")
+				(value "LED RGB diode")
 			)
 			(property
 				(name "ki_fp_filters")
-				(value "LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*")
+				(value "LED* LED_SMD:* LED_THT:*")
 			)
 			(sheetpath
 				(names "/")
@@ -2262,16 +2259,16 @@
 					(name "A")
 					(pins
 						(pin
-							(num "4")
-						)
-						(pin
-							(num "1")
+							(num "2")
 						)
 						(pin
 							(num "3")
 						)
 						(pin
-							(num "2")
+							(num "4")
+						)
+						(pin
+							(num "1")
 						)
 					)
 				)
@@ -3471,7 +3468,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2b6922da-8d40-448e-be51-fdcf3ef65d99")
+			(tstamps "e8cf2b50-28a4-411f-a948-97ab37e83c1b")
 			(units
 				(unit
 					(name "A")
@@ -3525,7 +3522,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "307d6904-8c8e-458d-92cd-cfab4377b502")
+			(tstamps "e908cf25-a680-4f4f-878c-d9b9ba8302cb")
 			(units
 				(unit
 					(name "A")
@@ -3579,7 +3576,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ee14b74c-2ff6-44f8-a44e-a35a6c1e0b84")
+			(tstamps "b69a10fb-7047-40b4-a158-a5e5b0ea69d1")
 			(units
 				(unit
 					(name "A")
@@ -3633,7 +3630,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f02ec1c1-1435-4a30-8c80-4edeac216251")
+			(tstamps "55130cec-68ee-4eeb-8b1e-b2dff03c03f1")
 			(units
 				(unit
 					(name "A")
@@ -3687,7 +3684,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e63caeb4-ddab-4d52-9e6e-e1f94c98ec20")
+			(tstamps "5252c37d-188c-4c09-bcea-06c8203f1ae5")
 			(units
 				(unit
 					(name "A")
@@ -3741,7 +3738,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0ff650fb-0b86-4551-ac01-8691487d1e52")
+			(tstamps "7f803cc2-c0fe-4d7a-852e-648c9b7b01b4")
 			(units
 				(unit
 					(name "A")
@@ -3795,7 +3792,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "734a4e7f-6963-4e7e-8e41-9a991c3e7ecc")
+			(tstamps "e8ef7e6d-6714-4af3-b254-4f319d8d3fae")
 			(units
 				(unit
 					(name "A")
@@ -3849,7 +3846,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "24eef769-3651-499d-811b-d1f3360e6389")
+			(tstamps "559ae827-baf3-46f1-a208-3da91092fc75")
 			(units
 				(unit
 					(name "A")
@@ -3903,7 +3900,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a8c01fa0-fcbe-49a9-a9ba-920bb3909340")
+			(tstamps "04a0d869-85f9-4abb-8683-8a5c65ef2016")
 			(units
 				(unit
 					(name "A")
@@ -3957,7 +3954,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "948a4907-e01c-4800-807b-441f458977ad")
+			(tstamps "6dbb205b-7392-486a-89f5-aaa1c135e08d")
 			(units
 				(unit
 					(name "A")
@@ -4930,6 +4927,168 @@
 				(tstamps "/")
 			)
 			(tstamps "54ef4523-c2d4-48df-9243-2d3498c8e593")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R29")
+			(value "130")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Flight controller v2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "861b2970-3339-4467-b311-f5374b92a309")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R30")
+			(value "120")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Flight controller v2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b5bb48d2-7560-4edc-b9e3-84f88aac21d5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R31")
+			(value "120")
+			(footprint "Resistor_SMD:R_0603_1608Metric")
+			(description "Resistor")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0603_1608Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Root")
+			)
+			(property
+				(name "Sheetfile")
+				(value "Flight controller v2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "57c65058-9676-4d1c-82aa-c9817c8971a1")
 			(units
 				(unit
 					(name "A")
@@ -6699,6 +6858,52 @@
 		)
 		(libpart
 			(lib "Device")
+			(part "LED_ARGB")
+			(description "RGB LED, anode/red/green/blue")
+			(footprints
+				(fp "LED*")
+				(fp "LED_SMD:*")
+				(fp "LED_THT:*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "LED_ARGB")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "RGB LED, anode/red/green/blue")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "RK")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "GK")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "BK")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
 			(part "Polyfuse")
 			(description "Resettable fuse, polymeric positive temperature coefficient")
 			(footprints
@@ -6971,49 +7176,6 @@
 					(num "SH")
 					(name "SH")
 					(type "passive")
-				)
-			)
-		)
-		(libpart
-			(lib "LED")
-			(part "WS2812B")
-			(description "RGB LED with integrated controller")
-			(docs "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf")
-			(footprints
-				(fp "LED*WS2812*PLCC*5.0x5.0mm*P3.2mm*")
-			)
-			(fields
-				(field
-					(name "Reference") "D")
-				(field
-					(name "Value") "WS2812B")
-				(field
-					(name "Footprint") "LED_SMD:LED_WS2812B_PLCC4_5.0x5.0mm_P3.2mm")
-				(field
-					(name "Datasheet") "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf")
-				(field
-					(name "Description") "RGB LED with integrated controller")
-			)
-			(pins
-				(pin
-					(num "1")
-					(name "VDD")
-					(type "power_in")
-				)
-				(pin
-					(num "2")
-					(name "DOUT")
-					(type "output")
-				)
-				(pin
-					(num "3")
-					(name "VSS")
-					(type "power_in")
-				)
-				(pin
-					(num "4")
-					(name "DIN")
-					(type "input")
 				)
 			)
 		)
@@ -8211,10 +8373,6 @@
 			(uri "/Users/isaac/Documents/Kicad Projects/vigilant-upgoer/PCB-files/Flight controller v2/FlightControllerV2.kicad_sym")
 		)
 		(library
-			(logical "LED")
-			(uri "${KICAD10_SYMBOL_DIR}/LED.kicad_sym")
-		)
-		(library
 			(logical "MCU_ST_STM32H7")
 			(uri "${KICAD10_SYMBOL_DIR}/MCU_ST_STM32H7.kicad_sym")
 		)
@@ -8420,8 +8578,8 @@
 			(node
 				(ref "D1")
 				(pin "1")
-				(pinfunction "VDD_1")
-				(pintype "power_in")
+				(pinfunction "A_1")
+				(pintype "passive")
 			)
 			(node
 				(ref "J11")
@@ -9195,6 +9353,70 @@
 		)
 		(net
 			(code "20")
+			(name "/LEDB_K")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "4")
+				(pinfunction "BK_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R31")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "21")
+			(name "/LEDG_K")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "3")
+				(pinfunction "GK_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R30")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "/LEDR_K")
+			(class "Default")
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "RK_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R29")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "23")
+			(name "/LED_B")
+			(class "Default")
+			(node
+				(ref "R31")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "106")
+				(pinfunction "PD2_106")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "24")
 			(name "/LED_ERR")
 			(class "Default")
 			(node
@@ -9221,7 +9443,23 @@
 			)
 		)
 		(net
-			(code "21")
+			(code "25")
+			(name "/LED_G")
+			(class "Default")
+			(node
+				(ref "R30")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "105")
+				(pinfunction "PD1_105")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "26")
 			(name "/LED_MCU")
 			(class "Default")
 			(node
@@ -9243,7 +9481,7 @@
 			)
 		)
 		(net
-			(code "22")
+			(code "27")
 			(name "/LED_PWR")
 			(class "Default")
 			(node
@@ -9259,7 +9497,23 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "28")
+			(name "/LED_R")
+			(class "Default")
+			(node
+				(ref "R29")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "104")
+				(pinfunction "PD0_104")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "29")
 			(name "/LIS3_C1")
 			(class "Default")
 			(node
@@ -9275,7 +9529,7 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "30")
 			(name "/LIS3_INT")
 			(class "Default")
 			(node
@@ -9292,7 +9546,7 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "31")
 			(name "/NRST")
 			(class "Default")
 			(node
@@ -9314,7 +9568,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "32")
 			(name "/PWM1")
 			(class "Default")
 			(node
@@ -9337,7 +9591,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "33")
 			(name "/PWM2")
 			(class "Default")
 			(node
@@ -9360,7 +9614,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "34")
 			(name "/PWM3")
 			(class "Default")
 			(node
@@ -9383,7 +9637,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "35")
 			(name "/PWM4")
 			(class "Default")
 			(node
@@ -9406,7 +9660,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "36")
 			(name "/PWM5")
 			(class "Default")
 			(node
@@ -9429,7 +9683,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "37")
 			(name "/PWM6")
 			(class "Default")
 			(node
@@ -9452,7 +9706,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "38")
 			(name "/PWM7")
 			(class "Default")
 			(node
@@ -9475,7 +9729,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "39")
 			(name "/PWM8")
 			(class "Default")
 			(node
@@ -9498,7 +9752,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "40")
 			(name "/Q1_GATE")
 			(class "Default")
 			(node
@@ -9514,7 +9768,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "41")
 			(name "/SD_CD")
 			(class "Default")
 			(node
@@ -9531,7 +9785,7 @@
 			)
 		)
 		(net
-			(code "36")
+			(code "42")
 			(name "/SD_DAT1")
 			(class "Default")
 			(node
@@ -9547,7 +9801,7 @@
 			)
 		)
 		(net
-			(code "37")
+			(code "43")
 			(name "/SD_DAT2")
 			(class "Default")
 			(node
@@ -9563,7 +9817,7 @@
 			)
 		)
 		(net
-			(code "38")
+			(code "44")
 			(name "/SD_SPI4_CS")
 			(class "Default")
 			(node
@@ -9580,7 +9834,7 @@
 			)
 		)
 		(net
-			(code "39")
+			(code "45")
 			(name "/SD_SPI4_MISO")
 			(class "Default")
 			(node
@@ -9602,7 +9856,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "46")
 			(name "/SD_SPI4_MOSI")
 			(class "Default")
 			(node
@@ -9624,7 +9878,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "47")
 			(name "/SD_SPI4_SCK")
 			(class "Default")
 			(node
@@ -9641,7 +9895,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "48")
 			(name "/SPI1_MISO")
 			(class "Default")
 			(node
@@ -9658,7 +9912,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "49")
 			(name "/SPI1_MOSI")
 			(class "Default")
 			(node
@@ -9675,7 +9929,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "50")
 			(name "/SPI1_NSS")
 			(class "Default")
 			(node
@@ -9697,7 +9951,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "51")
 			(name "/SPI1_SCK")
 			(class "Default")
 			(node
@@ -9714,7 +9968,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "52")
 			(name "/SPI2_CS1")
 			(class "Default")
 			(node
@@ -9737,7 +9991,7 @@
 			)
 		)
 		(net
-			(code "47")
+			(code "53")
 			(name "/SPI2_CS2")
 			(class "Default")
 			(node
@@ -9760,7 +10014,7 @@
 			)
 		)
 		(net
-			(code "48")
+			(code "54")
 			(name "/SPI2_MISO")
 			(class "Default")
 			(node
@@ -9783,7 +10037,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "55")
 			(name "/SPI2_MOSI")
 			(class "Default")
 			(node
@@ -9806,7 +10060,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "56")
 			(name "/SPI2_SCK")
 			(class "Default")
 			(node
@@ -9829,7 +10083,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "57")
 			(name "/SPI3_MISO")
 			(class "Default")
 			(node
@@ -9852,7 +10106,7 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "58")
 			(name "/SPI3_MOSI")
 			(class "Default")
 			(node
@@ -9875,7 +10129,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "59")
 			(name "/SPI3_NSS")
 			(class "Default")
 			(node
@@ -9892,7 +10146,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "60")
 			(name "/SPI3_SCK")
 			(class "Default")
 			(node
@@ -9915,7 +10169,7 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "61")
 			(name "/SWCLK")
 			(class "Default")
 			(node
@@ -9932,7 +10186,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "62")
 			(name "/SWDIO")
 			(class "Default")
 			(node
@@ -9949,7 +10203,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "63")
 			(name "/SWO")
 			(class "Default")
 			(node
@@ -9966,7 +10220,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "64")
 			(name "/U3_HOLD")
 			(class "Default")
 			(node
@@ -9982,7 +10236,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "65")
 			(name "/U3_WP")
 			(class "Default")
 			(node
@@ -9998,7 +10252,7 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "66")
 			(name "/UART4_RX")
 			(class "Default")
 			(node
@@ -10021,7 +10275,7 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "67")
 			(name "/UART4_TX")
 			(class "Default")
 			(node
@@ -10044,7 +10298,7 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "68")
 			(name "/UART7_RX")
 			(class "Default")
 			(node
@@ -10067,7 +10321,7 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "69")
 			(name "/UART7_TX")
 			(class "Default")
 			(node
@@ -10090,7 +10344,7 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "70")
 			(name "/UART8_RX")
 			(class "Default")
 			(node
@@ -10113,7 +10367,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "71")
 			(name "/UART8_TX")
 			(class "Default")
 			(node
@@ -10136,7 +10390,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "72")
 			(name "/USART3_RX")
 			(class "Default")
 			(node
@@ -10159,7 +10413,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "73")
 			(name "/USART3_TX")
 			(class "Default")
 			(node
@@ -10182,7 +10436,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "74")
 			(name "/USB_CC1")
 			(class "Default")
 			(node
@@ -10198,7 +10452,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "75")
 			(name "/USB_CC2")
 			(class "Default")
 			(node
@@ -10214,7 +10468,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "76")
 			(name "/USB_DM")
 			(class "Default")
 			(node
@@ -10242,7 +10496,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "77")
 			(name "/USB_DM_CONN")
 			(class "Default")
 			(node
@@ -10264,7 +10518,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "78")
 			(name "/USB_DP")
 			(class "Default")
 			(node
@@ -10292,7 +10546,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "79")
 			(name "/USB_DP_CONN")
 			(class "Default")
 			(node
@@ -10314,7 +10568,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "80")
 			(name "/USB_VBUS")
 			(class "Default")
 			(node
@@ -10348,7 +10602,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "81")
 			(name "/USB_VBUS_SENSE")
 			(class "Default")
 			(node
@@ -10369,7 +10623,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "82")
 			(name "/VCAP1")
 			(class "Default")
 			(node
@@ -10385,7 +10639,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "83")
 			(name "/VCAP2")
 			(class "Default")
 			(node
@@ -10401,7 +10655,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "84")
 			(name "/VCAP3")
 			(class "Default")
 			(node
@@ -10417,7 +10671,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "85")
 			(name "/VCAP4")
 			(class "Default")
 			(node
@@ -10433,7 +10687,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "86")
 			(name "/WIO_BOOT")
 			(class "Default")
 			(node
@@ -10456,7 +10710,7 @@
 			)
 		)
 		(net
-			(code "81")
+			(code "87")
 			(name "/WIO_RST")
 			(class "Default")
 			(node
@@ -10484,7 +10738,7 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "88")
 			(name "/XSPI1_CLK")
 			(class "Default")
 			(node
@@ -10512,7 +10766,7 @@
 			)
 		)
 		(net
-			(code "83")
+			(code "89")
 			(name "/XSPI1_IO0")
 			(class "Default")
 			(node
@@ -10540,7 +10794,7 @@
 			)
 		)
 		(net
-			(code "84")
+			(code "90")
 			(name "/XSPI1_IO1")
 			(class "Default")
 			(node
@@ -10568,7 +10822,7 @@
 			)
 		)
 		(net
-			(code "85")
+			(code "91")
 			(name "/XSPI1_IO2")
 			(class "Default")
 			(node
@@ -10596,7 +10850,7 @@
 			)
 		)
 		(net
-			(code "86")
+			(code "92")
 			(name "/XSPI1_IO3")
 			(class "Default")
 			(node
@@ -10624,7 +10878,7 @@
 			)
 		)
 		(net
-			(code "87")
+			(code "93")
 			(name "/XSPI1_NCS1")
 			(class "Default")
 			(node
@@ -10646,7 +10900,7 @@
 			)
 		)
 		(net
-			(code "88")
+			(code "94")
 			(name "/XSPI1_NCS2")
 			(class "Default")
 			(node
@@ -10668,7 +10922,7 @@
 			)
 		)
 		(net
-			(code "89")
+			(code "95")
 			(name "GND")
 			(class "Default")
 			(node
@@ -10870,12 +11124,6 @@
 				(ref "C9")
 				(pin "2")
 				(pintype "passive")
-			)
-			(node
-				(ref "D1")
-				(pin "3")
-				(pinfunction "VSS_3")
-				(pintype "power_in")
 			)
 			(node
 				(ref "D2")
@@ -11382,35 +11630,7 @@
 			)
 		)
 		(net
-			(code "90")
-			(name "LED_DATA")
-			(class "Default")
-			(node
-				(ref "D1")
-				(pin "4")
-				(pinfunction "DIN_4")
-				(pintype "input")
-			)
-			(node
-				(ref "U1")
-				(pin "4")
-				(pinfunction "PC13_4")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "91")
-			(name "unconnected-(D1-DOUT-Pad2)")
-			(class "Default")
-			(node
-				(ref "D1")
-				(pin "2")
-				(pinfunction "DOUT_2")
-				(pintype "output+no_connect")
-			)
-		)
-		(net
-			(code "92")
+			(code "96")
 			(name "unconnected-(J3-SBU1-PadA8)")
 			(class "Default")
 			(node
@@ -11421,7 +11641,7 @@
 			)
 		)
 		(net
-			(code "93")
+			(code "97")
 			(name "unconnected-(J3-SBU2-PadB8)")
 			(class "Default")
 			(node
@@ -11432,7 +11652,7 @@
 			)
 		)
 		(net
-			(code "94")
+			(code "98")
 			(name "unconnected-(U1-PC1-Pad19)")
 			(class "Default")
 			(node
@@ -11443,7 +11663,7 @@
 			)
 		)
 		(net
-			(code "95")
+			(code "99")
 			(name "unconnected-(U1-PC2-Pad20)")
 			(class "Default")
 			(node
@@ -11454,7 +11674,7 @@
 			)
 		)
 		(net
-			(code "96")
+			(code "100")
 			(name "unconnected-(U1-PC3-Pad21)")
 			(class "Default")
 			(node
@@ -11465,7 +11685,7 @@
 			)
 		)
 		(net
-			(code "97")
+			(code "101")
 			(name "unconnected-(U1-PC4-Pad36)")
 			(class "Default")
 			(node
@@ -11476,7 +11696,7 @@
 			)
 		)
 		(net
-			(code "98")
+			(code "102")
 			(name "unconnected-(U1-PC5-Pad37)")
 			(class "Default")
 			(node
@@ -11487,7 +11707,7 @@
 			)
 		)
 		(net
-			(code "99")
+			(code "103")
 			(name "unconnected-(U1-PC6-Pad84)")
 			(class "Default")
 			(node
@@ -11498,7 +11718,7 @@
 			)
 		)
 		(net
-			(code "100")
+			(code "104")
 			(name "unconnected-(U1-PC7-Pad85)")
 			(class "Default")
 			(node
@@ -11509,7 +11729,7 @@
 			)
 		)
 		(net
-			(code "101")
+			(code "105")
 			(name "unconnected-(U1-PC8-Pad86)")
 			(class "Default")
 			(node
@@ -11520,7 +11740,7 @@
 			)
 		)
 		(net
-			(code "102")
+			(code "106")
 			(name "unconnected-(U1-PC9-Pad87)")
 			(class "Default")
 			(node
@@ -11531,7 +11751,18 @@
 			)
 		)
 		(net
-			(code "103")
+			(code "107")
+			(name "unconnected-(U1-PC13-Pad4)")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "PC13_4")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "108")
 			(name "unconnected-(U1-PC15-Pad6)")
 			(class "Default")
 			(node
@@ -11542,40 +11773,7 @@
 			)
 		)
 		(net
-			(code "104")
-			(name "unconnected-(U1-PD0-Pad104)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "104")
-				(pinfunction "PD0_104")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "105")
-			(name "unconnected-(U1-PD1-Pad105)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "105")
-				(pinfunction "PD1_105")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "106")
-			(name "unconnected-(U1-PD2-Pad106)")
-			(class "Default")
-			(node
-				(ref "U1")
-				(pin "106")
-				(pinfunction "PD2_106")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "107")
+			(code "109")
 			(name "unconnected-(U1-PD3-Pad109)")
 			(class "Default")
 			(node
@@ -11586,7 +11784,7 @@
 			)
 		)
 		(net
-			(code "108")
+			(code "110")
 			(name "unconnected-(U1-PD4-Pad110)")
 			(class "Default")
 			(node
@@ -11597,7 +11795,7 @@
 			)
 		)
 		(net
-			(code "109")
+			(code "111")
 			(name "unconnected-(U1-PD5-Pad129)")
 			(class "Default")
 			(node
@@ -11608,7 +11806,7 @@
 			)
 		)
 		(net
-			(code "110")
+			(code "112")
 			(name "unconnected-(U1-PD6-Pad130)")
 			(class "Default")
 			(node
@@ -11619,7 +11817,7 @@
 			)
 		)
 		(net
-			(code "111")
+			(code "113")
 			(name "unconnected-(U1-PD7-Pad131)")
 			(class "Default")
 			(node
@@ -11630,7 +11828,7 @@
 			)
 		)
 		(net
-			(code "112")
+			(code "114")
 			(name "unconnected-(U1-PD13-Pad72)")
 			(class "Default")
 			(node
@@ -11641,7 +11839,7 @@
 			)
 		)
 		(net
-			(code "113")
+			(code "115")
 			(name "unconnected-(U1-PH0-Pad13)")
 			(class "Default")
 			(node
@@ -11652,7 +11850,7 @@
 			)
 		)
 		(net
-			(code "114")
+			(code "116")
 			(name "unconnected-(U1-PH1-Pad14)")
 			(class "Default")
 			(node
@@ -11663,7 +11861,7 @@
 			)
 		)
 		(net
-			(code "115")
+			(code "117")
 			(name "unconnected-(U1-PM3-Pad114)")
 			(class "Default")
 			(node
@@ -11674,7 +11872,7 @@
 			)
 		)
 		(net
-			(code "116")
+			(code "118")
 			(name "unconnected-(U1-PM6-Pad119)")
 			(class "Default")
 			(node
@@ -11685,7 +11883,7 @@
 			)
 		)
 		(net
-			(code "117")
+			(code "119")
 			(name "unconnected-(U1-PO2-Pad59)")
 			(class "Default")
 			(node
@@ -11696,7 +11894,7 @@
 			)
 		)
 		(net
-			(code "118")
+			(code "120")
 			(name "unconnected-(U1-PO5-Pad52)")
 			(class "Default")
 			(node
@@ -11707,7 +11905,7 @@
 			)
 		)
 		(net
-			(code "119")
+			(code "121")
 			(name "unconnected-(U1-PP4-Pad47)")
 			(class "Default")
 			(node
@@ -11718,7 +11916,7 @@
 			)
 		)
 		(net
-			(code "120")
+			(code "122")
 			(name "unconnected-(U1-PP5-Pad54)")
 			(class "Default")
 			(node
@@ -11729,7 +11927,7 @@
 			)
 		)
 		(net
-			(code "121")
+			(code "123")
 			(name "unconnected-(U1-PP6-Pad58)")
 			(class "Default")
 			(node
@@ -11740,7 +11938,7 @@
 			)
 		)
 		(net
-			(code "122")
+			(code "124")
 			(name "unconnected-(U1-PP7-Pad60)")
 			(class "Default")
 			(node
@@ -11751,7 +11949,7 @@
 			)
 		)
 		(net
-			(code "123")
+			(code "125")
 			(name "unconnected-(U5-DRDY-Pad8)")
 			(class "Default")
 			(node
@@ -11762,7 +11960,7 @@
 			)
 		)
 		(net
-			(code "124")
+			(code "126")
 			(name "unconnected-(U7-INT2-Pad9)")
 			(class "Default")
 			(node
@@ -11773,7 +11971,7 @@
 			)
 		)
 		(net
-			(code "125")
+			(code "127")
 			(name "unconnected-(U7-NC-Pad10)")
 			(class "Default")
 			(node
@@ -11784,7 +11982,7 @@
 			)
 		)
 		(net
-			(code "126")
+			(code "128")
 			(name "unconnected-(U7-NC-Pad11)")
 			(class "Default")
 			(node
@@ -11795,7 +11993,7 @@
 			)
 		)
 		(net
-			(code "127")
+			(code "129")
 			(name "unconnected-(U7-SCX-Pad3)")
 			(class "Default")
 			(node
@@ -11806,7 +12004,7 @@
 			)
 		)
 		(net
-			(code "128")
+			(code "130")
 			(name "unconnected-(U7-SDX-Pad2)")
 			(class "Default")
 			(node
@@ -11817,7 +12015,7 @@
 			)
 		)
 		(net
-			(code "129")
+			(code "131")
 			(name "unconnected-(U8-INT-Pad7)")
 			(class "Default")
 			(node
@@ -11828,7 +12026,7 @@
 			)
 		)
 		(net
-			(code "130")
+			(code "132")
 			(name "unconnected-(U9-INT_DRDY-Pad7)")
 			(class "Default")
 			(node
