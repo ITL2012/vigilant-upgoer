@@ -12,4 +12,5 @@
   (lib (name "Diode")(type "KiCad")(uri "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Diode.kicad_sym")(options "")(descr ""))
   (lib (name "Analog_DAC")(type "KiCad")(uri "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Analog_DAC.kicad_sym")(options "")(descr ""))
   (lib (name "Analog_ADC")(type "KiCad")(uri "/Applications/KiCad/KiCad.app/Contents/SharedSupport/symbols/Analog_ADC.kicad_sym")(options "")(descr ""))
+  (lib (name "PowerBoard")(type "KiCad")(uri "${KIPRJMOD}/PowerBoard.kicad_sym")(options "")(descr "Project parts not in the KiCad libraries"))
 )

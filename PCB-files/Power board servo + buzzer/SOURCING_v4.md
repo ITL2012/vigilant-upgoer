@@ -153,3 +153,82 @@ logic rail. Options, none yet chosen:
 J7, J13–J20, LS1, L1, L2, C1–C17, R1–R17 (0603s are best ordered as one series, e.g. Yageo
 RC0603FR-07), D1, plus the M2.5 standoffs. **The main board's and daughterboard's BOMs have not been
 audited yet either** — only the power board v4 has.
+
+---
+
+## 5. The 3.3 V rail is now the **TPS63070RNMR** — the blocker is resolved
+
+Instruction was to use the TPS63070 rather than the TPS63060. That turns out to be the better call
+on availability alone, by a wide margin:
+
+| | TPS63060DSCR | **TPS63070RNMR** |
+|---|---|---|
+| DigiKey PN | 296-30204-2-ND | **296-44874-1-ND** (CT) / -2-ND (TR) / -6-ND (Digi-Reel) |
+| price, 1-off | $3.88 | **$3.37** (10: $2.526, 100: $2.0855) |
+| stock | **0 — out, 20-week lead** | **30,218** |
+| package | 10-WSON (3x3) | 15-PowerVFQFN (VQFN-HR, RNM) |
+| feedback ref | 0.5 V | **0.8 V** |
+| switch current | 2.25 A typ | 3.6 A |
+
+Alternates, also read off DigiKey: `TPS630702RNMR` 6,441 in stock $3.37; `TPS63070RNMT` 2,831 in
+stock $4.20; `TPS630702RNMT` 0.
+
+### 5.1 **The catch: VFB is 0.8 V, not 0.5 V** — the divider had to change
+
+TI SLVSC58B, Electrical Characteristics, verbatim: *"VFB TPS63070/TPS630702 feedback voltage
+PS/SYNC = VIN **800 mV**"* — against the TPS63060's *"495 / 500 / 505 mV"*.
+
+The divider carried over from the TPS63060 design was **R13 = 56.2k, R14 = 10k**, i.e.
+`0.5 x (1 + 5.62) = 3.31 V` on the TPS63060. On the TPS63070 the same divider gives
+**`0.8 x (1 + 5.62) = 5.30 V`** — **5.3 V onto the logic rail of all three boards**, which destroys
+the STM32H7, both W25Q128s, the APS6404L, all four sensors and the Wio-S3.
+
+**Now R13 = 31.6 kΩ, R14 = 10 kΩ: `0.8 x (1 + 3.16) = 3.328 V`** (+0.85 %, comfortably inside a
+3.3 V ±5 % part).
+
+Two more values changed with the die:
+
+| ref | was | now | why |
+|---|---|---|---|
+| **L2** | 2.2 µH, Sunlord MWSA1206S — **13.45 x 12.6 mm** | **1.5 µH, Coilcraft XFL4020-152ME**, `Inductor_SMD:L_Coilcraft_XxL4020` | TI's own reference part (SLVSC58B Table 2). The Sunlord was ~170 mm² for a 1.1 A rail; the XFL4020 is 4 x 4 mm |
+| **C13** (CVAUX) | 1 µF | **100 nF** | TI SLVSC58B Table 2: `CVAUX ... 100 nF / 25 V / X7R`. VAUX "must not be loaded externally" |
+
+`FB2` (pin 6) is left open, as TI directs when VSEL scaling is not used, and `VSEL` (pin 15) and
+`PS/SYNC` (pin 1) are strapped to GND (no scaling; forced PWM). All three are explicit no-connects or
+GND connections in the schematic.
+
+### 5.2 The symbol and footprint had to be authored — and where they came from
+
+KiCad has **no TPS63070 symbol and no VQFN-HR-15 footprint**. TI offers CAD only through Ultra
+Librarian, and **UL now gates exports behind a login** (a POST to `/Export/QueueExport` redirects to
+`sso.ultralibrarian.com/Account/Login`) — so that route is closed without an account, and no account
+was created. SnapEDA and Component Search Engine both return **403** to a plain fetch.
+
+So both files are in this project's own library, `PowerBoard.kicad_sym` + `PowerBoard.pretty/`,
+registered in the project's `sym-lib-table` and `fp-lib-table`:
+
+- **Symbol** — authored from TI's pin table, 15 pins.
+- **Footprint** — TI's RNM0015A land pattern, taken from the community library
+  `github.com/TobleMiner/tps63070-module` and **cross-checked against the drawing's own stated
+  dimensions**, which it matches exactly: `2X 0.775` (pads 9, 11), `2X 0.525` (the VOUT and VIN pad
+  centres), `2X 0.725` (pads 5, 15), `1.15` (pads 1–4), eight 0.6 mm-long pads, and a **2.8 mm**
+  overall span — the drawing states `(2.8)`.
+
+**One deliberate deviation, and it needs your eye before ordering.** TI's drawing has **one** wide
+0.85 mm pad for the VOUT pair and one for the VIN pair, because TI writes them as single rows —
+*"VIN 12, 13"* and *"VOUT 7,8"*. The package has 15 terminals and the symbol must have 15 pins, so
+each wide pad is **split into two 0.4 mm pads with a 0.05 mm gap**; the union spans 0.10–0.95 mm,
+exactly the original copper, so nothing is added or lost and pins 8 and 13 get pads of their own.
+The alternative (a 13-pin symbol on 13 pads, which is what the community library does) is closer to
+TI's drawing but hides two pins from the schematic.
+
+**Also needed:** Ti's reference design has CIN = 2 x 10 µF and COUT = 3 x 22 µF for a 5 V / 2 A
+design. Ours keeps **2 x 22 µF on the output** (C10, C11) for a 3.3 V / 1.1 A rail — 40 µF/A against
+TI's 33 µF/A, so it is the more generous of the two, and the reasoning is recorded here rather than
+copied blindly.
+
+**Result:** `kicad-cli sch erc --severity-all` = **0 errors, 0 warnings**; **37/37 nets verified
+node-by-node**, J7 **50/50**, and U2 resolves with all 15 pins named exactly as TI's table. A
+`Power board v4.kicad_pro` had to be added alongside the schematic, or KiCad never loads the
+directory's library tables and reports "the current configuration does not include the footprint
+library".

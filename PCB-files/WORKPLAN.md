@@ -101,8 +101,16 @@ From the main board's exported netlist; J1 and J2 verified identical pin-for-pin
    a **2 x 2 mm land pattern for a 3 x 3 mm TPS63060** (leads miss by ~0.46 mm per side — fatal);
    and an SS310/SMA catch diode below TI's stated peak-current rule. All detail, with citations and
    the verified DigiKey data, in `Power board servo + buzzer/SOURCING_v4.md`.
-   **BLOCKER: the TPS63060DSCR 3.3 V regulator is out of stock at DigiKey with a 20-week lead time**
-   — the document lists three options; none is chosen yet.
+   **BLOCKER RESOLVED** — the 3.3 V rail is now the **TPS63070RNMR** (DigiKey 296-44874-1-ND, $3.37,
+   **30,218 in stock**) instead of the TPS63060DSCR (0 stock, 20-week lead). Switching dies caught a
+   **rail-killing fault**: the TPS63070's feedback reference is **0.8 V**, not the TPS63060's 0.5 V,
+   so the inherited 56.2k/10k divider would have produced **5.30 V** on the logic rail of all three
+   boards. R13 is now **31.6 kΩ** → `0.8 x (1+3.16) = 3.328 V`. L2 became TI's own XFL4020-152ME
+   (1.5 µH, 4 x 4 mm, replacing a 13.45 x 12.6 mm part) and C13 became 100 nF per TI's BOM.
+   KiCad has neither the symbol nor a VQFN-HR-15 footprint and TI's only CAD route (Ultra Librarian)
+   is now login-gated, so both live in the project's own `PowerBoard.kicad_sym` / `PowerBoard.pretty`;
+   the footprint is TI's RNM0015A geometry cross-checked against the drawing's stated dimensions.
+   v4 is back to **0 errors, 0 warnings, 37/37 nets, J7 50/50**.
    **Still to do:** source the ~30 remaining power-board lines, and **audit the main board's and
    daughterboard's BOMs the same way** (neither has been). Also still to settle: the 6 A polyfuse,
    the M2.5 standoffs, the Wio-S3 (**must be the -N variant, SKU 100079384**, or the board has no
