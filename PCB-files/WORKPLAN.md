@@ -93,9 +93,19 @@ From the main board's exported netlist; J1 and J2 verified identical pin-for-pin
    BUZZ_PWM pin** — ribbon 46 is PD9, which has **no timer output**; `GPIO_E`/PD12/`TIM4_CH1` does;
    (b) choose an F1 part with a ≥1.5 A hold current in the 0603 body; (c) `WIO-S3` / shield items.
    ERC is 0 errors, 1 warning — the same pre-existing benign one.
-3. **Rewrite `RIBBON_STANDARD.md`** against §2. It is the contract for two other boards and it is
-   currently 10 pins out (it says a 40-pin `FH12-40S`).
-4. **BOM / sourcing — started, NOT finished.** The **power board v4 has been fully audited
+3. ~~Rewrite `RIBBON_STANDARD.md`~~ **DONE as rev F.** It is now the 50-pin `FH12-50S` map with a
+   verified MCU pin per signal (read back from each net via the schematic's own symbol placements),
+   12 grounds, UART8 and GPIO_A–E (rev E had neither), WIO_RST/BOOT corrected from "U1 pad 53/52" to
+   PB13/PB12, the 3.3 V source stated explicitly, and the `GPIO_B`-has-no-timer defect recorded.
+   **Also done: the daughterboard PCB is synchronised** — U3/U4 removed and every pad net reconciled
+   against the schematic (**NET DIFFERENCES: 0**, DRC shows only the unrouted ratsnest).
+4. **Bring the flight controller's and the power board's PCBs up to their schematics** (the next
+   job). The FC board needs U9's footprint swapped to `Package_LGA:ST_HLGA-10_2x2mm_P0.5mm_LayoutBorder3x2y`
+   (pad gap tightens to 0.15 mm — re-run DRC), D1 replaced by the RGB LED, the new **R29/R30/R31**
+   and **C42** placed, and the eight loosened pads re-netted (6 × VDD, VCAP1, PC13). The power
+   board's PCB is still the **v2** and needs the v4 part set. Use `pcbnew`, never a text edit of a
+   footprint header, and diff every pad's net against the netlist with `diff_pads.py` afterwards.
+5. **BOM / sourcing — started, NOT finished.** The **power board v4 has been fully audited
    line-by-line** and five real faults fixed: a 2 A JST PH on the 6 A pack feed; a **3-pin symbol on
    an 8-pad SO-8** putting the gate on a source pad; the **MMBT3904's base and collector swapped**;
    a **2 x 2 mm land pattern for a 3 x 3 mm TPS63060** (leads miss by ~0.46 mm per side — fatal);
@@ -130,7 +140,7 @@ From the main board's exported netlist; J1 and J2 verified identical pin-for-pin
    DigiKey SEARCH pages** (`/en/products/result?keywords=…`) as well as product-detail URLs — so
    five parts resolve per call and the DigiKey part number, package and price come back directly.
    Its *filter* pages are the ones that return 100 KB of navigation.
-5. **Route all three boards.** Nothing is routed anywhere: **0 track segments on all three**.
+6. **Route all three boards.** Nothing is routed anywhere: **0 track segments on all three**.
    Freerouting **is now installed** (`~/.kicad-mcp/freerouting.jar`, 64 MB, Java 25 present), so
    `export_dsn` → route → `import_ses` is available — but the daughterboard and power board have no
    zones, and the main board's 32 vias and 6 zones were placed against an older layout, so re-fill
