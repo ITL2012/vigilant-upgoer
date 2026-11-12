@@ -15225,7 +15225,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "4c861973-a252-4180-8b3b-374df7500d4b")
 		(property "Reference" "D1"
 			(at 294.64 138.43 0.0)
@@ -16285,7 +16285,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "FlightControllerV2:ST_LGA-10_2x2mm_P0.5mm_LayoutBorder3x2y"
+		(property "Footprint" "Package_LGA:ST_HLGA-10_2x2mm_P0.5mm_LayoutBorder3x2y"
 			(at 331.47 158.75 0)
 			(hide yes)
 			(show_name no)
@@ -17090,7 +17090,7 @@
 				)
 			)
 		)
-		(property "Value" "Polyfuse 1.5A"
+		(property "Value" "Polyfuse 1.5A PTSLR06036V150"
 			(at 59.69 196.85 90)
 			(show_name no)
 			(do_not_autoplace no)

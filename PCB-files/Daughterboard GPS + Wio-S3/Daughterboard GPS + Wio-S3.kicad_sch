@@ -3918,195 +3918,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "74xGxx:74AHCT1G125"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at -2.54 3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "74AHCT1G125"
-				(at 0 -3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Single Buffer Gate Tri-State, Low-Voltage CMOS"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "Single Gate Buff Tri-State LVC CMOS"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "SOT* SG-*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "74AHCT1G125_0_1"
-				(polyline
-					(pts
-						(xy -7.62 6.35) (xy -7.62 -6.35) (xy 5.08 0) (xy -7.62 6.35)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-			)
-			(symbol "74AHCT1G125_1_1"
-				(pin input inverted
-					(at 0 10.16 270)
-					(length 7.62)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin input line
-					(at -15.24 0 0)
-					(length 7.62)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -5.08 -10.16 90)
-					(length 5.08)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin tri_state line
-					(at 12.7 0 180)
-					(length 7.62)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at -5.08 10.16 270)
-					(length 5.08)
-					(name "VCC"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "5"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
+		
 		(symbol "Connector:Conn_Coaxial"
 			(pin_names
 				(offset 1.016)
@@ -6012,94 +5824,7 @@
 			)
 		)
 	)
-	(symbol
-		(lib_id "74xGxx:74AHCT1G125")
-		(at 107.95 63.5 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "37108a1c-9b43-4ec8-90e5-454d33c4b24c")
-		(property "Reference" "U3"
-			(at 105.41 67.31 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "74AHCT1G125"
-			(at 107.95 59.69 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 107.95 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
-			(at 107.95 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Single Buffer Gate Tri-State, Low-Voltage CMOS"
-			(at 107.95 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "0b244653-8498-4edc-8c3a-e0ed579b827c")
-		)
-		(pin "2"
-			(uuid "350b4649-9154-4015-8ed7-62cb1bbd9dd5")
-		)
-		(pin "3"
-			(uuid "7f46d128-4808-45d9-936d-6d0ef7ac7b88")
-		)
-		(pin "4"
-			(uuid "376f86fe-ae33-4912-b614-ef7151d9c065")
-		)
-		(pin "5"
-			(uuid "2732d3be-ba4d-4773-8b2c-40bd5e7861c6")
-		)
-		(instances
-			(project "Daughterboard GPS + Wio-S3"
-				(path "/5aced30f-d1ae-4919-b4b2-e551bdb4e9f3"
-					(reference "U3")
-					(unit 1)
-				)
-			)
-		)
-	)
+	
 	(symbol
 		(lib_id "Connector:Conn_Coaxial")
 		(at 116.84 30.48 0)
@@ -6446,94 +6171,7 @@
 	
 	
 	
-	(symbol
-		(lib_id "74xGxx:74AHCT1G125")
-		(at 107.95 88.9 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "8ae6dbad-d181-49ed-8425-3bdc4258f2b3")
-		(property "Reference" "U4"
-			(at 105.41 92.71 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "74AHCT1G125"
-			(at 107.95 91.44 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5"
-			(at 107.95 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/sg/scyt129e/scyt129e.pdf"
-			(at 107.95 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Single Buffer Gate Tri-State, Low-Voltage CMOS"
-			(at 107.95 88.9 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "dee9e999-df28-4ec2-9fc0-b82d37b4d212")
-		)
-		(pin "2"
-			(uuid "287c2017-3b29-4439-89be-e503bd0741ca")
-		)
-		(pin "3"
-			(uuid "6924e14a-7dea-42b5-8721-a5ef23493fb2")
-		)
-		(pin "4"
-			(uuid "c31ceefc-078d-4be6-8c98-644368eeb35d")
-		)
-		(pin "5"
-			(uuid "6afb1f15-f2eb-438a-b7c4-110bb6e542b0")
-		)
-		(instances
-			(project "Daughterboard GPS + Wio-S3"
-				(path "/5aced30f-d1ae-4919-b4b2-e551bdb4e9f3"
-					(reference "U4")
-					(unit 1)
-				)
-			)
-		)
-	)
+	
 	
 	
 	
@@ -6871,1444 +6509,169 @@
 		)
 	)
 
-	(label "GND"
-		(at 58.4200 40.6400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "56889983-7de5-46fa-ba1c-f2b2596676df")
-	)
-	(label "+3V3_RAW"
-		(at 58.4200 43.1800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "95cb30fb-2ef7-4d68-90b9-a8d475c54bce")
-	)
-	(label "+3V3_RAW"
-		(at 58.4200 45.7200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "51fa9679-7ba1-44cf-9b92-2e9bf6c59ff6")
-	)
-	(label "+3V3_RAW"
-		(at 58.4200 48.2600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "e8162c12-79c3-4ac1-ac88-f7f1f8818720")
-	)
-	(label "+3V3_RAW"
-		(at 58.4200 50.8000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "20edb5cc-983e-44de-b519-e2b26b42f82b")
-	)
-	(label "GND"
-		(at 58.4200 53.3400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "0af625b8-8094-4dad-a71a-0830e12398d2")
-	)
-	(label "CAN1_TX"
-		(at 58.4200 55.8800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "af567129-611b-4aaf-94ee-1a6777454f6c")
-	)
-	(label "CAN1_RX"
-		(at 58.4200 58.4200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "eb61592a-c77c-4458-862c-f848fa25673a")
-	)
-	(label "GND"
-		(at 58.4200 60.9600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "8252d1ea-6c5d-41cf-9350-138b89a90c7e")
-	)
-	(label "SPI2_SCK"
-		(at 58.4200 63.5000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "5f3b7f33-2ec2-416d-8c7d-ccc5183130ec")
-	)
-	(label "GND"
-		(at 58.4200 66.0400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "c43af7b2-ff90-40fc-98bd-6891e916eb14")
-	)
-	(label "SPI2_MOSI"
-		(at 58.4200 68.5800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "1a322349-bbee-4b05-b0e8-426fbb8939c4")
-	)
-	(label "SPI2_MISO"
-		(at 58.4200 71.1200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "56b8c15a-cc2e-4f59-85cb-053a49a6d326")
-	)
-	(label "GND"
-		(at 58.4200 73.6600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "9bbf0e12-0c30-463e-b3a4-f6f31ee6c32a")
-	)
-	(label "SPI2_CS1"
-		(at 58.4200 76.2000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "a119ee1d-cb33-4ace-937e-242675988b47")
-	)
-	(label "SPI2_CS2"
-		(at 58.4200 78.7400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "18d9c8d5-2690-4b77-9762-d15539c06870")
-	)
-	(label "GND"
-		(at 58.4200 81.2800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "dc28eddf-814d-4f1c-9eec-bb455829dc3b")
-	)
-	(label "I2C1_SCL"
-		(at 58.4200 83.8200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "46ca4524-e24a-4d54-bd7c-151a7efef2bc")
-	)
-	(label "I2C1_SDA"
-		(at 58.4200 86.3600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "15d45297-49f9-4b7c-a427-f2e15a38ad66")
-	)
-	(label "GND"
-		(at 58.4200 88.9000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "fe3bb334-e572-4274-b360-4c3184ba61c5")
-	)
-	(label "UART4_TX"
-		(at 58.4200 91.4400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "6e68fdcd-c744-4182-81db-70bf637019d4")
-	)
-	(label "UART4_RX"
-		(at 58.4200 93.9800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "9b4eefca-0aca-4a29-9b0e-9f69275dbf35")
-	)
-	(label "UART7_TX"
-		(at 58.4200 96.5200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "dc10131c-5a69-4d91-a5f9-03626e5fd80c")
-	)
-	(label "UART7_RX"
-		(at 58.4200 99.0600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "f3968190-0ca3-49b7-8284-94712fff0502")
-	)
-	(label "GND"
-		(at 58.4200 101.6000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "56d4b938-7ab9-4e49-a02f-d2d2d991da74")
-	)
-	(label "USART3_TX"
-		(at 58.4200 104.1400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "8856bda7-cd31-4d36-b737-97519961ef62")
-	)
-	(label "USART3_RX"
-		(at 58.4200 106.6800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "55173a6f-9d3e-41cf-841b-3102e46bea6c")
-	)
-	(label "WIO_RST"
-		(at 58.4200 109.2200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "362e24b7-ae50-45f2-9ad6-168a1f497aed")
-	)
-	(label "WIO_BOOT"
-		(at 58.4200 111.7600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "1db3675e-fd1c-4a27-b10f-69ef04d887e7")
-	)
-	(label "GND"
-		(at 58.4200 114.3000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "03b4b534-016c-4326-98ad-c16c1598e4c0")
-	)
-	(label "GPIO_ID_A"
-		(at 58.4200 116.8400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "5c3eb246-e822-47d2-a542-d9080bbb93c2")
-	)
-	(label "GPIO_ID_B"
-		(at 58.4200 119.3800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "a74cc200-47ef-400d-a596-e0ec31dbf417")
-	)
-	(label "PWM1"
-		(at 58.4200 121.9200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "bf0efdaa-fae4-4ad4-850e-138623f650ca")
-	)
-	(label "GND"
-		(at 58.4200 142.2400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "8960d0eb-ac66-4571-a7a6-88e5005a48ed")
-	)
-	(label "GND"
-		(at 58.4200 149.8600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "2b289fa3-8bfb-42fa-a9db-a5877fe534fa")
-	)
-	(label "GND"
-		(at 58.4200 165.1000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "ec59f30c-5787-48df-8621-dd86373ec2e0")
-	)
-	(label "+3V3_RAW"
-		(at 71.1200 45.7200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "87e2d58a-bf89-4e72-b72e-2084dd63d40d")
-	)
-	(label "+3V3_RAW"
-		(at 73.6600 45.7200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "637e00f9-e604-49b0-a5e7-06dae635dad5")
-	)
-	(label "GND"
-		(at 76.2000 81.2800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "e4154669-8d17-4fb9-8fcd-ffa4f537d46c")
-	)
-	(label "GNSS_V_BCKP"
-		(at 76.2000 45.7200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "226f0741-d8e0-4dae-ad47-8a91987f33ec")
-	)
-	(label "GNSS_RF_IN"
-		(at 91.4400 63.5000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "18378787-395e-4301-abe3-35caca5099d9")
-	)
-	(label "GNSS_SCL"
-		(at 60.9600 63.5000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "fd938349-41d0-4ae2-8a8e-73045af2f791")
-	)
-	(label "GNSS_SDA"
-		(at 60.9600 60.9600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "0bcbe8c5-cfc5-4ba7-af44-2b2729958b19")
-	)
-	(label "GNSS_TXD_1V8"
-		(at 60.9600 55.8800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "e41256b9-c47a-4632-afd4-3f5d490c7f8e")
-	)
-	(label "GNSS_TIMEPULSE"
-		(at 91.4400 71.1200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "88758393-f194-4428-bcc9-505758c866ba")
-	)
-	(label "GNSS_EXTINT"
-		(at 60.9600 68.5800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "566ce220-66e6-471f-9b98-0c17fa134adf")
-	)
-	(label "GNSS_SAFEBOOT"
-		(at 60.9600 71.1200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "071907d4-f270-461a-8caf-87e7972dcfa2")
-	)
-	(label "GNSS_RESET_N"
-		(at 60.9600 73.6600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "d4186ee9-3766-40af-b70c-d4aa2a7765f2")
-	)
-	(label "GNSS_LNA_EN"
-		(at 91.4400 58.4200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "0c52cbd5-134f-4409-b0be-7aff21bd674b")
-	)
-	(label "+3V3_RAW"
-		(at 190.5000 58.4200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "81594f6f-f114-45b3-9408-b9fe99312af3")
-	)
-	(label "GND"
-		(at 146.0500 53.3400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "896256e4-e441-45e4-9b81-9de34303f03d")
-	)
-	(label "GND"
-		(at 146.0500 55.8800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "ebf41ab6-cf3d-4497-a007-5c27127bcfc0")
-	)
-	(label "GND"
-		(at 146.0500 60.9600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "fc7747eb-d255-4f6b-8f86-64e4228990c8")
-	)
-	(label "GND"
-		(at 190.5000 60.9600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "8603218d-8fac-48e9-b2b2-f2a9e7dbf6b1")
-	)
-	(label "GND"
-		(at 190.5000 55.8800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "079d3d0e-28a5-4c7e-821d-a558bd7a7a06")
-	)
-	(label "GND"
-		(at 190.5000 53.3400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "dfd7c6a1-2aea-47f1-9b2a-d4cfa77a7b72")
-	)
-	(label "GND"
-		(at 190.5000 20.3200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "bfa2dcd8-7666-4666-a9f3-a203da6080d6")
-	)
-	(label "GND"
-		(at 168.9100 67.3100 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "97677a95-f95f-4543-9137-cc558988944d")
-	)
-	(label "WIO_RST"
-		(at 146.0500 50.8000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "74bccaac-a0fd-4133-bf2b-adb541a9ed90")
-	)
-	(label "WIO_BOOT"
-		(at 146.0500 48.2600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "c4882f46-f75f-4f8b-b99c-f2ca56d24187")
-	)
-	(label "WIO_TX"
-		(at 146.0500 30.4800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "eb27f116-a446-4806-a99a-56351c87fc2c")
-	)
-	(label "WIO_RX"
-		(at 146.0500 33.0200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "7ccdd353-9558-4269-b0f2-51f95022b66d")
-	)
-	(label "GNSS_SCL"
-		(at 146.0500 40.6400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "d0419503-e4cf-4777-b49e-08b8a69ff3c2")
-	)
-	(label "GNSS_SDA"
-		(at 146.0500 43.1800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "5d31bcb7-18ff-44ec-ac44-d2891625006d")
-	)
-	(label "GNSS_TIMEPULSE"
-		(at 146.0500 45.7200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "2a911e33-bb10-4562-8241-70652cc11d61")
-	)
-	(label "GNSS_EXTINT"
-		(at 190.5000 50.8000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "0320c322-974d-4626-ad97-53c285aaf536")
-	)
-	(label "GNSS_RESET_N"
-		(at 190.5000 48.2600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "de379825-8f4e-4e17-b814-845d101bec02")
-	)
-	(label "GNSS_LNA_EN"
-		(at 190.5000 45.7200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "7e1015ca-a0fd-4423-81d9-3293d0172716")
-	)
-	(label "GNSS_SAFEBOOT"
-		(at 190.5000 43.1800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "3719df69-f20c-4910-bb14-e70e40d5675f")
-	)
-	(label "PWM1"
-		(at 190.5000 40.6400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "d254d1c2-a9b3-411c-8139-3939a523530d")
-	)
-	(label "GNSS_TXD_1V8"
-		(at 92.7100 63.5000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "86f98b05-c49b-4ffc-bd0c-5c9f42534195")
-	)
-	(label "GND"
-		(at 102.8700 73.6600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "85fa53b2-9c33-4c36-9df2-f92ea185e061")
-	)
-	(label "WIO_RX"
-		(at 120.6500 63.5000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "9747a3ab-4b8a-4d41-b098-82e1a9d045c4")
-	)
-	(label "+3V3_RAW"
-		(at 102.8700 53.3400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "2255d467-7884-4b60-b598-2a1cb79d449c")
-	)
-	(label "+3V3_RAW"
-		(at 58.4200 52.0700 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "dfe0fb48-d7e7-4ccd-ba00-f5a3eb10ca7b")
-	)
-	(label "GND"
-		(at 58.4200 59.6900 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "d9552535-c4d4-404f-8001-3ae698f5e891")
-	)
-	(label "+3V3_RAW"
-		(at 63.5000 52.0700 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "38fe7856-5a4a-4af8-b9af-2f1a911be88a")
-	)
-	(label "GND"
-		(at 63.5000 59.6900 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "168aaf69-2de9-4364-b0c7-b080db42f29b")
-	)
-	(label "+3V3_RAW"
-		(at 68.5800 52.0700 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "ad4d9766-a517-46b5-9459-67404b05e3d9")
-	)
-	(label "GND"
-		(at 68.5800 59.6900 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "2783a8ed-77b8-4b4b-abf0-a0c79d09dc83")
-	)
-	(label "+3V3_RAW"
-		(at 73.6600 52.0700 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "594ed012-7390-42d1-9b1c-a6e57513c5d0")
-	)
-	(label "GND"
-		(at 73.6600 59.6900 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "5cef896f-2b57-4a27-bcd4-8fba543c4846")
-	)
-	(label "WIO_RST"
-		(at 129.5400 85.0900 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "9de1735c-c8fe-43e1-a82c-8a10e2ed8fb2")
-	)
-	(label "GND"
-		(at 129.5400 92.7100 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "5097b399-86c1-4703-b31d-a34868678217")
-	)
-	(label "GNSS_V_BCKP"
-		(at 86.3600 85.0900 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "76e79aac-42f9-4c95-87ec-7915fe857d65")
-	)
-	(label "GND"
-		(at 86.3600 92.7100 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "7ae02666-5e71-4e6e-ade0-d97627ffb5bd")
-	)
-	(label "WIO_RST"
-		(at 124.4600 85.0900 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "6290effd-663b-421e-afb9-923c259fb9f5")
-	)
-	(label "+3V3_RAW"
-		(at 124.4600 92.7100 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "3a064c9c-daf9-4310-adae-4873eef1b589")
-	)
-	(label "GNSS_RESET_N"
-		(at 111.7600 85.0900 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "d03f6883-11eb-45a2-81e1-87dcee5a84ff")
-	)
-	(label "+3V3_RAW"
-		(at 111.7600 92.7100 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "2d76e103-f868-43e6-b4e4-10531a6d3bba")
-	)
-	(label "WIO_BOOT"
-		(at 134.6200 85.0900 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "7a38a689-54fb-4410-b95d-f0a4a51d54c2")
-	)
-	(label "+3V3_RAW"
-		(at 134.6200 92.7100 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "d411857a-b253-41c8-8fc0-0cb245c5bc88")
-	)
-	(label "GNSS_RF_IN"
-		(at 111.7600 30.4800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "16e49d19-d140-4db0-9918-9d89358f2d92")
-	)
-	(label "GND"
-		(at 116.8400 35.5600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "fd773c40-b094-4ef7-adbd-fa1c36ecf710")
-	)
-	(label "WIO_BOOT"
-		(at 139.7000 88.9000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "a4d963e9-8235-4292-91be-cfcbd95a884b")
-	)
-	(label "GND"
-		(at 149.8600 88.9000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "e2f24e31-2d21-4eb8-bac0-0edeb22d8540")
-	)
-	(label "GND"
-		(at 107.9500 78.7400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "6221eb24-6304-473c-bf5e-1cb7cd921e21")
-	)
-	(label "WIO_TX"
-		(at 92.7100 88.9000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "5662bbd2-0f9e-401e-b079-590fb1ce4942")
-	)
-	(label "GND"
-		(at 102.8700 99.0600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "a93d39b1-67af-46c7-b2f1-8d05ef5b60cb")
-	)
-	(label "GNSS_RXD_3V3"
-		(at 120.6500 88.9000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "e7dc047e-6344-41fb-9cd3-668d9ddfada8")
-	)
-	(label "+3V3_RAW"
-		(at 102.8700 78.7400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "cac3a954-7872-4665-b9c1-2013a9863f04")
-	)
-	(label "CAN1_TX"
-		(at 180.3400 66.0400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "5037dc88-05d2-4d92-85a0-f881f34670c5")
-	)
-	(label "CAN1_RX"
-		(at 193.0400 66.0400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "518b68bb-e933-49fa-9382-2a4b2f858183")
-	)
-	(label "SPI2_SCK"
-		(at 180.3400 68.5800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "93a85d55-171e-473a-ba2f-59d18e4067cb")
-	)
-	(label "SPI2_MOSI"
-		(at 193.0400 68.5800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "71ddd16d-4794-4d0f-9941-ee1321fa0b42")
-	)
-	(label "SPI2_MISO"
-		(at 180.3400 71.1200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "aabb6a6f-ead6-4e03-ac9a-6c927d75ec68")
-	)
-	(label "SPI2_CS1"
-		(at 193.0400 71.1200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "57b297de-8d6a-4598-8fe1-a956ef6a6c79")
-	)
-	(label "SPI2_CS2"
-		(at 180.3400 73.6600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "a629972a-1adf-4dab-b8a7-2ce96d3156d1")
-	)
-	(label "I2C1_SCL"
-		(at 193.0400 73.6600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "76465467-2a6a-414b-bff1-392bc1572155")
-	)
-	(label "I2C1_SDA"
-		(at 180.3400 76.2000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "732a4574-53c8-4048-8080-0fea97051bc2")
-	)
-	(label "UART4_TX"
-		(at 193.0400 76.2000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "ee99253f-8d6f-46ca-b763-493ef17c65c3")
-	)
-	(label "UART4_RX"
-		(at 180.3400 78.7400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "d646f25e-467b-4772-974b-996f369c78ad")
-	)
-	(label "UART7_TX"
-		(at 193.0400 78.7400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "9a4571eb-d543-47f1-a943-fce676d138dd")
-	)
-	(label "UART7_RX"
-		(at 180.3400 81.2800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "e3b2e739-e979-4a3d-aa1a-8baa8a2b1cfe")
-	)
-	(label "USART3_TX"
-		(at 193.0400 81.2800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "4798882e-4a37-41df-8f17-704fb71d3386")
-	)
-	(label "USART3_RX"
-		(at 180.3400 83.8200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "30b9a5ec-029d-4c38-a9bd-cfe9bf7ad34f")
-	)
-	(label "WIO_RST"
-		(at 193.0400 83.8200 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "4776688f-5187-48e8-bff7-df374b922a8e")
-	)
-	(label "WIO_BOOT"
-		(at 180.3400 86.3600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "643dfa20-c3f7-47b1-aa27-60fa901ed5d9")
-	)
-	(label "GPIO_ID_A"
-		(at 193.0400 86.3600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "76d88d51-02ca-4e6c-81f7-fbe7e6001be6")
-	)
-	(label "GPIO_ID_B"
-		(at 180.3400 88.9000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "deaecb71-25da-4aef-b430-b55eae4935da")
-	)
-	(label "GND"
-		(at 193.0400 88.9000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "cc93016e-b4ef-4fb9-a6b8-e02ac7d38dc2")
-	)
-	(label "GNSS_RXD_3V3"
-		(at 60.9600 53.3400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "97a52649-c788-4251-bf8e-79154518fc4e")
-	)
-	(label "+3V3_RAW"
-		(at 60.9600 76.2000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "1fcc7c8e-83b5-4e42-9aa3-9765be3012c6")
-	)
-	(label "GND"
-		(at 107.9500 53.3400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "87b8e659-09d9-48ca-b457-90a08c98f833")
-	)
-	(label "GND"
-		(at 190.5000 15.2400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "3f6916e1-524c-4c01-b6c6-3aea96475e2f")
-	)
-	(label "GND"
-		(at 58.4200 27.9400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "39b0d537-901a-4001-b1b6-4e8e38a059e1")
-	)
-	(label "GND"
-		(at 187.9600 27.9400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "9f443148-21b9-4275-abbb-96d208af8450")
-	)
-	(label "GND"
-		(at 58.4200 35.5600 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "428d0788-99f4-4dfe-885f-9c529f1cb570")
-	)
-	(label "GND"
-		(at 187.9600 63.5000 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "e072c62c-ad48-46b8-bcee-04c6e967e0ae")
-	)
-	(label "+3V3_RAW"
-		(at 215.9000 30.4800 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "3310526f-0240-4781-9e24-97572dbdd4e7")
-	)
-	(label "GND"
-		(at 215.9000 40.6400 0)
-		(effects
-			(font
-				(size 1.2700 1.2700)
-			)
-			(justify left bottom)
-		)
-		(uuid "9f969fdc-811d-4eb5-a0ce-8a73bbc26f28")
-	)
-	(no_connect
-		(at 58.4200 124.4600)
-		(uuid "0fe2c23c-8df4-482b-b25c-26ab0aa76df8")
-	)
-	(no_connect
-		(at 58.4200 127.0000)
-		(uuid "d150cc2e-d442-47b3-93e6-5115119be211")
-	)
-	(no_connect
-		(at 58.4200 129.5400)
-		(uuid "211126ba-13be-4315-8dea-d2a232e0a7f3")
-	)
-	(no_connect
-		(at 58.4200 132.0800)
-		(uuid "3589b3df-7f65-498b-9e1e-53da78bb7e61")
-	)
-	(no_connect
-		(at 58.4200 134.6200)
-		(uuid "55a3f90a-2934-4c5d-ae4e-298778169b89")
-	)
-	(no_connect
-		(at 58.4200 137.1600)
-		(uuid "24f8645c-5b67-400b-aa7b-2cfb069ca601")
-	)
-	(no_connect
-		(at 58.4200 139.7000)
-		(uuid "88307e0a-9f20-4495-9aa6-a8ec7d9b49b5")
-	)
-	(no_connect
-		(at 58.4200 144.7800)
-		(uuid "63a1872c-3c9c-4671-a8e0-72e81b237e85")
-	)
-	(no_connect
-		(at 58.4200 147.3200)
-		(uuid "84686b12-269a-4578-96fe-bf89a80a6326")
-	)
-	(no_connect
-		(at 58.4200 152.4000)
-		(uuid "3f148748-95c7-42da-924e-ac84c413d4e2")
-	)
-	(no_connect
-		(at 58.4200 154.9400)
-		(uuid "171efb91-fef1-417e-b8dc-aea2d105dbc8")
-	)
-	(no_connect
-		(at 58.4200 157.4800)
-		(uuid "1549aa33-8760-4db2-89b0-a94f5a86435d")
-	)
-	(no_connect
-		(at 58.4200 160.0200)
-		(uuid "2e1808c8-d449-4a20-a040-e075929b426f")
-	)
-	(no_connect
-		(at 58.4200 162.5600)
-		(uuid "2de0c799-4ade-4152-a92f-aa795370bda5")
-	)
-	(no_connect
-		(at 146.0500 15.2400)
-		(uuid "d850c763-f7c7-42ba-9d3f-fa3f97251aeb")
-	)
-	(no_connect
-		(at 146.0500 17.7800)
-		(uuid "f05549cf-1cfb-4825-8c49-dc21a05a73dc")
-	)
-	(no_connect
-		(at 146.0500 20.3200)
-		(uuid "768521cb-3414-4100-9b37-ffafc36096c6")
-	)
-	(no_connect
-		(at 146.0500 22.8600)
-		(uuid "90ec766b-278b-40a0-8c70-ac6f90ed2cc6")
-	)
-	(no_connect
-		(at 146.0500 25.4000)
-		(uuid "f82455c8-14e0-40eb-96f0-5c12dcaa355d")
-	)
-	(no_connect
-		(at 146.0500 27.9400)
-		(uuid "60c84696-fe87-42c4-a0bd-c867b00385b5")
-	)
-	(no_connect
-		(at 146.0500 35.5600)
-		(uuid "74ec47dd-4f40-4980-828b-45ca1b54315f")
-	)
-	(no_connect
-		(at 146.0500 38.1000)
-		(uuid "b29de239-66e4-400d-8a66-85203daaf85d")
-	)
-	(no_connect
-		(at 146.0500 58.4200)
-		(uuid "63445f96-62a8-4738-a797-d1c81fd6ee00")
-	)
-	(no_connect
-		(at 190.5000 38.1000)
-		(uuid "949eb317-d018-4983-8a97-bfb00fa327f9")
-	)
-	(no_connect
-		(at 190.5000 35.5600)
-		(uuid "ff55203b-972e-4699-8e9d-bbbd064bec19")
-	)
-	(no_connect
-		(at 190.5000 33.0200)
-		(uuid "2f99d7ee-bd82-4cb6-858f-94f968b7e57b")
-	)
-	(no_connect
-		(at 190.5000 30.4800)
-		(uuid "5dcaed5f-73d3-442f-bd73-49616487fc20")
-	)
-	(no_connect
-		(at 190.5000 27.9400)
-		(uuid "5c2a768b-cb7a-478c-826c-860c98107040")
-	)
-	(no_connect
-		(at 190.5000 25.4000)
-		(uuid "72311cc1-f35a-4cb3-aa60-a671de547a97")
-	)
-	(no_connect
-		(at 190.5000 22.8600)
-		(uuid "d91026dc-4d01-4a5d-a095-6b5905cca318")
-	)
-	(no_connect
-		(at 190.5000 17.7800)
-		(uuid "6e3c7e53-0aba-477f-a826-ad7bafd21f7b")
-	)
-	(no_connect
-		(at 81.2800 45.7200)
-		(uuid "d623778c-d3c1-4217-bc2f-e84ed9a85f09")
-	)
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
 
 (symbol
 		(lib_id "power:PWR_FLAG")
@@ -8386,5 +6749,1344 @@
 				)
 			)
 		)
+	)
+
+	(label "GND"
+		(at 58.4200 40.6400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "6152e4a0-3b2a-458e-927b-5c049733193b")
+	)
+	(label "+3V3_RAW"
+		(at 58.4200 43.1800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "a48cfca4-9fef-4bf2-9047-a4ed3f79a85a")
+	)
+	(label "+3V3_RAW"
+		(at 58.4200 45.7200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "b4f6ad2b-af3c-471e-86c9-9c51ca4bedc9")
+	)
+	(label "+3V3_RAW"
+		(at 58.4200 48.2600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "a50dd3e9-b03e-4576-bca8-7bc1e8260505")
+	)
+	(label "+3V3_RAW"
+		(at 58.4200 50.8000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "bfc23273-4e5f-412a-97ea-01686d529668")
+	)
+	(label "GND"
+		(at 58.4200 53.3400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "cebdd1b6-9ace-4f7b-8268-8a5243d83b44")
+	)
+	(label "CAN1_TX"
+		(at 58.4200 55.8800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "b3cdd448-8eec-43d9-a6b9-313b45741cb2")
+	)
+	(label "CAN1_RX"
+		(at 58.4200 58.4200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "42c687d6-38ff-4690-bba2-708fa271ee52")
+	)
+	(label "GND"
+		(at 58.4200 60.9600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "af7005d1-439c-4d8d-9231-5776f749dd7b")
+	)
+	(label "SPI2_SCK"
+		(at 58.4200 63.5000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "91f12dc2-da35-4c0d-be2e-f92c49aec04d")
+	)
+	(label "GND"
+		(at 58.4200 66.0400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "6dde9922-2f7e-4152-8b86-a5ee85f5c644")
+	)
+	(label "SPI2_MOSI"
+		(at 58.4200 68.5800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "19639449-29da-40fc-8eab-5d0eeaa62d9a")
+	)
+	(label "SPI2_MISO"
+		(at 58.4200 71.1200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "47d0655a-d6a0-478a-8470-f751fe5c609f")
+	)
+	(label "GND"
+		(at 58.4200 73.6600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "96f04e3b-883b-4cf2-b13d-196543cbf67e")
+	)
+	(label "SPI2_CS1"
+		(at 58.4200 76.2000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "84736d9f-9c6f-4eec-aa11-df3d915dce63")
+	)
+	(label "SPI2_CS2"
+		(at 58.4200 78.7400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "cc063ec5-7d0c-43e1-a15f-bcacb3c2991e")
+	)
+	(label "GND"
+		(at 58.4200 81.2800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "6694e951-91d5-4a93-aad9-3642216acde0")
+	)
+	(label "I2C1_SCL"
+		(at 58.4200 83.8200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "2d56d3ca-b91f-4a75-922a-61e4e4e8aa2b")
+	)
+	(label "I2C1_SDA"
+		(at 58.4200 86.3600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "02994bee-a8b6-4c7b-9606-78b58238b041")
+	)
+	(label "GND"
+		(at 58.4200 88.9000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "38f3f967-cd2b-4f68-89e1-5f0df4464595")
+	)
+	(label "UART4_TX"
+		(at 58.4200 91.4400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "84bc817e-afc8-4f38-8164-3881617e0202")
+	)
+	(label "UART4_RX"
+		(at 58.4200 93.9800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "a95bdf59-e817-43a3-ae9f-6033d0efd7d5")
+	)
+	(label "UART7_TX"
+		(at 58.4200 96.5200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "5b0bcf5a-ff88-4fb2-9b95-be29ba47243b")
+	)
+	(label "UART7_RX"
+		(at 58.4200 99.0600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "f4c6b74e-4061-4101-98b3-00b0250085f4")
+	)
+	(label "GND"
+		(at 58.4200 101.6000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "72d7442c-c54a-4045-aebb-c9cfe8f6dafe")
+	)
+	(label "USART3_TX"
+		(at 58.4200 104.1400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "8ddff55a-d0da-4b79-81e4-1055fc19a12c")
+	)
+	(label "USART3_RX"
+		(at 58.4200 106.6800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "21488034-23a3-41d5-bc51-87bceae3e10a")
+	)
+	(label "WIO_RST"
+		(at 58.4200 109.2200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "aa7daa25-ba87-40a4-a068-51599855f61e")
+	)
+	(label "WIO_BOOT"
+		(at 58.4200 111.7600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "dd00a51e-eaca-49ab-b53e-cf12ec275a73")
+	)
+	(label "GND"
+		(at 58.4200 114.3000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "2fae75b2-503d-4dcf-97b2-57cf95cd2db0")
+	)
+	(label "GPIO_ID_A"
+		(at 58.4200 116.8400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "ec387693-c2a1-40a3-a706-298ee99116dd")
+	)
+	(label "GPIO_ID_B"
+		(at 58.4200 119.3800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "d401e545-48a7-420b-8a74-13a3845fd87b")
+	)
+	(label "PWM1"
+		(at 58.4200 121.9200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "6897d8f2-9d85-4f08-be26-c38e8d56332f")
+	)
+	(label "GND"
+		(at 58.4200 142.2400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "cc9ce674-7fb9-452e-872e-2224422bf6d9")
+	)
+	(label "GND"
+		(at 58.4200 149.8600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "cd9ad190-67c1-4b68-ba4f-8ff96857f31a")
+	)
+	(label "GND"
+		(at 58.4200 165.1000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "2583d27e-9819-401b-bde9-15cf5f60121a")
+	)
+	(label "+3V3_RAW"
+		(at 71.1200 45.7200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "2d46868f-3894-4c15-b362-bed236d0c7fb")
+	)
+	(label "+3V3_RAW"
+		(at 73.6600 45.7200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "805a0ab2-e42e-440e-b9e6-837d2f4f4a2a")
+	)
+	(label "GND"
+		(at 76.2000 81.2800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "1e72843e-a29d-4437-907a-c848df94d1f1")
+	)
+	(label "GNSS_V_BCKP"
+		(at 76.2000 45.7200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "add1cddf-972f-44cd-8950-10e374f13f0a")
+	)
+	(label "GNSS_RF_IN"
+		(at 91.4400 63.5000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "94174bed-3152-4506-a077-7f3c40e4908d")
+	)
+	(label "GNSS_SCL"
+		(at 60.9600 63.5000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "8d541ea2-3e5d-4c40-9e8c-d0ea441b42c1")
+	)
+	(label "GNSS_SDA"
+		(at 60.9600 60.9600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "ee38e329-e7bd-42a6-95ba-5d79c150c31f")
+	)
+	(label "GNSS_TIMEPULSE"
+		(at 91.4400 71.1200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "1e812248-bbee-45ef-9b28-5ffc9094c3ab")
+	)
+	(label "GNSS_EXTINT"
+		(at 60.9600 68.5800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "6caa63a9-1e78-4c89-bd64-a8d452e79759")
+	)
+	(label "GNSS_SAFEBOOT"
+		(at 60.9600 71.1200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "390ed018-44d2-42f3-bca0-b9c7641bab14")
+	)
+	(label "GNSS_RESET_N"
+		(at 60.9600 73.6600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "2b9cde92-d4c3-431e-9c8b-9109f3556285")
+	)
+	(label "GNSS_LNA_EN"
+		(at 91.4400 58.4200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "c33be1b4-e5fb-4b1d-ac25-4ceefad24d55")
+	)
+	(label "+3V3_RAW"
+		(at 190.5000 58.4200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "83f39b92-2d29-4c8f-aeb0-c6fee99f2104")
+	)
+	(label "GND"
+		(at 146.0500 53.3400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "6ee00190-3718-41fe-9065-66b1a1bb9635")
+	)
+	(label "GND"
+		(at 146.0500 55.8800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "b174095f-98a7-4238-8cf5-89635d4158e6")
+	)
+	(label "GND"
+		(at 146.0500 60.9600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "4aa16e09-4d34-4b56-87b4-cec97b2445c7")
+	)
+	(label "GND"
+		(at 190.5000 60.9600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "d31823d9-9cba-4501-b80a-72d40dab6cf0")
+	)
+	(label "GND"
+		(at 190.5000 55.8800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "c599ff05-7fb5-494e-8224-e0695f271f8a")
+	)
+	(label "GND"
+		(at 190.5000 53.3400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "adaa0167-adeb-41a3-b8bd-80e4aedce308")
+	)
+	(label "GND"
+		(at 190.5000 20.3200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "c141a8f4-085b-462a-bb70-cc6cf3177527")
+	)
+	(label "GND"
+		(at 168.9100 67.3100 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "8d6dc114-ed45-4d11-bea7-b3a76e07537c")
+	)
+	(label "WIO_RST"
+		(at 146.0500 50.8000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "9fe14b98-98c6-4f9d-9aac-6118774b1cb8")
+	)
+	(label "WIO_BOOT"
+		(at 146.0500 48.2600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "4940eaa9-e22b-4650-9f6b-00fa2a982991")
+	)
+	(label "GNSS_SCL"
+		(at 146.0500 40.6400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "c49b9ae4-f1ea-4ed4-80fe-7441d95fc262")
+	)
+	(label "GNSS_SDA"
+		(at 146.0500 43.1800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "fd7e1b54-5310-427e-8231-f67dccb734c8")
+	)
+	(label "GNSS_TIMEPULSE"
+		(at 146.0500 45.7200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "999fcaae-da70-4ff4-ad81-e723464a96d7")
+	)
+	(label "GNSS_EXTINT"
+		(at 190.5000 50.8000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "3dea80e1-b358-4822-a6b2-eae9f2ce647e")
+	)
+	(label "GNSS_RESET_N"
+		(at 190.5000 48.2600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "54bb9782-d39c-41c8-bf36-717fc93096b4")
+	)
+	(label "GNSS_LNA_EN"
+		(at 190.5000 45.7200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "2531ba53-1209-4965-b167-e1002f307d64")
+	)
+	(label "GNSS_SAFEBOOT"
+		(at 190.5000 43.1800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "0dbe339e-4737-41b4-9ed9-4c9564cdbd5a")
+	)
+	(label "PWM1"
+		(at 190.5000 40.6400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "795ed651-4f95-4113-bbb2-a4c9633b4faf")
+	)
+	(label "+3V3_RAW"
+		(at 58.4200 52.0700 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "8f28d530-f593-4c31-8c6e-e23a1f262c5f")
+	)
+	(label "GND"
+		(at 58.4200 59.6900 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "71f2b2a7-439a-4254-b73b-c2877edd5c81")
+	)
+	(label "+3V3_RAW"
+		(at 63.5000 52.0700 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "118693d8-b282-4988-9da5-6254bba69789")
+	)
+	(label "GND"
+		(at 63.5000 59.6900 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "5f10b950-dc57-4919-ac38-f64c8ed6635c")
+	)
+	(label "+3V3_RAW"
+		(at 68.5800 52.0700 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "247a3ddb-55b0-429f-93cd-9597c60c38c7")
+	)
+	(label "GND"
+		(at 68.5800 59.6900 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "05e55b7d-6a4c-4914-9764-1f4082315437")
+	)
+	(label "+3V3_RAW"
+		(at 73.6600 52.0700 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "26576b19-ecff-49bd-976a-e14321ccd96c")
+	)
+	(label "GND"
+		(at 73.6600 59.6900 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "5a2bbca0-9003-4992-bd4a-fd710cbb37bb")
+	)
+	(label "WIO_RST"
+		(at 129.5400 85.0900 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "5b2a7322-ba8f-454a-a549-e70f413167cd")
+	)
+	(label "GND"
+		(at 129.5400 92.7100 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "d836c07f-6ba4-4f75-991e-493190a7f8d6")
+	)
+	(label "GNSS_V_BCKP"
+		(at 86.3600 85.0900 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "5acdb1f2-2ce6-466f-8800-9b0540a8f637")
+	)
+	(label "GND"
+		(at 86.3600 92.7100 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "ed5a587e-abfb-41df-b123-baf01e9ed0f2")
+	)
+	(label "WIO_RST"
+		(at 124.4600 85.0900 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "42398678-5190-4d50-9309-71ad01278e8b")
+	)
+	(label "+3V3_RAW"
+		(at 124.4600 92.7100 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "7fda6157-f2a0-4b03-aad9-5f0c1e1f91ee")
+	)
+	(label "GNSS_RESET_N"
+		(at 111.7600 85.0900 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "cfd08d86-60a2-4446-8396-a98d29d13bf0")
+	)
+	(label "+3V3_RAW"
+		(at 111.7600 92.7100 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "a98036bf-7345-43bc-a1fc-31363e96b2c5")
+	)
+	(label "WIO_BOOT"
+		(at 134.6200 85.0900 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "254ed71a-e2aa-440a-89d5-c7ba491aa3be")
+	)
+	(label "+3V3_RAW"
+		(at 134.6200 92.7100 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "da293e76-4884-476e-80e9-f0fabf946058")
+	)
+	(label "GNSS_RF_IN"
+		(at 111.7600 30.4800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "f3249d84-e4af-4f1c-b43a-5cba81dbc7ed")
+	)
+	(label "GND"
+		(at 116.8400 35.5600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "46908df8-afaf-4fb9-8dc4-88172e134c20")
+	)
+	(label "WIO_BOOT"
+		(at 139.7000 88.9000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "e61eb0ae-8e80-4df1-8279-4e1a0c702f77")
+	)
+	(label "GND"
+		(at 149.8600 88.9000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "3d866862-5eb4-45bf-8476-2ba64f587614")
+	)
+	(label "CAN1_TX"
+		(at 180.3400 66.0400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "a1a4a18c-dbe3-4ca7-86d8-b88c9b184177")
+	)
+	(label "CAN1_RX"
+		(at 193.0400 66.0400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "e9e33df5-bb31-4f0f-b8ca-1bf735e5afd8")
+	)
+	(label "SPI2_SCK"
+		(at 180.3400 68.5800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "d9169c08-0bc3-44be-b3e0-d833c2d2a29a")
+	)
+	(label "SPI2_MOSI"
+		(at 193.0400 68.5800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "ae30c6ff-3198-44cc-a9ce-eed59840dd54")
+	)
+	(label "SPI2_MISO"
+		(at 180.3400 71.1200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "6c351a51-afa3-4732-917d-0c32459bed28")
+	)
+	(label "SPI2_CS1"
+		(at 193.0400 71.1200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "c9a69be8-94e1-448b-8933-3b757954de5d")
+	)
+	(label "SPI2_CS2"
+		(at 180.3400 73.6600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "3f326cd2-3731-4b33-9592-f146475fc4c4")
+	)
+	(label "I2C1_SCL"
+		(at 193.0400 73.6600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "1d147f81-1fee-497c-ab39-20bddbf57f6b")
+	)
+	(label "I2C1_SDA"
+		(at 180.3400 76.2000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "c6b7870b-3f8e-4102-b667-6a1165fbeb7e")
+	)
+	(label "UART4_TX"
+		(at 193.0400 76.2000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "650beece-a096-4eee-b19a-a9786a2d8899")
+	)
+	(label "UART4_RX"
+		(at 180.3400 78.7400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "84a2f89e-5b2a-411d-b780-3a4b6b35a93e")
+	)
+	(label "UART7_TX"
+		(at 193.0400 78.7400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "ec94bf28-1cb6-4c64-b26f-dc74577e2825")
+	)
+	(label "UART7_RX"
+		(at 180.3400 81.2800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "8da3d2cf-34c5-4b96-ace6-af5c062a0d41")
+	)
+	(label "USART3_TX"
+		(at 193.0400 81.2800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "22cbefb3-fcad-416d-aa2c-f4f3f4ebb509")
+	)
+	(label "USART3_RX"
+		(at 180.3400 83.8200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "a928db09-88ff-47d8-b011-34a02889fe12")
+	)
+	(label "WIO_RST"
+		(at 193.0400 83.8200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "ceefb9e9-cce4-4de8-b8bb-675080299a4c")
+	)
+	(label "WIO_BOOT"
+		(at 180.3400 86.3600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "e0e8ddd8-a520-41fe-b5a9-c42d31776121")
+	)
+	(label "GPIO_ID_A"
+		(at 193.0400 86.3600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "facaa6b5-27a7-413b-a1e4-75a009fece04")
+	)
+	(label "GPIO_ID_B"
+		(at 180.3400 88.9000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "727e1549-0d02-440e-9686-fa7dbda6ed7c")
+	)
+	(label "GND"
+		(at 193.0400 88.9000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "d2dc0e2f-5538-49ef-abcc-d9c84ca7df0a")
+	)
+	(label "+3V3_RAW"
+		(at 60.9600 76.2000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "e2a6b7e7-42f0-46eb-8b1a-5e44cbdd11ee")
+	)
+	(label "GND"
+		(at 190.5000 15.2400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "d021531e-a898-4469-8ba6-44678f6f9e9d")
+	)
+	(label "GND"
+		(at 58.4200 27.9400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "856431af-5939-4b89-a58e-1a4398537d37")
+	)
+	(label "GND"
+		(at 187.9600 27.9400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "1aa11c8f-c0f5-4569-a633-f5bcffa9508e")
+	)
+	(label "GND"
+		(at 58.4200 35.5600 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "ad06e981-7df6-407f-b02a-e12de5b56cbf")
+	)
+	(label "GND"
+		(at 187.9600 63.5000 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "9d3652a2-0ef7-4e48-9feb-6e99403efe2f")
+	)
+	(label "+3V3_RAW"
+		(at 215.9000 30.4800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "09441475-5f0a-4c2b-b2ae-911a9083fede")
+	)
+	(label "GND"
+		(at 215.9000 40.6400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "2cc865f2-1d9c-47d2-b0e1-d7e116e1be6a")
+	)
+	(label "GNSS_TXD"
+		(at 60.9600 55.8800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "2ec47063-930e-4719-b795-0dd8ee42f96e")
+	)
+	(label "GNSS_TXD"
+		(at 146.0500 33.0200 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "1e3989fa-7c91-4898-a04c-5dffcadd0b95")
+	)
+	(label "GNSS_RXD"
+		(at 60.9600 53.3400 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "4fb587da-1594-4a66-86fc-2e65af219a45")
+	)
+	(label "GNSS_RXD"
+		(at 146.0500 30.4800 0)
+		(effects
+			(font
+				(size 1.2700 1.2700)
+			)
+			(justify left bottom)
+		)
+		(uuid "10d4f4a7-2d7c-4f6a-ab4d-c8c3bc79309c")
+	)
+	(no_connect
+		(at 58.4200 124.4600)
+		(uuid "01300ccc-c72c-466d-b229-4254b7842050")
+	)
+	(no_connect
+		(at 58.4200 127.0000)
+		(uuid "8c167af7-aa4a-4cb3-8e7a-3abc2f4af28d")
+	)
+	(no_connect
+		(at 58.4200 129.5400)
+		(uuid "7bfda33c-fa62-4b88-a15e-c7ef4abaa354")
+	)
+	(no_connect
+		(at 58.4200 132.0800)
+		(uuid "393732d8-58d9-48e7-ad41-46e860f35224")
+	)
+	(no_connect
+		(at 58.4200 134.6200)
+		(uuid "2e21ea39-5199-4f53-b82b-17edff9521ee")
+	)
+	(no_connect
+		(at 58.4200 137.1600)
+		(uuid "b505a65d-7dc5-4a3d-818c-64a547094b83")
+	)
+	(no_connect
+		(at 58.4200 139.7000)
+		(uuid "e4891064-62b5-4c0b-9aad-a1bddbff9b46")
+	)
+	(no_connect
+		(at 58.4200 144.7800)
+		(uuid "3a319c99-cf69-4a6e-b9fc-bcf8876f188b")
+	)
+	(no_connect
+		(at 58.4200 147.3200)
+		(uuid "0e404ef9-76f9-459c-8cae-79c33b59a6bf")
+	)
+	(no_connect
+		(at 58.4200 152.4000)
+		(uuid "7eb09e09-5bec-48a2-a4b0-692abbe74556")
+	)
+	(no_connect
+		(at 58.4200 154.9400)
+		(uuid "9c76e5a3-0f98-4527-9f3c-0c0d46d08d03")
+	)
+	(no_connect
+		(at 58.4200 157.4800)
+		(uuid "aa42c08b-2e42-44f4-b268-536016ce0bc8")
+	)
+	(no_connect
+		(at 58.4200 160.0200)
+		(uuid "7ffd338c-9928-4fd6-bc17-bec4202c4a7a")
+	)
+	(no_connect
+		(at 58.4200 162.5600)
+		(uuid "5b77a626-773d-414a-8fce-754e27acd87e")
+	)
+	(no_connect
+		(at 146.0500 15.2400)
+		(uuid "e69efec9-b5b2-4372-8152-a7e402c1fb05")
+	)
+	(no_connect
+		(at 146.0500 17.7800)
+		(uuid "c41bf4e9-fb49-4e59-931a-fd56c33cf39c")
+	)
+	(no_connect
+		(at 146.0500 20.3200)
+		(uuid "ab2d54c2-5d55-4319-bba0-c517dfa67873")
+	)
+	(no_connect
+		(at 146.0500 22.8600)
+		(uuid "35cae2da-08d3-4992-acaf-c7df284dfeb5")
+	)
+	(no_connect
+		(at 146.0500 25.4000)
+		(uuid "b38df74c-05ad-45fa-b855-a29b79d3112f")
+	)
+	(no_connect
+		(at 146.0500 27.9400)
+		(uuid "8d17323d-968c-4796-b91a-a6048ab750a0")
+	)
+	(no_connect
+		(at 146.0500 35.5600)
+		(uuid "71a25feb-f79e-4b8d-a16a-33f04015a327")
+	)
+	(no_connect
+		(at 146.0500 38.1000)
+		(uuid "d1f0c2c7-d44c-4543-b089-6363a6761ab6")
+	)
+	(no_connect
+		(at 146.0500 58.4200)
+		(uuid "48fb51b1-8053-4f12-9d2b-f45760506fa2")
+	)
+	(no_connect
+		(at 190.5000 38.1000)
+		(uuid "d6101734-b271-44cf-9999-b364d046d541")
+	)
+	(no_connect
+		(at 190.5000 35.5600)
+		(uuid "2c2ef02f-eee4-44a3-af92-27b3e95daa8e")
+	)
+	(no_connect
+		(at 190.5000 33.0200)
+		(uuid "7131ca29-6cfc-43ae-a852-9dde7374b9c2")
+	)
+	(no_connect
+		(at 190.5000 30.4800)
+		(uuid "1c01791c-0ea3-4e7b-8a04-4a6e14d39300")
+	)
+	(no_connect
+		(at 190.5000 27.9400)
+		(uuid "8fc43d82-cc58-435c-8fe5-74b41d548ded")
+	)
+	(no_connect
+		(at 190.5000 25.4000)
+		(uuid "84ef9aa6-6a8e-4d98-91f8-e696235c4f4e")
+	)
+	(no_connect
+		(at 190.5000 22.8600)
+		(uuid "5ec7ba04-35ae-410f-a747-e35da1b404be")
+	)
+	(no_connect
+		(at 190.5000 17.7800)
+		(uuid "bb4dcc4b-fe49-4459-8eaf-eb258093509a")
+	)
+	(no_connect
+		(at 81.2800 45.7200)
+		(uuid "2ab0fa42-88d0-4bad-aef2-c3d9eabea71a")
 	)
 )
