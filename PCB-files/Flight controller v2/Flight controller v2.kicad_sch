@@ -6687,7 +6687,7 @@
 					(justify left top)
 				)
 			)
-			(property "Datasheet" "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf"
+			(property "Datasheet" "https://www.digikey.com/en/products/detail/kingbright/AAA3528BGRS-129-C3/26795862"
 				(at 2.54 -9.525 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -6699,7 +6699,7 @@
 					(justify left top)
 				)
 			)
-			(property "Description" "RGB LED with integrated controller"
+			(property "Description" "RGB LED, common anode, 3.2x2.8mm PLCC4 (Kingbright AAA3528BGRS/129/C3 or equivalent)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -14403,7 +14403,7 @@
 				(justify left top)
 			)
 		)
-		(property "Datasheet" "https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf"
+		(property "Datasheet" "https://www.digikey.com/en/products/detail/kingbright/AAA3528BGRS-129-C3/26795862"
 			(at 298.45 139.065 0)
 			(hide yes)
 			(show_name no)
@@ -14415,7 +14415,7 @@
 				(justify left top)
 			)
 		)
-		(property "Description" "RGB LED with integrated controller"
+		(property "Description" "RGB LED, common anode, 3.2x2.8mm PLCC4 (Kingbright AAA3528BGRS/129/C3 or equivalent)"
 			(at 295.91 148.59 0)
 			(hide yes)
 			(show_name no)
