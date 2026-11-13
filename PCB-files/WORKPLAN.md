@@ -18,7 +18,33 @@
 |---|---|---|
 | Flight controller v2 | **yes — NET DIFFERENCES: 0** | 268 unconnected (unrouted) · **3 clearance** (all inside U9's own footprint: ST's land pattern has a 0.1291 mm diagonal gap vs the 0.15 mm rule — a *rule* matter, and 4-layer fab min is 0.09 mm) · **1 courtyard overlap** (C42 vs U2) · no shorts, no mask bridges, no edge violations |
 | Daughterboard | **yes — NET DIFFERENCES: 0** | 91 unconnected · 1 pre-existing `silk_over_copper` · nothing else |
-| Power board | **yes — NET DIFFERENCES: 0** (`Power board v4.kicad_pcb`, NEW; 59 footprints, 210 pads) | 148 unconnected (unrouted) · **0 shorts, 0 mask bridges, 0 clearance, 0 edge** · **9 courtyard overlaps** (J1, J18, J19 + 6) · 6 `pth_inside_courtyard`, 6 `drill_out_of_range` · silk cosmetics. Reproduce with `power_v4_pcb.py` then `pack_v4.py` |
+| Power board | **yes — NET DIFFERENCES: 0** (`Power board v4.kicad_pcb`, NEW; 59 footprints, 210 pads) | **92 unconnected (unrouted)** · **everything else is silkscreen**: 35 `silk_over_copper`, 28 `silk_overlap`, and nothing else. Netclasses sized for the real currents (Power 2.5 mm, Power33 1.0 mm), GND zones on B.Cu and F.Cu. Reproduce with `power_v4_pcb.py` then `pack_v4c.py` then `add_zones.py` then `set_rules.py` |
+
+### 0.1 Routing — started, NOT finished
+
+**The MCP `autoroute` is unusable here and DESTRUCTIVE. Do not re-run it without a backup.**
+It exports a 1020-byte stub DSN containing **zero nets**, so FreeRouting runs four attempts in five
+seconds each and returns `0 nets, 0 segments, 0 vias` — and importing that empty SES **wipes every
+footprint off the board** (pad count went to 210 -> 0, twice; recovered only from backups). Always
+check `board pads` after any autoroute.
+
+`route_v4.py` (mine, grid A* over both layers) is the working path. It routes ~72 of the 92
+connections: best of 6 seeded orderings gives **13 nets still unrouted** (all eight PWM buses, the
+I2C pair, and U2's FB33/EN33/VAUX33/PG33). **It is not shippable as-is**: its `free_own` step forces
+the pad-approach window passable over other nets' copper, which produced **23 `shorting_items` and 22
+`clearance`** violations. The routed attempt is preserved as
+`Power board v4.routed-attempt.kicad_pcb` for the next pass.
+
+**The root cause is the placement, not the router.** Parts sit on a 0.6 mm gap, and at 0.15 mm
+clearance with a 0.25 mm trace that leaves 0.6 - 2(0.15 + 0.125) = **0.05 mm of usable channel
+between adjacent parts — impassable**. Nothing can route between neighbours, which is why the same
+nets fail under every ordering. Raising the gap to 1.4 mm fixes the channels but then LS1 (12.59 mm)
+and C16 no longer fit on the board at all.
+
+**Recommended fixes, in order:** (1) make the power board **4-layer like the main board** — two
+inner planes free both outer layers for routing and match the user's stated standard; (2) or lay the
+board out by hand with deliberate routing channels instead of packing; (3) tighten `free_own` so the
+approach window cannot cross another net's copper, before the router's output is trusted.
 
 **The verify loop to reuse** (this is what caught every fault so far):
 `diff_pads.py <board.kicad_pcb> <netlist>` → must read **NET DIFFERENCES: 0**;
@@ -30,7 +56,10 @@ into the scratch dir has no project and silently falls back to default rules.
 - `K.labels()` in `kisch.py` returns **global** labels too — re-emitting a label set as local demotes
   every global power label (the FC sheet has 209). **Always preserve each label's `kind`.**
 - `pcbnew.SaveBoard` writes the project design rules back from memory — **re-apply the four values
-  (0.35 / 0.18 / 1 / 0.15) after every board save** and re-read them before trusting a DRC.
+  (0.35 / 0.18 / 1 / 0.15) after every board save** and re-read them before trusting a DRC.  This
+  one has now fired for real: a save reset them to 0.5 / 0.25 / 2 / 0.0, and because the defaults are
+  STRICTER the DRC then showed a phantom `starved_thermal`, 14 `hole_clearance` and 13
+  `copper_edge_clearance`.  `set_rules.py` rewrites and verifies them.
 - Zones hold **stale fills**; adding parts then reading DRC reports phantom `clearance` and
   `solder_mask_bridge` items until `ZONE_FILLER.Fill()` is run.
 - A part's position must be checked for **its own extent** against the board edge and against other
