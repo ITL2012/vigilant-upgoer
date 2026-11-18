@@ -1,42 +1,44 @@
 # Sourcing - Daughterboard GPS + Wio-S3
 
-Digi-Key was browsed directly for the parts below; the prices and stock
-counts are what Digi-Key showed today. JLCPCB's catalogue (through the
-KiCad MCP's `search_jlcpcb_parts`) is shown alongside it, because it is
-usually cheaper but is an extended-part assembly.
+**Regenerated 2026-11-18 from the schematic's own BOM** (`kicad-cli sch export bom`), so
+every row matches what is on the board. The part-number column is filled only where the
+part is actually named; the passives are ordered by value and footprint.
 
-| Refs | Value | Footprint | Part | Package | Digi-Key | Stock | JLCPCB |
-|---|---|---|---|---|---|---|---|
-| C1, C2, C6 | 100nF | C_0402_1005Metric | TPS63060DSCR | WSON-10 2x2mm | $3.88 | 39 | C48567 $4.48 (34) |
-| C3, C4 | 10uF | C_0805_2012Metric | TPS63060DSCR | WSON-10 2x2mm | $3.88 | 39 | C48567 $4.48 (34) |
-| C5 | 1uF | C_0603_1608Metric | TPS63060DSCR | WSON-10 2x2mm | $3.88 | 39 | C48567 $4.48 (34) |
-| H1, H2 | MountingHole_2.7mm_M2.5 | MountingHole_2.7mm_M2.5_Pad | TPS63060DSCR | WSON-10 2x2mm | $3.88 | 39 | C48567 $4.48 (34) |
-| H3, H4 | MountingHole | MountingHole_2.7mm_M2.5_Pad | TPS63060DSCR | WSON-10 2x2mm | $3.88 | 39 | C48567 $4.48 (34) |
-| J1 | FH12-50S-0.5SH | Hirose_FH12-50S-0.5SH_1x50-1MP_P0.50mm_Horizontal | TPS63060DSCR | WSON-10 2x2mm | $3.88 | 39 | C48567 $4.48 (34) |
-| J2 | U.FL-R-SMT1 | U.FL_Hirose_U.FL-R-SMT-1_Vertical | TPS63060DSCR | WSON-10 2x2mm | $3.88 | 39 | C48567 $4.48 (34) |
-| J3 | spare-signals | PinHeader_2x10_P2.54mm_Vertical | TPS63060DSCR | WSON-10 2x2mm | $3.88 | 39 | C48567 $4.48 (34) |
-| R1, R2, R3 | 10k | R_0402_1005Metric | TPS63060DSCR | WSON-10 2x2mm | $3.88 | 39 | C48567 $4.48 (34) |
-| SW1 | BOOT | SW_SPST_TL3342 | TPS63060DSCR | WSON-10 2x2mm | $3.88 | 39 | C48567 $4.48 (34) |
-| U1 | MAX-M10S | ublox_MAX | TPS63060DSCR | WSON-10 2x2mm | $3.88 | 39 | C48567 $4.48 (34) |
-| U2 | Wio-S3 | Wio-S3_Wireless_Module | TPS63060DSCR | WSON-10 2x2mm | $3.88 | 39 | C48567 $4.48 (34) |
-| U3, U4 | 74AHCT1G125 | SOT-23-5 | TPS63060DSCR | WSON-10 2x2mm | $3.88 | 39 | C48567 $4.48 (34) |
+The previous version of this file listed the same part (TPS63060DSCR) on every row — it
+was a placeholder table, not real sourcing data.
+
+| Refs | Value | Footprint | Part number |
+|---|---|---|---|
+| C1, C2, C6 | 100nF | `Capacitor_SMD:C_0402_1005Metric` | passives — see notes |
+| C3, C4 | 10uF | `Capacitor_SMD:C_0805_2012Metric` | passives — see notes |
+| C5 | 1uF | `Capacitor_SMD:C_0603_1608Metric` | **1 uF** — Wio-S3 EN RC |
+| H1, H2, H3, H4 | MountingHole_2.7mm_M2.5 | `MountingHole:MountingHole_2.7mm_M2.5_Pad` | passives — see notes |
+| J1 | FH12-50S-0.5SH | `Connector_FFC-FPC:Hirose_FH12-50S-0.5SH_1x50-1MP_P0.50mm_Horizontal` | **FH12-50S-0.5SH** — Hirose 50-pin FFC receptacle, 0.5 mm |
+| J2 | U.FL-R-SMT1 | `Connector_Coaxial:U.FL_Hirose_U.FL-R-SMT-1_Vertical` | **U.FL-R-SMT1** — Hirose U.FL antenna connector |
+| J3 | spare-signals | `Connector_PinHeader_2.54mm:PinHeader_2x10_P2.54mm_Vertical` | **2x10 2.54 mm** — spare-signals header |
+| R1, R2, R3 | 10k | `Resistor_SMD:R_0402_1005Metric` | passives — see notes |
+| R4, R5 | 4.7k | `Resistor_SMD:R_0402_1005Metric` | passives — see notes |
+| SW1 | BOOT | `Button_Switch_SMD:SW_SPST_TL3342` | **BOOT button** — Wio-S3 IO0 to GND |
+| U1 | MAX-M10S | `RF_GPS:ublox_MAX` | **MAX-M10S** — u-blox GNSS, 18-pad LCC |
+| U2 | Wio-S3 | `FlightControllerV2:Wio-S3_Wireless_Module` | **Wio-S3 (-N)** — Seeed Wio-S3, SKU 100079384 - the -N has the PCB antenna |
 
 ## Notes
 
-- **AP2112K-3.3TRG1** - *** Diodes' AP2112K is SOT-25, but the board's footprint is SOT-23-5. The SOT-23-5 part is MSKSEMI's AP2112K-3.3TRG1(MS). Pick one and use its footprint. ***
-- **STM32H7R3Z8T6** - Digi-Key confirms this is a 144-LQFP - the board's LQFP-144 20x20mm footprint is correct. The JLCPCB listing (STM32H7R3L8H6H, 1 MB) is a DIFFERENT part.
-- **W25Q128JVSIQ** - 'SIQ' is the 208 mil SOIC-8, so SOIC-8_5.3x5.3mm is right. The 150 mil version is the JWS part.
-- **74AHCT1G125GW** - TSSOP-5 is the same body as SOT-23-5, so the board's footprint is right.
-- **TPS63060DSCR** - The board uses the 2x2 mm WSON-10 with the exposed pad - the Digi-Key part.
-- **MCP4725AIDGDR** - SOT-23-6, as the board has.
-- **LSM6DS3TR** - 14-LGA 2.5 x 3 mm, as the board has.
-- **MAX-M10S-00B-01** - u-blox MAX module; the board uses RF_GPS:ublox_MAX.
+- **The level shifters are gone.** U3 and U4 were 74AHCT1G125 buffers, which need
+  **4.5–5.5 V**; this board only has 3.3 V, so they could never have worked, and
+  they were not needed either — MAX-M10S's VCC_IO is tied to +3V3_RAW, so the module's
+  I/O is 3.3 V CMOS and the Wio-S3 (ESP32-S3) is 3.3 V tolerant.
+- **R4 and R5 (4.7 kohm) are new** — the pull-ups on GNSS_SCL and GNSS_SDA. The
+  receiver's own pull-ups are only 8–40 kohm (at VIO_SEL open), which is workable at
+  100 kHz but is the weakest link on the bus.
+- **The Wio-S3 must be the -N variant, SKU 100079384.** Seeed also sells an IPEX
+  version (100020327); the PCB antenna of the -N is what this board's outline and
+  keep-out assume, and the IPEX one would need two U.FL connectors that are not on it.
+- **V_BCKP (C6) does not keep time across a power cycle.** The bridging time is
+  `C·ΔV/I = 100 nF x 1.85 V / 3 uA ≈ 62 ms`; a supercap or a coin cell is needed for
+  real backup. u-blox's own guidance is to leave the pin open if unused.
+- The GNSS is a 3.3 V part and the board's only rail is +3V3_RAW from the ribbon.
+- **J1's mounting pads:** the footprint has 50 contacts + 2 mounting pads; the schematic
+  uses the generic 50-pin symbol, so the two mechanical pads are unconnected (a normal
+  choice for an FFC receptacle).
 
-## Still to choose
-
-- the polyfuses: a 4 A 1812 PTC (the servo rail needs 4 A, not 2 A)
-- the JST PH 2-pin LiPo connector, S2B-PH-SM4-TB
-- the Wio-S3 (Seeed) - not on either catalogue
-- the M2.5 x 5 mm brass standoffs
-- the 22uF/100uF capacitors at the right voltage rating for the
-  servo rail (6.3 V minimum, X5R or X7R)

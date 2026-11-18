@@ -94,7 +94,8 @@ Per the project rules, **no PWM pin is ever used as a ground**.
 | C3, C4 | 10 uF | Capacitor_SMD:C_0805_2012Metric |
 | C5 | 1 uF (Wio EN) | Capacitor_SMD:C_0603_1608Metric |
 | C6 | 100 nF (V_BCKP) | Capacitor_SMD:C_0402_1005Metric |
-| R1, R2 | 10 k (EN pull-up, level shifter) | Resistor_SMD:R_0402_1005Metric |
+| R1, R2, R3 | 10 k (Wio EN pull-up, GNSS reset pull-up, BOOT strap) | `Resistor_SMD:R_0402_1005Metric` |
+| R4, R5 | 4.7 k (GNSS I2C pull-ups) | `Resistor_SMD:R_0402_1005Metric` |
 | R3 | 10 k (BOOT pull-up) | Resistor_SMD:R_0402_1005Metric |
 | SW1 | BOOT button | Button_Switch_SMD:SW_SPST_TL3342 |
 | L1 | 27 nH antenna matching (optional) | Inductor_SMD:L_0402_1005Metric |
