@@ -11,7 +11,7 @@ Both came back clean apart from the items below.
 
 ## 1. Findings
 
-### 1.1 **D1 (WS2812B) is below its minimum supply — marked Do-Not-Populate**  (fixed)
+### 1.1 **D1 (WS2812B) is below its minimum supply**  (fixed twice: DNP, then replaced)
 
 The WS2812B data sheet gives the supply as **3.5–5.3 V**. This board's only rail is 3.3 V and USB
 VBUS is sense-only by design, so the part sits **0.2 V below its minimum** and cannot be relied on.
@@ -19,9 +19,12 @@ VBUS is sense-only by design, so the part sits **0.2 V below its minimum** and c
 left in the BOM.
 
 The board carries three discrete status LEDs anyway — **D3 green (LED_PWR), D4 amber (LED_MCU),
-D5 red (LED_ERR)** — so nothing functional is lost. **D1 is now marked DNP**: the footprint and the
-option stay, and `kicad-cli sch export bom --exclude-dnp` drops it (verified). Fitting an
-addressable RGB LED later means either a 5 V feed or a 3.3 V-capable part in a different footprint.
+D5 red (LED_ERR)** — so nothing functional is lost. **D1 was first marked DNP**, and on 2026-11-11 it
+was **replaced outright by a low-Vf common-anode RGB LED** (`Device:LED_ARGB`,
+`LED_SMD:LED_Cree-PLCC4_3.2x2.8mm_CCW`): every single-wire addressable RGB LED contains its own
+regulator and needs 3.5 V or more, and the Cree CLV1A-FKB's 2.6 V worst-case Vf leaves ~0.1 V
+across the resistor on a 3.3 V rail. The RGB LED is driven on **PD0/PD1/PD2 (U1 pins 104/105/106)**
+through R29/R30/R31 (130/120/120 ohm).
 
 ### 1.2 **U9 (LPS22HH) — the hand-drawn footprint was not ST's land pattern**  (fixed)
 
@@ -128,7 +131,7 @@ substitute list for the LSM6DS3TR-C names the LSM6DSOTR ("MFR Recommended", 64 i
 | SW1, SW2 | TL3342 | base product `/472571` | — | — | E-Switch |
 | U5 | LIS3MDLTR | `/4309733` | `12-LGA (2x2)` ✓ | — | **obsolete — use LIS2MDLTR** |
 | U7 | LSM6DS3TR | — | — | — | **obsolete — use LSM6DSOTR** (`/9586579`) |
-| D1 | WS2812B | — | — | — | DNP, not ordered |
+| D1 | RGB LED, common anode | `LED_SMD:LED_Cree-PLCC4_3.2x2.8mm_CCW` | 130/120/120 ohm | — | fitted, 3.3 V |
 | U1… | STM32H7S3Z8T6 | `/22485821` | 144-LQFP | $11.10 | the -S3 variant, same package, if the -R3 is unobtainable |
 
 **Method note that makes this affordable:** DigiKey's *search* pages

@@ -64,7 +64,7 @@ change list stays small. New refs continue v2's numbering.
 | U4 | MCP4725A0T-E/CH | DAC, SOT-23-6 | `Package_TO_SOT_SMD:SOT-23-6` | keep — symbol `Analog_DAC:MCP4725xxx-xCH` |
 | R10, R11 | 4.7k | I2C pull-ups to +3V3_RAW | `Resistor_SMD:R_0603_1608Metric` | **R7 splits into two** — v2's single R7 was one 4.7k **across** SDA and SCL: the bus was shorted and had no pull-ups at all |
 | C14 | 100 nF | | `Capacitor_SMD:C_0603_1608Metric` | keep |
-| Q4 | MMBT3904 | buzzer driver, SOT-23 | `Package_TO_SOT_SMD:SOT-23` | keep — symbol `Transistor_BJT:Q_NPN_CBE` |
+| Q4 | MMBT3904 | buzzer driver, SOT-23 | `Package_TO_SOT_SMD:SOT-23` | keep — symbol `Transistor_BJT:Q_NPN_BEC` (**not** `Q_NPN_CBE`, which puts the collector on the base pad) |
 | R12 | 1k | | `Resistor_SMD:R_0603_1608Metric` | keep |
 | LS1 | 12 mm buzzer | 3 V | `Buzzer_Beeper:Buzzer_12x9.5RM7.6` | keep |
 | J13-J20 | servo 1-8 | 1x03 header | `Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical` | **5 new** (v2 had J3-J5 = three) |
@@ -165,7 +165,12 @@ That belongs in `RIBBON_STANDARD.md`, which does not currently say it.
 > (`GPIO_C`/PD10 has `TIM1_CH4`, but TIM1 is already the servo timer — PWM7 is PM5/TIM1_CH4N and
 > PWM8 is PA8/TIM1_CH1 — so a buzzer there would be stuck at the servo PWM frequency. `GPIO_D`/PD11
 > offers only `TIM1_ETR`, a trigger *input*.) See `Flight controller v2/AUDIT_2026-11-11.md` §3.5.
-> Until that is decided, drive an **active** buzzer (which only needs on/off) on pin 46.
+> **DECIDED 2026-11-17: the buzzer stays on pin 46 and is an ON/OFF signal only.** PD9 cannot
+> make a tone, so **LS1 must be an ACTIVE (self-oscillating) buzzer** and the MCU only turns it on
+> and off. Pin 49 (`GPIO_E`/`TIM4_CH1`) is therefore free for a PWM buzzer if one is ever wanted.
+> The buzzer was briefly moved onto a local header for the node's future MCU, but the power
+> board's area turned out to be exhausted (see below), and pin 46 was the one conductor that
+> could carry it without another connector.
 
 ---
 
@@ -292,3 +297,35 @@ Resolved by §4a: the COMP network, the UVLO, and L1's saturation current. Still
 3. **The 470 uF electrolytics' ESR and the 6 V rail's ripple at 5 A.** The ESR also sets how much
    the post-load-switch bulk can help with a servo's turn-on transient.
 4. **`Rcomp` needs a bench check** (see §4a.1) — one 0603 value, against a real load step.
+
+
+---
+
+## 9. The pyro subsystem as built (2026-11-17)
+
+The pyro block was added to this spec after the sheet was first generated, and the
+implementation corrected several things in it. **What the board actually carries:**
+
+| Ref | Part | Footprint | Notes |
+|---|---|---|---|
+| Q5, Q6, Q7 | AO3400A | `Package_TO_SOT_SMD:SOT-23` | the three squib switches. **The drain carries the squib and the source goes to ground.** The first version had them the other way round, so the switch could never have fired. |
+| Q8 | **AO3401A** | `Package_TO_SOT_SMD:SOT-23` | the high-side arm P-FET. It was an AO4407A in an SOIC-8: the 3-pin symbol put the gate on a source pad and pads 4-8 floated, and the SOIC-8 land pattern (7.49 x 5.49 mm) does not fit the board. AO3401A is -30 V / -4.1 A with the standard G-S-D map (`Transistor_FET:Q_PMOS_GSD`). |
+| Q9 | 2N7002 | `Package_TO_SOT_SMD:SOT-23` | the arm interlock switch: source to ground, drain to Q8's gate. |
+| J21, J22, J23 | squib outputs | **`Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical`** | **2.54 mm headers, not JST PH.** The JST PH footprint is 6.9 x 5.5 mm and the board has **no 6 x 5 mm hole** - its free space is strips of 3.0-3.5 mm, and the two 470 uF electrolytics, the buzzer, the inductor and the eight servo headers are all fixed by the mechanics. A 1-2 A squib pulse for a couple of milliseconds does not load a 2.54 mm contact thermally, but **the harness changes**: if the JST PH is wanted, this board needs a layout revision. |
+| J24 | **arm link** | **`Capacitor_SMD:C_0603_1608Metric`** | the physical interlock is a **solder link** on a 0603-sized footprint, not a header: the board has room for four headers and the design needed five, and a link that has to be soldered is harder to defeat by accident than a shunt that can be plugged and unplugged. |
+| J25 | fire commands | `Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical` | FIRE1, FIRE2, FIRE3 to the node's own MCU, which is not in this design yet. |
+| R18, R19, R20 | 100 ohm | `Resistor_SMD:R_0603_1608Metric` | the three fire commands, in series with the gates |
+| R21, R22, R23 | 100 kohm | `Resistor_SMD:R_0603_1608Metric` | gate pull-downs **to ground** |
+| R24, R25, R26 | 100 kohm | `Resistor_SMD:R_0603_1608Metric` | the continuity-sense dividers |
+| R27, R28, R29 | 1 Mohm | `Resistor_SMD:R_0603_1608Metric` | the continuity-sense bleeds |
+| R30, R31, R32 | 100 k, 100 k, 10 k | `Resistor_SMD:R_0603_1608Metric` | the arm pull-up, the arm pull-down and the link divider |
+| C18 | 100 uF 25 V | `Capacitor_SMD:C_1210_3225Metric` | the pyro bus reservoir, to ground |
+
+**The arm chain, as built:** Q8's gate is pulled up to the pack by R30, so the arm
+P-FET is **OFF** by default; Q9's drain pulls that gate down to turn it **ON**;
+Q9's gate is driven from R32 behind the J24 link, with R31 pulling it down.
+Nothing fires unless a person has soldered the link.
+
+**The whole pyro block is spread across the board's remaining strips** rather than
+clustered, because the board has no contiguous free area left. It deserves its
+own board on a later revision.

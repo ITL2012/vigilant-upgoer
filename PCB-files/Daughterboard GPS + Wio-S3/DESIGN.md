@@ -37,13 +37,16 @@ Per the project rules, **no PWM pin is ever used as a ground**.
   matters: 50 ohm coplanar, kept short, GND vias around it.
 - Backup supply: V_BCKP pin -> 100 nF to GND (or to a small supercap if the
   backup time matters). Datasheet says leave open if unused; we tie it to a
-  100 nF so the module keeps time over short power cycles.
-- UART: TXD -> Wio-S3 UART RX, RXD <- Wio-S3 UART TX, 1.8 V logic level
-  shifting needed: MAX-M10S VCC_IO is 1.65-3.6 V but the I/O is 1.8 V
-  CMOS. The Wio-S3 (ESP32-S3) is 3.3 V CMOS and *is* 3.3 V tolerant, so the
-  1.8 V output from the module is the problem. Use a 2-transistor level
-  shifter (or 74AHCT1G125, which accepts 1.8 V in and drives 3.3 V out).
-  Chosen: **74AHCT1G125** level shifter, 3.3 V supply, 1.8 V-tolerant input.
+  100 nF. **It does not keep time across a power cycle**: the bridging time is
+  `C·ΔV/I = 100 nF x 1.85 V / 3 uA ≈ 62 ms`. A supercap or a coin cell is needed for real
+  backup; this arrangement just keeps the net ERC-clean and costs nothing.
+- UART: TXD -> Wio-S3 UART RX, RXD <- Wio-S3 UART TX, **no level shifter**. The
+  74AHCT1G125 that used to be here was removed: it needs **4.5–5.5 V**, and this board
+  feeds it 3.3 V, so it was both broken *and* unnecessary — MAX-M10S's VCC_IO is tied to
+  +3V3_RAW, so the module's I/O is 3.3 V CMOS and the Wio-S3 (ESP32-S3) is 3.3 V tolerant.
+- I2C: GNSS_SCL / GNSS_SDA carry **R4 / R5, 4.7 kohm to +3V3_RAW**. The receiver's own
+  pull-ups are only 8–40 kohm (at VIO_SEL open), which is workable at 100 kHz but is the
+  weakest link on the bus.
 - PPS: timepulse output -> header pin for timestamping.
 - RESET and EXTINT: tied with a pull-up / brought to the header.
 
@@ -53,10 +56,10 @@ Per the project rules, **no PWM pin is ever used as a ground**.
   module, 2.54 mm pitch, 18+18 pins.
 - Symbol + footprint: already in the project as
   `FlightControllerV2:Wio-S3` / `FlightControllerV2:Wio-S3_Wireless_Module`.
-- Supply: +3V3_RAW -> Wio-S3 5V/VCC pin (the Wio-S3 accepts 5 V on its
-  5 V pin; its 3V3 pin is the output of its own regulator). We feed the
-  module's **3.3 V pin** from our +3V3_RAW and leave the 5 V pin unconnected
-  so the module's on-board regulator is not back-fed.
+- Supply: +3V3_RAW -> the Wio-S3's **3.3 V pin** (the output of its own regulator);
+  the 5 V pin is left unconnected so the module's regulator is not back-fed.
+  **The module has no 5 V pin at all** — an earlier version of this document said it
+  did, and that was wrong; the wiring that was implemented is right.
 - Decoupling: 10 uF bulk + 100 nF at the module's 3V3 pin.
 - EN: 10 k pull-up to 3.3 V + 1 uF to GND, plus WIO_RST from the ribbon and
   a BOOT button (IO0 to GND) with the WIO_BOOT strap.
@@ -65,12 +68,15 @@ Per the project rules, **no PWM pin is ever used as a ground**.
 
 ## 4. Board outline
 
-- 45 x 30 mm rounded rectangle (4 mm corner radius), 2-layer, 1.6 mm.
+- **The main board's outline exactly**: a 66 mm circle with three flats, 65.02 x 58.79 mm,
+  2-layer, 1.6 mm — byte-identical to the main board and the power board, so the three stack
+  with the same drill file. (An earlier version of this document said 45 x 30 mm rounded
+  rectangle with 2 holes; that was wrong.)
 - MAX-M10S at the top-left with its antenna edge facing the board edge.
 - Wio-S3 at the bottom-right with its antenna end facing the board edge.
 - U.FL connector on the top edge, directly above the MAX-M10S RF_IN.
 - 50-pin FFC receptacle on the bottom edge (mates the main board ribbon).
-- Mounting holes: 2 x M2.5 at the remaining corners.
+- Mounting holes: **4 x M2.5**, the main board's 40 x 40 mm pattern, all plated and on GND.
 - GND pour on both layers; RF trace on F.Cu with GND via fence.
 
 ## 5. Parts list
@@ -79,9 +85,10 @@ Per the project rules, **no PWM pin is ever used as a ground**.
 |---|---|---|
 | U1 | MAX-M10S | RF_GPS:ublox_MAX |
 | U2 | Wio-S3 | FlightControllerV2:Wio-S3_Wireless_Module |
-| U3 | 74AHCT1G125 level shifter | Package_TO_SOT_SMD:SOT-23-5 |
-| J1 | 50-pin FFC receptacle | Connector_Hirose:FH12-50S-0.5SH |
-| J2 | U.FL antenna | Connector_Coaxial:U.FL-R-SMT1_Vertical |
+| R4, R5 | 4.7 kohm I2C pull-ups | `Resistor_SMD:R_0402_1005Metric` |
+| J1 | 50-pin FFC receptacle | `Connector_FFC-FPC:Hirose_FH12-50S-0.5SH_1x50-1MP_P0.50mm_Horizontal` |
+| J2 | U.FL antenna | `Connector_Coaxial:U.FL-R-SMT1_Vertical` |
+| J3 | 2x10 spare-signals header | `Connector_Generic:Conn_02x10_Odd_Even` |
 | J3 | 2x10 header (spare signals) | Connector_PinHeader_2.54mm:PinHeader_2x10_P2.54mm_Vertical |
 | C1, C2 | 100 nF | Capacitor_SMD:C_0402_1005Metric |
 | C3, C4 | 10 uF | Capacitor_SMD:C_0805_2012Metric |

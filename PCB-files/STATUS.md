@@ -42,11 +42,17 @@ Measured 2026-11-17 with `kicad-cli` 10.0.6 and direct s-expression parsing.
 
 | board | schematic ERC | PCB DRC | track segments | schematic ↔ PCB pad-net parity |
 |---|---|---|---|---|
-| **Flight controller v2** | **0 errors, 1 warning** (benign `pin_to_pin`, see `AUDIT_2026-11-11.md` §3.1) | **61 violations, 0 errors** (57 silkscreen, 2 `lib_footprint_mismatch`, 1 dangling via + 1 isolated fill) + **272 unconnected** | **0** | **0 differences** (101/101 refs, 525 pads) |
+| **Flight controller v2** | **0 errors, 1 warning** (benign `pin_to_pin`, see `AUDIT_2026-11-11.md` §3.1) | **104 violations, 0 errors** (100 silkscreen, 2 `lib_footprint_mismatch`, 1 dangling via + 1 isolated fill) + **273 unconnected** | **0** | **0 differences** (101/101 refs, 525 pads) |
 | **Daughterboard GPS + Wio-S3** | **0 errors, 0 warnings** | 1 violation (silkscreen) + 91 unconnected | **0** | **0 differences** (19/19 refs) |
-| **Power board v4** | **0 errors, 1 warning** (`PYRO_ARM_MCU` is a one-node net by design - see §"Power board") | **81 violations, 0 errors** (all silkscreen) + **124 unconnected** | **0** | **0 differences** (85/85 refs, 268 pads) |
+| **Power board v4** | **0 errors, 1 warning** (`PYRO_ARM_MCU` is a one-node net by design - see §"Power board") | **89 violations, 0 errors** (all silkscreen) + **124 unconnected** | **0** | **0 differences** (85/85 refs, 268 pads) |
 
 **No board has a single track segment.** Nothing is routed on any of the three.
+
+**All three boards were re-placed on 2026-11-17** so that parts which work together are
+together: the signal-net copper came down by 120 mm on the flight controller, 46 mm on the
+daughterboard and the power board's pyro parts were pulled out of the corners they landed in
+when they were first added. The parts the mechanics fixes - the connectors, the mounting holes,
+the modules and the servo headers - did not move.
 
 ---
 
@@ -74,8 +80,10 @@ Measured 2026-11-17 with `kicad-cli` 10.0.6 and direct s-expression parsing.
 
 ## Daughterboard
 
-Nothing to do. ERC 0/0, 19/19 parts on the board, every pad net identical
-to the schematic, one silkscreen warning, 91 unconnected.
+- **R4 and R5 (4.7 kohm to +3V3_RAW) were added** on `GNSS_SCL` and `GNSS_SDA`: the
+  receiver's own pull-ups are only 8-40 kohm, which is the weakest link on the bus.
+- ERC 0/0, 21/21 parts on the board, every pad net identical to the schematic,
+  one silkscreen warning, 91 unconnected.
 
 ## Power board
 

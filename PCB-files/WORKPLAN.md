@@ -19,9 +19,9 @@ numbers below are kept where they still hold.
 
 | board | in sync with its schematic? | DRC |
 |---|---|---|
-| Flight controller v2 | **yes — NET DIFFERENCES: 0** (101/101 refs, 525 pads) | **61 violations, 0 errors**: 57 silkscreen, 2 `lib_footprint_mismatch` on J1/J2, 1 dangling via + 1 isolated fill (the unrouted `+3V3` plane). **272 unconnected (unrouted)**. No shorts, no mask bridges, no courtyard or edge errors |
-| Daughterboard | **yes — NET DIFFERENCES: 0** | 91 unconnected · 1 pre-existing `silk_over_copper` · nothing else |
-| Power board | **yes — NET DIFFERENCES: 0** (85/85 refs, 268 pads) | **81 violations, 0 errors** (all silkscreen) · **124 unconnected (unrouted)**. Netclasses sized for the real currents (Power 2.5 mm, Power33 1.0 mm), GND zones on F.Cu, B.Cu and In1.Cu |
+| Flight controller v2 | **yes — NET DIFFERENCES: 0** (101/101 refs, 525 pads) | **104 violations, 0 errors**: 100 silkscreen, 2 `lib_footprint_mismatch` on J1/J2, 1 dangling via + 1 isolated fill (the unrouted `+3V3` plane). **273 unconnected (unrouted)**. No shorts, no mask bridges, no courtyard or edge errors |
+| Daughterboard | **yes — NET DIFFERENCES: 0** (21/21 refs) | 91 unconnected · 1 pre-existing `silk_over_copper` · nothing else |
+| Power board | **yes — NET DIFFERENCES: 0** (85/85 refs, 268 pads) | **89 violations, 0 errors** (all silkscreen) · **124 unconnected (unrouted)**. Netclasses sized for the real currents (Power 2.5 mm, Power33 1.0 mm), GND zones on F.Cu, B.Cu and In1.Cu |
 
 **The power board has no room left.** Its free space is strips of 3.0–3.5 mm; the largest free
 rectangle is 29.5 × 3.0 mm. The two 470 µF electrolytics, the buzzer, the inductor and the eight
@@ -237,6 +237,12 @@ From the main board's exported netlist; J1 and J2 verified identical pin-for-pin
    run from the internal oscillator (HSI48 is ±1 %, USB needs ±0.25 %). Making room moved C2, R17
    and C22; R17 (the SPI1_NSS pull-up) is now 7 mm from U1.
 
+10. **All three boards re-placed** (2026-11-17): the signal-net copper came down by 120 mm on
+   the flight controller (3486 → 3367), 46 mm on the daughterboard (858 → 812), and the power
+   board's 19 movable parts were pulled out of the corners they landed in when they were first
+   added. The connectors, mounting holes, modules and servo headers did not move - the mechanics
+   fixes them.
+
 ## 5.1 New decisions, 2026-11-17
 
 - **D5 — the pyro squib switches were rewired, not just relabelled.** Q5/Q6/Q7 (AO3400A, `1 = G,
@@ -256,6 +262,8 @@ From the main board's exported netlist; J1 and J2 verified identical pin-for-pin
 - **D10 — the arm interlock is a solder link** (J24, a 0603-sized footprint) rather than a header:
   the board has room for four headers and the design needed five, and a link that has to be soldered
   is harder to defeat by accident than a shunt that can be plugged and unplugged.
+- **D13 — the daughterboard's GNSS I2C gets 4.7 kohm pull-ups** (R4, R5) to +3V3_RAW: the
+  receiver's own pull-ups are only 8-40 kohm and the bus ran on them alone.
 - **D12 — the flight controller gets an HSE crystal.** X1 16 MHz (CL = 8 pF) on PH0/PH1 with two
   10 pF load capacitors. USB FS cannot run from the internal oscillator, and FDCAN wants a real
   reference. The sheet also had leftover wires tying PH0/PH1 to GND, hidden by their no-connect
