@@ -19,14 +19,15 @@ numbers below are kept where they still hold.
 
 | board | in sync with its schematic? | DRC |
 |---|---|---|
-| Flight controller v2 | **yes — NET DIFFERENCES: 0** (98/98 refs, 522 pads) | **144 → 50 violations** after the 2026-11-17 fixes: 43 silkscreen (cosmetic), 3 clearance inside U9's own ST land pattern (0.1291 mm vs the 0.15 mm rule; 0.09 mm is the 4-layer fab minimum), 2 `lib_footprint_mismatch` on J1/J2, 1 dangling via + 1 isolated fill (the unrouted `+3V3` plane). **268 unconnected (unrouted)**. No shorts, no mask bridges, no edge violations |
+| Flight controller v2 | **yes — NET DIFFERENCES: 0** (98/98 refs, 522 pads) | **47 violations, 0 errors**: 43 silkscreen, 2 `lib_footprint_mismatch` on J1/J2, 1 dangling via + 1 isolated fill (the unrouted `+3V3` plane). **268 unconnected (unrouted)**. No shorts, no mask bridges, no courtyard or edge errors |
 | Daughterboard | **yes — NET DIFFERENCES: 0** | 91 unconnected · 1 pre-existing `silk_over_copper` · nothing else |
-| Power board | **all 85 parts present, 256 pads netted** — the 26 pyro parts were added by `sync_schematic_to_board` on 2026-11-17 but **are not placed yet** (they are at the origin) | 92 unconnected (unrouted) · **everything else is silkscreen**: 16 `silk_over_copper`, 9 `silk_overlap`, and nothing else. Netclasses sized for the real currents (Power 2.5 mm, Power33 1.0 mm), GND zones on F.Cu, B.Cu and In1.Cu |
+| Power board | **yes — NET DIFFERENCES: 0** (85/85 refs, 268 pads) | **81 violations, 0 errors** (all silkscreen) · **124 unconnected (unrouted)**. Netclasses sized for the real currents (Power 2.5 mm, Power33 1.0 mm), GND zones on F.Cu, B.Cu and In1.Cu |
 
 **The power board has no room left.** Its free space is strips of 3.0–3.5 mm; the largest free
-rectangle is 29.5 × 3.0 mm. That is why the three squib connectors are now **vertical** JST PH
-(6.9 × 5.5 mm) instead of horizontal (9.2 × 10.2 mm), and why placing the pyro block needs either
-a few movable parts shifted or a board revision.
+rectangle is 29.5 × 3.0 mm. The two 470 µF electrolytics, the buzzer, the inductor and the eight
+servo headers are fixed by the mechanics and cannot move. That is why the squib connectors are
+2.54 mm headers, the arm interlock is a solder link, and the arm FET is an SOT-23 — see
+`Flight controller v2/REVIEW_2026-11-16.md` §8.
 
 ### 0.1 Routing — started, NOT finished
 
@@ -223,14 +224,13 @@ From the main board's exported netlist; J1 and J2 verified identical pin-for-pin
    `export_dsn` → route → `import_ses` is available — but the daughterboard and power board have no
    zones, and the main board's 32 vias and 4 zones were placed against an older layout, so re-fill
    and re-run DRC before believing any number.
-7. **Place the power board's 26 new pyro parts.** They are on the board with their nets but sit at
-   the origin. The board's free space is strips of 3.0–3.5 mm, so this needs a few movable parts
-   shifted (the passives around the middle of the board are the candidates) to free one contiguous
-   block for the three JST PH connectors, Q8, J24 and J25 — or a board revision. **Do this before
-   routing the power board**, because routing depends on the placement.
-8. **Decide the buzzer's pin** (ribbon 46 is PD9, which has no timer output): move it to pin 49
-   (`GPIO_E`/PD12/`TIM4_CH1`) or keep 46 and fit an **active** buzzer. The power board's schematic
-   now has the buzzer on a local net at J25, so the choice is about whether J7.46 is used at all.
+7. **The power board's pyro parts are placed** (2026-11-17) — 85 parts, 268 pads, 0 net
+   differences, 0 DRC errors. What the board's area forced: 2.54 mm squib headers instead of the
+   2 A JST PH, a solder link for the arm interlock, an SOT-23 arm FET, and the buzzer back on
+   ribbon pin 46. **If the JST PH is wanted, the power board needs a layout revision** — its area is
+   exhausted.
+8. **Decide the buzzer's pin** — done: ribbon 46, on/off only, active buzzer
+   (`RIBBON_STANDARD.md` §3.4). Pin 49 (`GPIO_E`/`TIM4_CH1`) is free if a tone is ever wanted.
 9. **Decide the HSE crystal** for the flight controller. DS14360 allows 4–50 MHz; the recommended
    circuit is a 16 MHz crystal with CL = 8 pF and two 10 pF C0G load capacitors
    (`CL = C1·C2/(C1+C2) + 3 pF = 5 + 3 = 8 pF`). The board has room left of U1's PH0/PH1 only if
@@ -241,16 +241,23 @@ From the main board's exported netlist; J1 and J2 verified identical pin-for-pin
 - **D5 — the pyro squib switches were rewired, not just relabelled.** Q5/Q6/Q7 (AO3400A, `1 = G,
   2 = S, 3 = D`) had the squib's low side on the *source* and the drain floating, so the switch
   could never have fired. The source now goes to ground and the drain carries the squib.
-- **D6 — Q8 uses `Transistor_FET:IRF7404`**, the same 8-pad symbol as Q1 and Q2 (1-3 = S, 4 = G,
-  5-8 = D), because the AO4407A is an 8-pad part and the 3-pin `Q_PMOS_GDS` put the gate on a
-  source pad.
+- **D6 — Q8 is an AO3401A in SOT-23** (`Transistor_FET:Q_PMOS_GSD`, 1 = G, 2 = S, 3 = D). It was an
+  AO4407A on an 8-pad SO-8 land pattern with a 3-pin symbol — the gate was on a source pad and
+  pads 4–8 floated. The SOIC-8 pattern also does not fit the board (7.49 × 5.49 mm, and the
+  board's free space is strips of 3.0–3.5 mm).
 - **D7 — the arm chain is closed through a real net.** Q8's gate is pulled up to the pack by R30
   (so the arm P-FET is OFF by default); Q9's drain pulls it down, and Q9's gate is driven from
-  R32 behind the J24 jumper with R31 as the pull-down. `PYRO_ARM_ON` is the new net for it.
-- **D8 — the node's own MCU interface is J25** (2x03: FIRE1, FIRE2, FIRE3, BUZZ, GND, spare). The
-  fire commands and the buzzer had no source at all before, which is why ERC called them dangling.
-- **D9 — the three squib connectors are vertical JST PH** (`JST_PH_B2B-PH-K_1x02`, 6.9 × 5.5 mm).
-  The horizontal part is 9.2 × 10.2 mm and the board has no room for it.
+  R32 behind the J24 link with R31 as the pull-down. `PYRO_ARM_ON` is the new net for it.
+- **D8 — the node's own MCU interface is J25** (1x03: FIRE1, FIRE2, FIRE3). The fire commands had
+  no source at all before, which is why ERC called them dangling.
+- **D9 — the three squib connectors are 2.54 mm vertical headers**, not JST PH. The JST PH footprint
+  is 6.9 × 5.5 mm and the board has no 6 × 5 mm hole. **This changes the harness.**
+- **D10 — the arm interlock is a solder link** (J24, a 0603-sized footprint) rather than a header:
+  the board has room for four headers and the design needed five, and a link that has to be soldered
+  is harder to defeat by accident than a shunt that can be plugged and unplugged.
+- **D11 — the buzzer is back on ribbon pin 46** (`GPIO_B`), on/off only, active buzzer — the option
+  `RIBBON_STANDARD.md` §3.4 always left open. It saves a header on a board whose area is
+  exhausted, and pin 49 (`TIM4_CH1`) stays free for a future PWM buzzer.
 
 ## 6. Tools, scratch and traps
 

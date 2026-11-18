@@ -42,9 +42,9 @@ Measured 2026-11-17 with `kicad-cli` 10.0.6 and direct s-expression parsing.
 
 | board | schematic ERC | PCB DRC | track segments | schematic ↔ PCB pad-net parity |
 |---|---|---|---|---|
-| **Flight controller v2** | **0 errors, 1 warning** (benign `pin_to_pin`, see `AUDIT_2026-11-11.md` §3.1) | see §"Flight controller" below | **0** | **0 differences** (98/98 refs, 522 pads) |
+| **Flight controller v2** | **0 errors, 1 warning** (benign `pin_to_pin`, see `AUDIT_2026-11-11.md` §3.1) | **47 violations, 0 errors** (43 silkscreen, 2 `lib_footprint_mismatch`, 1 dangling via + 1 isolated fill) + **268 unconnected** | **0** | **0 differences** (98/98 refs, 522 pads) |
 | **Daughterboard GPS + Wio-S3** | **0 errors, 0 warnings** | 1 violation (silkscreen) + 91 unconnected | **0** | **0 differences** (19/19 refs) |
-| **Power board v4** | **0 errors, 1 warning** (`PYRO_ARM_MCU` is a one-node net by design - see §"Power board") | 25 violations (all silkscreen) + 92 unconnected | **0** | see §"Power board" |
+| **Power board v4** | **0 errors, 1 warning** (`PYRO_ARM_MCU` is a one-node net by design - see §"Power board") | **81 violations, 0 errors** (all silkscreen) + **124 unconnected** | **0** | **0 differences** (85/85 refs, 268 pads) |
 
 **No board has a single track segment.** Nothing is routed on any of the three.
 
@@ -77,17 +77,20 @@ to the schematic, one silkscreen warning, 91 unconnected.
 
 ## Power board
 
-- The pyro subsystem's **schematic is now electrically correct**: Q5/Q6/Q7
-  had their drain and source swapped (the squib switch did nothing), Q8 was
-  a 3-pin symbol on an 8-pad SO-8 land pattern, and Q9's source, Q8's
-  source and gate, and four pull-downs reached nothing.
-- The fire commands and the buzzer now come out on **J25** (2x03 header;
-  the node's own MCU is not in the design yet), and the three squib
-  connectors are **vertical JST PH** (`JST_PH_B2B-PH-K_1x02`) because the
-  horizontal version is 9.2 x 10.2 mm and the board has no room for it.
-- All 26 parts the PCB was missing are now on the board with their nets.
-- **Still open:** their placement, and the `BUZZ_PWM`/`GPIO_B` decision -
-  see `RIBBON_STANDARD.md` §3.4.
+- The pyro subsystem's **schematic is now electrically correct**: Q5/Q6/Q7 had their drain and
+  source swapped (the squib switch did nothing), Q8 was a 3-pin symbol on an 8-pad SO-8 land
+  pattern, and Q9's source, Q8's source and gate, and four pull-downs reached nothing.
+- The fire commands come out on **J25** (1x03 header) and the arm interlock **J24** is a **solder
+  link** on a 0603-sized footprint - it cannot be unplugged by accident.
+- All 27 parts the PCB was missing are now on the board with their nets and **placed** - 85
+  footprints, 268 pads, **0 differences against the schematic**, DRC **0 errors**.
+- The board had no room for the connectors the design called for, so the three squib connectors are
+  **2.54 mm vertical headers** rather than 2 A JST PH, and Q8 is an **AO3401A in SOT-23** rather
+  than an AO4407A in SOIC-8. The pyro parts sit spread across the board's remaining strips.
+- **The buzzer is on ribbon pin 46** (`GPIO_B`, on/off only, active buzzer) - the decision is
+  recorded in `RIBBON_STANDARD.md` §3.4.
+- **Still open:** the squib connector type (the JST PH needs a board revision), and the pyro block
+  deserves its own board.
 
 ---
 

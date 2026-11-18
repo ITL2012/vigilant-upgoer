@@ -127,7 +127,7 @@ would forward-bias past F1 and Q1 into the power board's output.
 
 All ribbon logic is **3.3 V** and **none of these signals is 5 V tolerant**.
 
-### 3.4 **`GPIO_B` (pin 46) has no timer — `BUZZ_PWM` cannot be a hardware PWM**  (verified, unresolved)
+### 3.4 **`GPIO_B` (pin 46) has no timer — the buzzer is on/off only**  (decided 2026-11-17)
 
 `GPIO_A`..`GPIO_E` are **PD8, PD9, PD10, PD11, PD12**, and the alternate-function table in DS14360
 gives them:
@@ -140,14 +140,14 @@ gives them:
 | 48 | GPIO_D | PD11 | `TIM1_ETR` — a trigger **input**, not an output |
 | **49** | **GPIO_E** | **PD12** | **`TIM4_CH1`** — TIM4 is otherwise unused on this board |
 
-Two ways to close it, and whichever is chosen belongs in this table:
+**The decision: the buzzer stays on pin 46 and is an ON/OFF signal only.** PD9 cannot make a tone,
+so **LS1 on the power board must be an ACTIVE (self-oscillating) buzzer** — it makes its own
+noise and the MCU only turns it on and off. Pin 49 (`GPIO_E`/`TIM4_CH1`) is therefore free for a
+future PWM buzzer, and pin 46 carries `BUZZ_PWM` on the power board.
 
-1. **Move `BUZZ_PWM` to pin 49** (`GPIO_E` = PD12 = `TIM4_CH1`). The connector pins do not move —
-   only which conductor carries the buzzer — so this costs a label change on two boards.
-2. **Keep pin 46 and fit an ACTIVE (self-oscillating) buzzer**, which needs only on/off. The power
-   board's `LS1` must then be specified as active.
-
-**Until that is decided, treat `BUZZ_PWM` on pin 46 as on/off only.**
+Why pin 46 and not pin 49: the power board's pyro subsystem needed every free header slot it could
+get, and pin 46 was the one conductor that could carry the buzzer without adding a connector. The
+alternative (moving the buzzer to pin 49) is still open if a tone is ever wanted.
 
 ## 4. Which boards use which conductors
 
