@@ -17,14 +17,15 @@ holes, stacked on M2.5 standoffs.
 ## The shared mechanical standard
 
 All three boards use the **main board's Edge.Cuts exactly**: a 66 mm
-circle with three flats, 65.07 x 58.84 mm, with the centre at (33.025,
-29.419) relative to its lower-left corner. It is copied as
+circle with three flats, 65.02 x 58.79 mm, with the centre at (45.000,
+45.000) on the main board and (33.025, 29.419) on the other two (the same
+shape translated by -11.975, -15.5811). It is copied as
 `(start)/(mid)/(end)` arcs - do not rebuild it from a rectangle.
 
 The four mounting holes are the main board's 40 x 40 mm pattern:
 
-    (13.03, 9.42)   (53.02, 9.42)
-    (13.03, 49.42)  (53.02, 49.42)
+    (25, 25)   (65, 25)
+    (25, 65)   (65, 65)
 
 They are `MountingHole_2.7mm_M2.5_Pad` - **plated and on GND**, so a
 metal standoff is also a ground path between the boards.
@@ -37,64 +38,56 @@ plugs into either.
 
 ## Where each board stands
 
-| board | schematic | PCB | notes |
-|---|---|---|---|
-| **Flight controller v2** | 0 errors, 1 warning (benign, see `AUDIT_2026-11-11.md` §3.1) | 0 error-class violations | **not routed** (0 track segments); no on-board 3.3 V regulator. Mounting holes, footprint strings and F1 fixed. Audit + fixes: `Flight controller v2/AUDIT_2026-11-11.md` |
-| **Daughterboard GPS + Wio-S3** | **0 errors, 0 warnings** ✓ (was 42 / 15) | 0 error-class violations | **not routed**; netlist verified pin-by-pin. Fixes + open findings: `Daughterboard GPS + Wio-S3/REVIEW_2026-11-11.md` |
-| **Power board v4** | **0 errors, 0 warnings** ✓ (v4 is BUILT as `Power board v4.kicad_sch`; the old v2 is kept) | 0 error-class violations | **not routed**; PCB is still the v2 and must be brought to v4. 37/37 nets + J7 50/50 verified. Spec: `Power board servo + buzzer/V4_BUILD_SPEC.md` |
+Measured 2026-11-17 with `kicad-cli` 10.0.6 and direct s-expression parsing.
 
-**Resume from `WORKPLAN.md`** — it carries the verified mechanical standard, the authoritative
-50-pin ribbon map, the four decisions taken, and the ordered next steps.
+| board | schematic ERC | PCB DRC | track segments | schematic ↔ PCB pad-net parity |
+|---|---|---|---|---|
+| **Flight controller v2** | **0 errors, 1 warning** (benign `pin_to_pin`, see `AUDIT_2026-11-11.md` §3.1) | see §"Flight controller" below | **0** | **0 differences** (98/98 refs, 522 pads) |
+| **Daughterboard GPS + Wio-S3** | **0 errors, 0 warnings** | 1 violation (silkscreen) + 91 unconnected | **0** | **0 differences** (19/19 refs) |
+| **Power board v4** | **0 errors, 1 warning** (`PYRO_ARM_MCU` is a one-node net by design - see §"Power board") | 25 violations (all silkscreen) + 92 unconnected | **0** | see §"Power board" |
 
-"Error-class violations" means shorting, clearance, courtyard, edge
-clearance and outline errors - not silkscreen warnings, and not the
-unrouted ratsnest, which is yours to route.
+**No board has a single track segment.** Nothing is routed on any of the three.
 
 ---
 
-## Known bugs, by board
+## Flight controller
 
-### Flight controller v2
+- Six footprints that had lost their library nickname are qualified again
+  (C42, D1, R29, R30, R31, U9) and eight `Value` fields are back in step
+  with the schematic - **F1 now reads `Polyfuse 1.5A PTSLR06036V150`** and
+  D1 `RGB LED common anode` on the board, not just in the schematic.
+- C42 (the VCAP1 capacitor) now sits 1.8 mm from U1 pin 43; C41 moved to
+  the free slot above U1's VDD pin 69; SW1 (reset) moved off the H2
+  mounting hole.
+- Every reference designator was moved clear of copper, and J1/J2's
+  silkscreen that ran off the board edge was moved to F.Fab.
+- `+3V3`, `+3V3_RAW` and `+3V3_FUSED` have their own netclass
+  (`Power33`: 0.5 mm track, 0.8/0.4 mm via) instead of riding on Default's
+  0.2 mm.
+- **Still open:** the three `clearance` items inside U9's own ST HLGA-10
+  land pattern (0.1291 mm between diagonally adjacent lands, against the
+  board's 0.15 mm rule; a 4-layer fab's minimum is 0.09 mm), and the
+  `+3V3` plane on In2.Cu, which currently reaches **no pad** - the only
+  `+3V3` via sits 1.66 mm from R19's pad and touches nothing.
 
-1. **There is no 3.3 V regulator on it.** Its parts are the MCU, the
-   PSRAM, two flash chips, four sensors, the USB ESD array and one P-FET.
-   The STM32H7R3Z8T6's own footprint is correct (LQFP-144 20x20 mm - I
-   had thought it wrong; Digi-Key confirms the Z8T6 is a 144-LQFP ✓), and
-   all 144 of the symbol's pins match the footprint's pads ✓. But the
-   logic rail has to come from somewhere: either give it its own buck
-   (a TPS54302, $0.26) or carry 3.3 V over the ribbon.
-2. **One courtyard overlap** remains: SW1's courtyard against H2's. Moving
-   SW1 about 2 mm clears it; every spot I tried put it on something else.
-3. One dangling via and one isolated copper fill.
-4. The value and datasheet on U1 now say STM32H7R3Z8T6 ✓ (they said
-   STM32H7R3V8Tx, the LQFP-100 part).
+## Daughterboard
 
-### Daughterboard GPS + Wio-S3
+Nothing to do. ERC 0/0, 19/19 parts on the board, every pad net identical
+to the schematic, one silkscreen warning, 91 unconnected.
 
-1. **42 ERC errors**: 19 pins unconnected, 22 nets undriven, 14 isolated
-   labels. The cause is that the net labels sit beside their pins rather
-   than on them - the MCP's label placement is not reliable. The fix is to
-   rewrite the labels from the board's nets, which the script
-   `reattach_labels.py` does; it made things worse when I ran it, because
-   the board's nets carry different names than the schematic expects.
-2. The PCB is clean and laid out on the main board's outline ✓, with the
-   FFC at the bottom on the centre line ✓ and the 40 x 40 mm holes ✓.
+## Power board
 
-### Power board
-
-1. The schematic and PCB are the **v2**, which has four real defects,
-   all listed in `Power board servo + buzzer/DESIGN.md` section 6:
-   - the AP2112K LDO on the 3.3 V rail (it dissipates (Vin-3.3) x I - if
-     it feeds the flight controller at 500 mA and 6 V in that is 1.4 W in
-     an SOT-23-5)
-   - the TPS63060 is a 2 A part for eight servos
-   - R7 is one 4.7 k strap **across** I2C_SDA and I2C_SCL - the bus is
-     shorted and has no pull-ups
-   - J7's pin map puts servo signals on pins 2-5, which are +3V3_RAW on
-     the main board - a dead short on the battery rail
-   - plus a 100 uF capacitor in a 0603 and a 10 V TVS on a 2S pack
-2. **The TPS63070's symbol and footprint are not in KiCad** - both are in
-   Ultra Librarian (the link is in the power board's DESIGN.md).
+- The pyro subsystem's **schematic is now electrically correct**: Q5/Q6/Q7
+  had their drain and source swapped (the squib switch did nothing), Q8 was
+  a 3-pin symbol on an 8-pad SO-8 land pattern, and Q9's source, Q8's
+  source and gate, and four pull-downs reached nothing.
+- The fire commands and the buzzer now come out on **J25** (2x03 header;
+  the node's own MCU is not in the design yet), and the three squib
+  connectors are **vertical JST PH** (`JST_PH_B2B-PH-K_1x02`) because the
+  horizontal version is 9.2 x 10.2 mm and the board has no room for it.
+- All 26 parts the PCB was missing are now on the board with their nets.
+- **Still open:** their placement, and the `BUZZ_PWM`/`GPIO_B` decision -
+  see `RIBBON_STANDARD.md` §3.4.
 
 ---
 
@@ -108,7 +101,7 @@ Computed from the datasheets, for the whole stack:
 | APS6404L-3SQN PSRAM at 133 MHz | 30 mA | 40 mA |
 | 2 x W25Q128JVSIQ flash, reading | 30 mA | 40 mA |
 | LSM6DS3 + LIS3MDL + BMP581 + LPS22HH | 1.8 mA | 1.8 mA |
-| WS2812B at full white + 3 discrete LEDs | 26 mA | 66 mA |
+| RGB LED + 3 discrete LEDs | 26 mA | 66 mA |
 | the USB-C's CC resistors and the ESD array | 0.2 mA | 0.2 mA |
 | **the flight controller subtotal** | **408 mA** | **698 mA** |
 | MAX-M10S GNSS, continuous tracking (25 mW) | 7.6 mA | 45 mA |
@@ -137,18 +130,17 @@ Most metal servos are rated **4.8-6.0 V and 6.0 V is their maximum** -
 usable with 8.4 V-rated (2S) servos.
 
 The full working is in `Power board servo + buzzer/DESIGN.md` sections 1
-and 2, with the sourcing in `Power board servo + buzzer/SOURCING.md`.
+and 2, with the sourcing in `Power board servo + buzzer/SOURCING_v4.md`.
 
 ---
 
 ## Things to know before you edit anything
 
 - **The MCP's `add_schematic_component` leaves schematics KiCad will not
-  load.** It worked for some edits and not others. The symptom is
-  "Failed to load schematic" from kicad-cli while the MCP still reads the
-  file. Write the symbols and the instances into the file directly
-  instead - `add_tps63070.py` and `write_labels.py` show the format, and
-  `sch_tree.py` / `clearance.py` parse the files.
+  load.** The symptom is "Failed to load schematic" from kicad-cli while
+  the MCP still reads the file. Write the symbols and the instances into
+  the file directly instead - `add_tps63070.py` and `write_labels.py` show
+  the format, and `sch_tree.py` / `clearance.py` parse the files.
 - **The MCP's `add_schematic_net_label` does not reliably leave the label
   on the pin.** Write the labels yourself: `write_labels.py` computes
   every pin's position from the library symbols and the instance
@@ -168,16 +160,22 @@ and 2, with the sourcing in `Power board servo + buzzer/SOURCING.md`.
   `/Users/isaac/.hermes/cache/scratch/fcutil/` - `copy_outline_text.py`,
   `apply_power_layout.py`, `replace_fp.py`, `reattach_labels.py`,
   `write_labels.py`, `set_project_rules.py` and the rest.
+- **Never use a shell heredoc, and never a multi-line `python3 -c`** - both
+  hang the terminal tool here and surface as a denied/timed-out command.
+  Write a script file instead.
+- **`kicad-cli pcb drc` reads the project's `.kicad_dru`, but a rule whose
+  condition matches a footprint by reference does not fire for pad-to-pad
+  pairs** (`A.Reference == 'U9'` was tested, both clause orders). A global
+  rule does fire. Do not rely on a scoped clearance exception here.
 
 ---
 
 ## The order I'd do the work in
 
-1. Pull the TPS63070's symbol and footprint from Ultra Librarian, then
-   build the power board's v4 schematic from `DESIGN.md` section 4.
-2. Decide the two open questions in that document: 6 V or 8.4 V servos,
-   and where the flight controller's 3.3 V comes from.
-3. Fix the daughterboard's schematic labels (`reattach_labels.py`, once
-   its net names are reconciled).
-4. Route everything - 256 + 99 + 89 unrouted items.
-5. Move SW1 2 mm on the main board to clear H2's courtyard.
+1. Finish the power board's placement - the 26 pyro parts are on the board
+   but not yet placed.
+2. Route all three boards.
+3. Settle the two open decisions: the buzzer's pin (ribbon 46 is PD9, which
+   has no timer output - see `RIBBON_STANDARD.md` §3.4) and whether to add
+   an HSE crystal to the flight controller (the main board currently runs
+   USB and CAN off the internal oscillators).
