@@ -42,7 +42,7 @@ Measured 2026-11-17 with `kicad-cli` 10.0.6 and direct s-expression parsing.
 
 | board | schematic ERC | PCB DRC | track segments | schematic ↔ PCB pad-net parity |
 |---|---|---|---|---|
-| **Flight controller v2** | **0 errors, 1 warning** (benign `pin_to_pin`, see `AUDIT_2026-11-11.md` §3.1) | **62 violations, 0 errors** (57 silkscreen, 2 `lib_footprint_mismatch`, 2 dangling vias + 1 isolated fill) + **272 unconnected** | **0** | **0 differences** (101/101 refs, 525 pads) |
+| **Flight controller v2** | **0 errors, 1 warning** (benign `pin_to_pin`, see `AUDIT_2026-11-11.md` §3.1) | **61 violations, 0 errors** (57 silkscreen, 2 `lib_footprint_mismatch`, 1 dangling via + 1 isolated fill) + **272 unconnected** | **0** | **0 differences** (101/101 refs, 525 pads) |
 | **Daughterboard GPS + Wio-S3** | **0 errors, 0 warnings** | 1 violation (silkscreen) + 91 unconnected | **0** | **0 differences** (19/19 refs) |
 | **Power board v4** | **0 errors, 1 warning** (`PYRO_ARM_MCU` is a one-node net by design - see §"Power board") | **81 violations, 0 errors** (all silkscreen) + **124 unconnected** | **0** | **0 differences** (85/85 refs, 268 pads) |
 

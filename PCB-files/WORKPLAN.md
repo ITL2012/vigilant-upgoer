@@ -19,7 +19,7 @@ numbers below are kept where they still hold.
 
 | board | in sync with its schematic? | DRC |
 |---|---|---|
-| Flight controller v2 | **yes — NET DIFFERENCES: 0** (101/101 refs, 525 pads) | **62 violations, 0 errors**: 57 silkscreen, 2 `lib_footprint_mismatch` on J1/J2, 2 dangling vias + 1 isolated fill (the unrouted `+3V3` plane). **272 unconnected (unrouted)**. No shorts, no mask bridges, no courtyard or edge errors |
+| Flight controller v2 | **yes — NET DIFFERENCES: 0** (101/101 refs, 525 pads) | **61 violations, 0 errors**: 57 silkscreen, 2 `lib_footprint_mismatch` on J1/J2, 1 dangling via + 1 isolated fill (the unrouted `+3V3` plane). **272 unconnected (unrouted)**. No shorts, no mask bridges, no courtyard or edge errors |
 | Daughterboard | **yes — NET DIFFERENCES: 0** | 91 unconnected · 1 pre-existing `silk_over_copper` · nothing else |
 | Power board | **yes — NET DIFFERENCES: 0** (85/85 refs, 268 pads) | **81 violations, 0 errors** (all silkscreen) · **124 unconnected (unrouted)**. Netclasses sized for the real currents (Power 2.5 mm, Power33 1.0 mm), GND zones on F.Cu, B.Cu and In1.Cu |
 
