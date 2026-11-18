@@ -19,7 +19,7 @@ numbers below are kept where they still hold.
 
 | board | in sync with its schematic? | DRC |
 |---|---|---|
-| Flight controller v2 | **yes — NET DIFFERENCES: 0** (98/98 refs, 522 pads) | **47 violations, 0 errors**: 43 silkscreen, 2 `lib_footprint_mismatch` on J1/J2, 1 dangling via + 1 isolated fill (the unrouted `+3V3` plane). **268 unconnected (unrouted)**. No shorts, no mask bridges, no courtyard or edge errors |
+| Flight controller v2 | **yes — NET DIFFERENCES: 0** (101/101 refs, 525 pads) | **62 violations, 0 errors**: 57 silkscreen, 2 `lib_footprint_mismatch` on J1/J2, 2 dangling vias + 1 isolated fill (the unrouted `+3V3` plane). **272 unconnected (unrouted)**. No shorts, no mask bridges, no courtyard or edge errors |
 | Daughterboard | **yes — NET DIFFERENCES: 0** | 91 unconnected · 1 pre-existing `silk_over_copper` · nothing else |
 | Power board | **yes — NET DIFFERENCES: 0** (85/85 refs, 268 pads) | **81 violations, 0 errors** (all silkscreen) · **124 unconnected (unrouted)**. Netclasses sized for the real currents (Power 2.5 mm, Power33 1.0 mm), GND zones on F.Cu, B.Cu and In1.Cu |
 
@@ -231,10 +231,11 @@ From the main board's exported netlist; J1 and J2 verified identical pin-for-pin
    exhausted.
 8. **Decide the buzzer's pin** — done: ribbon 46, on/off only, active buzzer
    (`RIBBON_STANDARD.md` §3.4). Pin 49 (`GPIO_E`/`TIM4_CH1`) is free if a tone is ever wanted.
-9. **Decide the HSE crystal** for the flight controller. DS14360 allows 4–50 MHz; the recommended
-   circuit is a 16 MHz crystal with CL = 8 pF and two 10 pF C0G load capacitors
-   (`CL = C1·C2/(C1+C2) + 3 pF = 5 + 3 = 8 pF`). The board has room left of U1's PH0/PH1 only if
-   C2 and R17 move.
+9. ~~**Decide the HSE crystal**~~ **DONE (2026-11-17).** X1 16 MHz, CL = 8 pF
+   (`Crystal_SMD_3215-2Pin_3.2x1.5mm`) on U1's PH0/PH1 with C43/C44 10 pF
+   (`CL = 10·10/20 + 3 pF = 8 pF`). The board had **no clock reference at all** and USB FS cannot
+   run from the internal oscillator (HSI48 is ±1 %, USB needs ±0.25 %). Making room moved C2, R17
+   and C22; R17 (the SPI1_NSS pull-up) is now 7 mm from U1.
 
 ## 5.1 New decisions, 2026-11-17
 
@@ -255,6 +256,10 @@ From the main board's exported netlist; J1 and J2 verified identical pin-for-pin
 - **D10 — the arm interlock is a solder link** (J24, a 0603-sized footprint) rather than a header:
   the board has room for four headers and the design needed five, and a link that has to be soldered
   is harder to defeat by accident than a shunt that can be plugged and unplugged.
+- **D12 — the flight controller gets an HSE crystal.** X1 16 MHz (CL = 8 pF) on PH0/PH1 with two
+  10 pF load capacitors. USB FS cannot run from the internal oscillator, and FDCAN wants a real
+  reference. The sheet also had leftover wires tying PH0/PH1 to GND, hidden by their no-connect
+  flags.
 - **D11 — the buzzer is back on ribbon pin 46** (`GPIO_B`), on/off only, active buzzer — the option
   `RIBBON_STANDARD.md` §3.4 always left open. It saves a header on a board whose area is
   exhausted, and pin 49 (`TIM4_CH1`) stays free for a future PWM buzzer.

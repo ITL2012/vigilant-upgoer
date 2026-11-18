@@ -42,7 +42,7 @@ Measured 2026-11-17 with `kicad-cli` 10.0.6 and direct s-expression parsing.
 
 | board | schematic ERC | PCB DRC | track segments | schematic ↔ PCB pad-net parity |
 |---|---|---|---|---|
-| **Flight controller v2** | **0 errors, 1 warning** (benign `pin_to_pin`, see `AUDIT_2026-11-11.md` §3.1) | **47 violations, 0 errors** (43 silkscreen, 2 `lib_footprint_mismatch`, 1 dangling via + 1 isolated fill) + **268 unconnected** | **0** | **0 differences** (98/98 refs, 522 pads) |
+| **Flight controller v2** | **0 errors, 1 warning** (benign `pin_to_pin`, see `AUDIT_2026-11-11.md` §3.1) | **62 violations, 0 errors** (57 silkscreen, 2 `lib_footprint_mismatch`, 2 dangling vias + 1 isolated fill) + **272 unconnected** | **0** | **0 differences** (101/101 refs, 525 pads) |
 | **Daughterboard GPS + Wio-S3** | **0 errors, 0 warnings** | 1 violation (silkscreen) + 91 unconnected | **0** | **0 differences** (19/19 refs) |
 | **Power board v4** | **0 errors, 1 warning** (`PYRO_ARM_MCU` is a one-node net by design - see §"Power board") | **81 violations, 0 errors** (all silkscreen) + **124 unconnected** | **0** | **0 differences** (85/85 refs, 268 pads) |
 
@@ -64,11 +64,13 @@ Measured 2026-11-17 with `kicad-cli` 10.0.6 and direct s-expression parsing.
 - `+3V3`, `+3V3_RAW` and `+3V3_FUSED` have their own netclass
   (`Power33`: 0.5 mm track, 0.8/0.4 mm via) instead of riding on Default's
   0.2 mm.
-- **Still open:** the three `clearance` items inside U9's own ST HLGA-10
-  land pattern (0.1291 mm between diagonally adjacent lands, against the
-  board's 0.15 mm rule; a 4-layer fab's minimum is 0.09 mm), and the
-  `+3V3` plane on In2.Cu, which currently reaches **no pad** - the only
-  `+3V3` via sits 1.66 mm from R19's pad and touches nothing.
+- **An HSE crystal is fitted**: X1 16 MHz (CL 8 pF) on U1's PH0/PH1 with two
+  10 pF load caps (C43, C44). The board had no clock reference at all, and
+  USB FS cannot run from the internal oscillator. Making room for it moved
+  C2, R17 and C22; R17 (the SPI1_NSS pull-up) is now 7 mm from U1.
+- **Still open:** the `+3V3` plane on In2.Cu, which currently reaches **no
+  pad** - the only `+3V3` via sits 1.66 mm from R19's pad and touches
+  nothing.
 
 ## Daughterboard
 
