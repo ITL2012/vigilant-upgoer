@@ -83,7 +83,7 @@ the modules and the servo headers - did not move.
 - **R4 and R5 (4.7 kohm to +3V3_RAW) were added** on `GNSS_SCL` and `GNSS_SDA`: the
   receiver's own pull-ups are only 8-40 kohm, which is the weakest link on the bus.
 - ERC 0/0, 21/21 parts on the board, every pad net identical to the schematic,
-  one silkscreen warning, 91 unconnected.
+  five silkscreen warnings, 95 unconnected (four of them the new pull-ups).
 
 ## Power board
 
