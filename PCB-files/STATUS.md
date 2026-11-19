@@ -44,7 +44,7 @@ Measured 2026-11-17 with `kicad-cli` 10.0.6 and direct s-expression parsing.
 |---|---|---|---|---|
 | **Flight controller v2** | **0 errors, 1 warning** (benign `pin_to_pin`, see `AUDIT_2026-11-11.md` §3.1) | **104 violations, 0 errors** (100 silkscreen, 2 `lib_footprint_mismatch`, 1 dangling via + 1 isolated fill) + **273 unconnected** | **0** | **0 differences** (101/101 refs, 525 pads) |
 | **Daughterboard GPS + Wio-S3** | **0 errors, 0 warnings** | 1 violation (silkscreen) + 91 unconnected | **0** | **0 differences** (19/19 refs) |
-| **Power board v4** | **0 errors, 1 warning** (`PYRO_ARM_MCU` is a one-node net by design - see §"Power board") | **89 violations, 0 errors** (all silkscreen) + **124 unconnected** | **0** | **0 differences** (85/85 refs, 268 pads) |
+| **Power board v4** | **0 errors, 1 warning** (`PYRO_ARM_MCU` is a one-node net by design - see §"Power board") | **138 violations, 0 errors** (all silkscreen) + **125 unconnected** | **0** | **0 differences** (85/85 refs, 268 pads) |
 
 **No board has a single track segment.** Nothing is routed on any of the three.
 
@@ -99,7 +99,7 @@ the modules and the servo headers - did not move.
   than an AO4407A in SOIC-8. The pyro parts sit spread across the board's remaining strips.
 - **The buzzer is on ribbon pin 46** (`GPIO_B`, on/off only, active buzzer) - the decision is
   recorded in `RIBBON_STANDARD.md` §3.4.
-- **Still open:** the squib connector type (the JST PH needs a board revision), and the pyro block
+- **Still open:** the pyro block
   deserves its own board.
 
 ---

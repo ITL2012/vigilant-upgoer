@@ -312,7 +312,7 @@ implementation corrected several things in it. **What the board actually carries
 | Q8 | **AO3401A** | `Package_TO_SOT_SMD:SOT-23` | the high-side arm P-FET. It was an AO4407A in an SOIC-8: the 3-pin symbol put the gate on a source pad and pads 4-8 floated, and the SOIC-8 land pattern (7.49 x 5.49 mm) does not fit the board. AO3401A is -30 V / -4.1 A with the standard G-S-D map (`Transistor_FET:Q_PMOS_GSD`). |
 | Q9 | 2N7002 | `Package_TO_SOT_SMD:SOT-23` | the arm interlock switch: source to ground, drain to Q8's gate. |
 | J21, J22, J23 | squib outputs | **`Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical`** | **2.54 mm headers, not JST PH.** The JST PH footprint is 6.9 x 5.5 mm and the board has **no 6 x 5 mm hole** - its free space is strips of 3.0-3.5 mm, and the two 470 uF electrolytics, the buzzer, the inductor and the eight servo headers are all fixed by the mechanics. A 1-2 A squib pulse for a couple of milliseconds does not load a 2.54 mm contact thermally, but **the harness changes**: if the JST PH is wanted, this board needs a layout revision. |
-| J24 | **arm link** | **`Capacitor_SMD:C_0603_1608Metric`** | the physical interlock is a **solder link** on a 0603-sized footprint, not a header: the board has room for four headers and the design needed five, and a link that has to be soldered is harder to defeat by accident than a shunt that can be plugged and unplugged. |
+| J24 | **arm link** | **`Capacitor_SMD:C_0603_1608Metric`** | the physical interlock is a **solder link** on a 0603-sized footprint, not a header: a link that has to be soldered is harder to defeat by accident than a shunt that can be plugged and unplugged. |
 | J25 | fire commands | `Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical` | FIRE1, FIRE2, FIRE3 to the node's own MCU, which is not in this design yet. |
 | R18, R19, R20 | 100 ohm | `Resistor_SMD:R_0603_1608Metric` | the three fire commands, in series with the gates |
 | R21, R22, R23 | 100 kohm | `Resistor_SMD:R_0603_1608Metric` | gate pull-downs **to ground** |
@@ -329,3 +329,37 @@ Nothing fires unless a person has soldered the link.
 **The whole pyro block is spread across the board's remaining strips** rather than
 clustered, because the board has no contiguous free area left. It deserves its
 own board on a later revision.
+
+
+---
+
+## 10. The re-layout of 2026-11-18 (the JST PH comes back)
+
+The three squib connectors were fitted with 2.54 mm headers because the
+vertical JST PH would not fit: the footprint is 6.99 x 5.59 mm and the board's
+top side was full of 3.0-3.5 mm strips. The board was then **re-laid-out by
+function**, and the specified connector is back:
+
+| block | where it now sits | parts |
+|---|---|---|
+| battery input | left | J1 (fixed), F1, Q1, R1, C16 |
+| main buck | centre | U1, L1, D2, C17, C4, C5, R3, R4, R5, R2 |
+| servo output | bottom, by the servo headers | Q2, C2, C11, C10, C1, C12, R16, D1, C6, C7, Q3, R7, R6, R17, C15 |
+| 3.3 V rail | top, by the ribbon | U2, L2, R8, R9, R13, R14, C13, U4, R10, R11 |
+| buzzer | left | LS1, Q4, R12 |
+| **pyro** | **right, with the squib connectors** | **J21, J22, J23 (JST PH), Q5-Q9, R18-R32, C18, J24, J25** |
+
+The three squib connectors are a column on the **right edge** at x = 60
+(courtyards 57.51..64.50, inside the board's 65.04 mm right flat), where the
+squib harness leaves the board.
+
+Two things this fixed besides the connector:
+
+* **the pyro electronics are together.** They were scattered from the bottom
+  left to the top right; they are now one block next to their connectors.
+* **the signal copper fell by 332 mm, 22 %** (1485.2 -> 1153.1 mm). The
+  biggest wins: `SERVO_RAIL` -51.5 mm, `FIRE2_MCU` -36.3, `EN_SERVO` -35.8,
+  `FIRE1_MCU` -35.6, `PG33` -31.3, `I2C1_SDA` -25.4. `SERVO_EN` went the other
+  way (+26.6 mm), which is the one net the re-layout made worse.
+
+The board is still **0 tracks**; this is the placement only.

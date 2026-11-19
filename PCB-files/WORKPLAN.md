@@ -21,7 +21,7 @@ numbers below are kept where they still hold.
 |---|---|---|
 | Flight controller v2 | **yes — NET DIFFERENCES: 0** (101/101 refs, 525 pads) | **104 violations, 0 errors**: 100 silkscreen, 2 `lib_footprint_mismatch` on J1/J2, 1 dangling via + 1 isolated fill (the unrouted `+3V3` plane). **273 unconnected (unrouted)**. No shorts, no mask bridges, no courtyard or edge errors |
 | Daughterboard | **yes — NET DIFFERENCES: 0** (21/21 refs) | 95 unconnected (four of them the new I2C pull-ups) · 5 silkscreen warnings · nothing else |
-| Power board | **yes — NET DIFFERENCES: 0** (85/85 refs, 268 pads) | **89 violations, 0 errors** (all silkscreen) · **124 unconnected (unrouted)**. Netclasses sized for the real currents (Power 2.5 mm, Power33 1.0 mm), GND zones on F.Cu, B.Cu and In1.Cu |
+| Power board | **yes — NET DIFFERENCES: 0** (85/85 refs, 268 pads) | **138 violations, 0 errors** (all silkscreen) · **125 unconnected (unrouted)**. Netclasses sized for the real currents (Power 2.5 mm, Power33 1.0 mm), GND zones on F.Cu, B.Cu and In1.Cu |
 
 **The power board has no room left.** Its free space is strips of 3.0–3.5 mm; the largest free
 rectangle is 29.5 × 3.0 mm. The two 470 µF electrolytics, the buzzer, the inductor and the eight
@@ -237,6 +237,13 @@ From the main board's exported netlist; J1 and J2 verified identical pin-for-pin
    run from the internal oscillator (HSI48 is ±1 %, USB needs ±0.25 %). Making room moved C2, R17
    and C22; R17 (the SPI1_NSS pull-up) is now 7 mm from U1.
 
+11. **The power board's squib connectors are the specified 2 A JST PH again** (2026-11-18).
+    The vertical PH is 6.99 x 5.59 mm and the old arrangement had no room for it, so the board was
+    **re-laid-out by function**: battery input left, main buck centre, servo output bottom by the
+    headers, 3.3 V rail top by the ribbon, buzzer left, and the whole pyro block on the right with
+    its three connectors in a column on the right edge.  Two gains beyond the connector: the pyro
+    electronics are one block instead of scattered, and the signal copper fell **332 mm, 22 %**
+    (1485.2 -> 1153.1 mm).  `SERVO_EN` is the one net the re-layout made worse (+26.6 mm).
 10. **All three boards re-placed** (2026-11-17): the signal-net copper came down by 120 mm on
    the flight controller (3486 → 3367), 46 mm on the daughterboard (858 → 812), and the power
    board's 19 movable parts were pulled out of the corners they landed in when they were first

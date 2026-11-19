@@ -12258,7 +12258,7 @@
 						)
 					)
 				)
-(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 					(at 843.2800 364.4900 0)
 					(hide yes)
 					(show_name no)
@@ -12326,7 +12326,7 @@
 						)
 					)
 				)
-(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 					(at 843.2800 379.7300 0)
 					(hide yes)
 					(show_name no)
@@ -12394,7 +12394,7 @@
 						)
 					)
 				)
-(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical"
+(property "Footprint" "Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical"
 					(at 843.2800 394.9700 0)
 					(hide yes)
 					(show_name no)
