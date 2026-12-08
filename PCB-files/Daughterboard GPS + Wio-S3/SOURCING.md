@@ -20,7 +20,7 @@ was a placeholder table, not real sourcing data.
 | R4, R5 | 4.7k | `Resistor_SMD:R_0402_1005Metric` | passives — see notes |
 | SW1 | BOOT | `Button_Switch_SMD:SW_SPST_TL3342` | **BOOT button** — Wio-S3 IO0 to GND |
 | U1 | MAX-M10S | `RF_GPS:ublox_MAX` | **MAX-M10S** — u-blox GNSS, 18-pad LCC |
-| U2 | Wio-S3 | `FlightControllerV2:Wio-S3_Wireless_Module` | **Wio-S3 (-N)** — Seeed Wio-S3, SKU 100079384 - the -N has the PCB antenna |
+| U2 | Wio-S3-IPEX | `FlightControllerV2:Wio-S3_Wireless_Module` | **Wio-S3 (IPEX)** — Seeed SKU 100020327, with Wi-Fi/BT and LoRa IPEX connectors |
 
 ## Notes
 
@@ -31,9 +31,11 @@ was a placeholder table, not real sourcing data.
 - **R4 and R5 (4.7 kohm) are new** — the pull-ups on GNSS_SCL and GNSS_SDA. The
   receiver's own pull-ups are only 8–40 kohm (at VIO_SEL open), which is workable at
   100 kHz but is the weakest link on the bus.
-- **The Wio-S3 must be the -N variant, SKU 100079384.** Seeed also sells an IPEX
-  version (100020327); the PCB antenna of the -N is what this board's outline and
-  keep-out assume, and the IPEX one would need two U.FL connectors that are not on it.
+- **U2 must be the IPEX variant, Seeed SKU 100020327.** It carries both Wi-Fi/BT
+  and LoRa antenna connectors. The older note selected the -N variant by mistake:
+  SKU 100079384 has no PCB antennas; it exposes bare RF pads on U2 pins 18 and 37,
+  which are intentionally no-connected on this board. The -N variant therefore
+  would leave both radios without antennas unless an external RF front end were added.
 - **V_BCKP (C6) does not keep time across a power cycle.** The bridging time is
   `C·ΔV/I = 100 nF x 1.85 V / 3 uA ≈ 62 ms`; a supercap or a coin cell is needed for
   real backup. u-blox's own guidance is to leave the pin open if unused.

@@ -35,6 +35,11 @@ Per the project rules, **no PWM pin is ever used as a ground**.
 - Antenna: RF_IN pin -> U.FL / IPEX antenna connector, with a DC block and
   matching. The MAX-M10S has an internal DC block, so only the RF trace
   matters: 50 ohm coplanar, kept short, GND vias around it.
+  **Current-board exception (2026-12-08):** the saved `GNSS_RF_IN` route does
+  not yet meet this requirement. Independent geometry checks measured 16.878 mm,
+  two signal vias, 14.308 mm on B.Cu, and incomplete opposite-layer GND coverage.
+  Re-route and verify the launch against the real fab stackup before fabrication;
+  see `../STATUS.md`.
 - Backup supply: V_BCKP pin -> 100 nF to GND (or to a small supercap if the
   backup time matters). Datasheet says leave open if unused; we tie it to a
   100 nF. **It does not keep time across a power cycle**: the bridging time is
@@ -52,19 +57,18 @@ Per the project rules, **no PWM pin is ever used as a ground**.
 
 ## 3. Wio-S3 module
 
-- Part: Seeed Wio-S3 (ESP32-S3 + 2 MB flash + 8 MB PSRAM), castellated
-  module, 2.54 mm pitch, 18+18 pins.
-- Symbol + footprint: already in the project as
-  `FlightControllerV2:Wio-S3` / `FlightControllerV2:Wio-S3_Wireless_Module`.
-- Supply: +3V3_RAW -> the Wio-S3's **3.3 V pin** (the output of its own regulator);
-  the 5 V pin is left unconnected so the module's regulator is not back-fed.
-  **The module has no 5 V pin at all** — an earlier version of this document said it
-  did, and that was wrong; the wiring that was implemented is right.
+- Part: Seeed **Wio-S3-IPEX, SKU 100020327** (ESP32-S3 + flash + PSRAM),
+  castellated module. This variant carries onboard IPEX connectors for both
+  Wi-Fi/BT and LoRa antennas. Do not substitute SKU 100079384 (-N): that version
+  exposes bare RF pads on pins 18 and 37, which are no-connected here.
+- Symbol + footprint: `FlightControllerV2:Wio-S3` /
+  `FlightControllerV2:Wio-S3_Wireless_Module`.
+- Supply: +3V3_RAW -> the module's **3.3 V pin**. There is no 5 V pin.
 - Decoupling: 10 uF bulk + 100 nF at the module's 3V3 pin.
 - EN: 10 k pull-up to 3.3 V + 1 uF to GND, plus WIO_RST from the ribbon and
   a BOOT button (IO0 to GND) with the WIO_BOOT strap.
-- Antenna: the Wio-S3 has a certified PCB antenna; keep the antenna-end
-  region clear of copper and keep it away from the MAX-M10S antenna area.
+- Antennas: attach both external antennas to the module's IPEX connectors and
+  preserve cable/connector clearance away from the MAX-M10S antenna area.
 
 ## 4. Board outline
 
@@ -88,7 +92,6 @@ Per the project rules, **no PWM pin is ever used as a ground**.
 | R4, R5 | 4.7 kohm I2C pull-ups | `Resistor_SMD:R_0402_1005Metric` |
 | J1 | 50-pin FFC receptacle | `Connector_FFC-FPC:Hirose_FH12-50S-0.5SH_1x50-1MP_P0.50mm_Horizontal` |
 | J2 | U.FL antenna | `Connector_Coaxial:U.FL-R-SMT1_Vertical` |
-| J3 | 2x10 spare-signals header | `Connector_Generic:Conn_02x10_Odd_Even` |
 | J3 | 2x10 header (spare signals) | Connector_PinHeader_2.54mm:PinHeader_2x10_P2.54mm_Vertical |
 | C1, C2 | 100 nF | Capacitor_SMD:C_0402_1005Metric |
 | C3, C4 | 10 uF | Capacitor_SMD:C_0805_2012Metric |
@@ -96,7 +99,6 @@ Per the project rules, **no PWM pin is ever used as a ground**.
 | C6 | 100 nF (V_BCKP) | Capacitor_SMD:C_0402_1005Metric |
 | R1, R2, R3 | 10 k (Wio EN pull-up, GNSS reset pull-up, BOOT strap) | `Resistor_SMD:R_0402_1005Metric` |
 | R4, R5 | 4.7 k (GNSS I2C pull-ups) | `Resistor_SMD:R_0402_1005Metric` |
-| R3 | 10 k (BOOT pull-up) | Resistor_SMD:R_0402_1005Metric |
 | SW1 | BOOT button | Button_Switch_SMD:SW_SPST_TL3342 |
 | L1 | 27 nH antenna matching (optional) | Inductor_SMD:L_0402_1005Metric |
 | FB1 | ferrite on antenna feed (optional) | Inductor_SMD:L_0402_1005Metric |

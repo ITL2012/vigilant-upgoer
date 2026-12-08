@@ -38,69 +38,121 @@ plugs into either.
 
 ## Where each board stands
 
-Measured 2026-11-17 with `kicad-cli` 10.0.6 and direct s-expression parsing.
+Measured 2026-12-08 with `kicad-cli` 10.0.6, zone refill enabled, fresh XML
+netlists, and direct `pcbnew` geometry checks.
 
-| board | schematic ERC | PCB DRC | track segments | schematic ↔ PCB pad-net parity |
+**Integration state:** the daughterboard measurements are from its project PCB.
+The flight and power measurements are from the strongest fully validated scratch
+candidates; their promotion into the project PCBs awaits explicit integration
+authorization. The remaining unconnected items below are real limitations, not
+excluded warnings, so the flight and power candidates are not manufacturing
+releases.
+
+| board | schematic ERC | candidate PCB DRC | tracks / vias | schematic ↔ PCB pad-net parity |
 |---|---|---|---|---|
-| **Flight controller v2** | **0 errors, 1 warning** (benign `pin_to_pin`, see `AUDIT_2026-11-11.md` §3.1) | **104 violations, 0 errors** (100 silkscreen, 2 `lib_footprint_mismatch`, 1 dangling via + 1 isolated fill) + **273 unconnected** | **0** | **0 differences** (101/101 refs, 525 pads) |
-| **Daughterboard GPS + Wio-S3** | **0 errors, 0 warnings** | 1 violation (silkscreen) + 91 unconnected | **0** | **0 differences** (19/19 refs) |
-| **Power board v4** | **0 errors, 1 warning** (`PYRO_ARM_MCU` is a one-node net by design - see §"Power board") | **138 violations, 0 errors** (all silkscreen) + **125 unconnected** | **0** | **0 differences** (85/85 refs, 268 pads) |
+| **Flight controller v2** | **0 errors, 1 reviewed warning** (intentional USB-host ID grounding on U1 PM13) | **2 reviewed library warnings; 54 unconnected**; no other violations | **2,330 / 421** | **0 errors** (492 schematic nodes, 528 board pad keys) |
+| **Daughterboard GPS + Wio-S3** | **0 errors, 0 warnings** | **0 violations; 0 unconnected** | **533 / 63** | **0 errors** (126 schematic nodes, 158 board pad keys) |
+| **Power board v4** | **0 errors, 0 warnings** | **3 reviewed library warnings; 8 unconnected**; no other violations | **782 / 113** | **0 errors** (255 schematic nodes, 275 board pad keys) |
 
-**No board has a single track segment.** Nothing is routed on any of the three.
+All three boards were placed by functional block before routing. The validated
+candidates preserve footprint placements and pad-net assignments. Flight and
+power have **zero In1.Cu tracks**: the flight In1 layer remains a solid GND
+reference, and the power In1 layer remains pour-only.
 
-**All three boards were re-placed on 2026-11-17** so that parts which work together are
-together: the signal-net copper came down by 120 mm on the flight controller, 46 mm on the
-daughterboard and the power board's pyro parts were pulled out of the corners they landed in
-when they were first added. The parts the mechanics fixes - the connectors, the mounting holes,
-the modules and the servo headers - did not move.
+The flight candidate has no ordinary-signal opens; its residuals are **41 GND**
+and **13 +3V3** copper-island connections. The power candidate's residuals are
+**4 GND, 2 BATT_PROTECTED, 1 +3V3_RAW, and 1 SW_B**. A separate read-only review
+confirmed that all eight power residuals are required electrical connections,
+not disposable DRC artifacts. No safe target-only route was established for
+them without power-width narrowing, via-in-pad, or broader rerouting.
+
+The remaining `lib_footprint_mismatch` warnings are reviewed customizations:
+flight J1/J2 and power U2/J21 have cosmetic silk/fab decluttering; power U1
+uses intentional 0.30 mm thermal-via drills instead of the library's 0.20 mm.
+Power J24's incorrect resistor footprint content was corrected to the specified
+0603 capacitor geometry while preserving its placement and pyro-arm nets.
 
 ---
 
 ## Flight controller
 
-- Six footprints that had lost their library nickname are qualified again
-  (C42, D1, R29, R30, R31, U9) and eight `Value` fields are back in step
-  with the schematic - **F1 now reads `Polyfuse 1.5A PTSLR06036V150`** and
-  D1 `RGB LED common anode` on the board, not just in the schematic.
-- C42 (the VCAP1 capacitor) now sits 1.8 mm from U1 pin 43; C41 moved to
-  the free slot above U1's VDD pin 69; SW1 (reset) moved off the H2
-  mounting hole.
-- Every reference designator was moved clear of copper, and J1/J2's
-  silkscreen that ran off the board edge was moved to F.Fab.
-- `+3V3`, `+3V3_RAW` and `+3V3_FUSED` have their own netclass
-  (`Power33`: 0.5 mm track, 0.8/0.4 mm via) instead of riding on Default's
-  0.2 mm.
-- **An HSE crystal is fitted**: X1 16 MHz (CL 8 pF) on U1's PH0/PH1 with two
-  10 pF load caps (C43, C44). The board had no clock reference at all, and
-  USB FS cannot run from the internal oscillator. Making room for it moved
-  C2, R17 and C22; R17 (the SPI1_NSS pull-up) is now 7 mm from U1.
-- **Still open:** the `+3V3` plane on In2.Cu, which currently reaches **no
-  pad** - the only `+3V3` via sits 1.66 mm from R19's pad and touches
-  nothing.
+- J1/J2 retain the shared 50-pin FFC pin map, and the reserved
+  `SPI2_CS2`/`GPIO_ID_A` geometry is preserved exactly in the integrated
+  candidate.
+- `+3V3`, `+3V3_RAW`, and `+3V3_FUSED` use the `Power33` netclass. The In2 pour
+  and routed power branches were checked together after every candidate merge.
+- **X1 is a 16 MHz HSE crystal** on U1 PH0/PH1 with C43/C44 load capacitors.
+- The best integrated candidate reduces the clean routed checkpoint from 60 to
+  **54 unconnected items** without adding clearance, hole, edge, dangling,
+  crossing, short, or starved-thermal violations.
+
+### Flight high-speed review — corrections required before release
+
+Read-only review and independent `pcbnew` geometry checks found these defects in
+the integrated candidate. They are not additional DRC violations, and no
+high-speed route edits have been applied:
+
+- **Ground/decoupling first:** U6.4 GND, U1 VSS42/VSS50/VSS132/VSS138, U1
+  VDD69/VDD133/VDD139, C31.1, and C7.2 are among the measured opens. Close these
+  before treating the affected interfaces as sound. One In1-zone/F.Cu-GND DRC
+  open also needs disposition; the saved In1 fill is continuous and contains all
+  78 GND vias, so that discrepancy is not evidence that the whole plane floats.
+- **USB:** reroute D+/D− as a symmetric, closely coupled F.Cu pair with short
+  connector-side U10 shunt taps. D− currently reaches y=28.1436 and includes an
+  11.649 mm horizontal detour; endpoint-path and ESD-branch asymmetry is severe.
+  Preserve the existing no-via strategy, but do not claim a measured timing or
+  impedance violation without the applicable device/stackup limits.
+- **HSE:** HSE_IN totals 13.954 mm with two vias and 6.763 mm on In2. HSE_OUT has
+  6.134 mm on B.Cu with no adjacent In2 `+3V3` pour at sampled points. Rebuild
+  X1/C43/C44 as a short, symmetric local F.Cu network over In1 GND. Preserve the
+  sound 2.850 mm U1.14–X1.2 and 2.956 mm C43.1–X1.1 portions where practical.
+- **XSPI1:** localize R6's IO2 pull-up instead of retaining its roughly 22.5 mm
+  bus stub. Reroute bottom-layer IO/NCS sections over a continuous reference and
+  stitch every retained transition. Independent saved-fill sampling found large
+  reference gaps on IO2, IO3, NCS1, and NCS2. Preserve XSPI1_CLK and IO1's
+  F.Cu/no-via reference strategy, while shortening IO1's detour and establishing
+  a real bus skew budget.
+- **SPI1 flash:** SCK totals 19.653 mm with three vias and 12.888 mm on B.Cu;
+  approximately 6.166 mm lacks adjacent In2 `+3V3`. MISO totals 22.562 mm and has
+  the same reference problem. Reroute SCK/MISO with continuous reference and
+  nearby return stitching; preserve F.Cu-only NSS where compatible.
+- **SPI4 microSD:** SCK totals 40.940 mm with four vias, and all 7.452 mm of its
+  B.Cu routing lacks adjacent In2 `+3V3`. The measured U1.11–J11.7 MISO path is
+  60.787 mm, including 35.820 mm on B.Cu with approximately 34.637 mm without
+  that reference. Remove the loop and long SCK/MISO parallel run with a direct,
+  continuously referenced reroute.
+
+These are saved-geometry and filled-pour checks, not field-solver, impedance, or
+timing certification. No reserved `SPI2_CS2`/`GPIO_ID_A` changes are proposed.
 
 ## Daughterboard
 
-- **R4 and R5 (4.7 kohm to +3V3_RAW) were added** on `GNSS_SCL` and `GNSS_SDA`: the
-  receiver's own pull-ups are only 8-40 kohm, which is the weakest link on the bus.
-- ERC 0/0, 21/21 parts on the board, every pad net identical to the schematic,
-  five silkscreen warnings, 95 unconnected (four of them the new pull-ups).
+- **R4 and R5 (4.7 kohm to +3V3_RAW)** provide the external `GNSS_SCL` and
+  `GNSS_SDA` pull-ups.
+- J2's U.FL `top_keepout` prohibits tracks, vias, pads, and copper pour while
+  allowing footprints; this correction is required for RF connector clearance.
+- The project PCB is fully connected and has clean DRC, ERC, and pad-net parity,
+  but it is **not RF-signoff complete**. Read-only geometry review confirmed that
+  `GNSS_RF_IN` is a 16.878 mm, 0.20 mm route with two signal vias and 14.308 mm
+  on B.Cu. Only 7/39 samples along its long B.Cu diagonal have F.Cu GND directly
+  opposite; the nearest GND connections to the two RF vias are 5.060 mm and
+  7.775 mm away. This does not implement the short F.Cu coplanar route and GND
+  fence required by `DESIGN.md` §§2 and 4. Re-route it from the actual fab
+  stackup and vendor launch guidance, preserve J2's keepout, and repeat DRC and
+  return-path review before fabrication.
 
 ## Power board
 
-- The pyro subsystem's **schematic is now electrically correct**: Q5/Q6/Q7 had their drain and
-  source swapped (the squib switch did nothing), Q8 was a 3-pin symbol on an 8-pad SO-8 land
-  pattern, and Q9's source, Q8's source and gate, and four pull-downs reached nothing.
-- The fire commands come out on **J25** (1x03 header) and the arm interlock **J24** is a **solder
-  link** on a 0603-sized footprint - it cannot be unplugged by accident.
-- All 27 parts the PCB was missing are now on the board with their nets and **placed** - 85
-  footprints, 268 pads, **0 differences against the schematic**, DRC **0 errors**.
-- The board had no room for the connectors the design called for, so the three squib connectors are
-  **2.54 mm vertical headers** rather than 2 A JST PH, and Q8 is an **AO3401A in SOT-23** rather
-  than an AO4407A in SOIC-8. The pyro parts sit spread across the board's remaining strips.
-- **The buzzer is on ribbon pin 46** (`GPIO_B`, on/off only, active buzzer) - the decision is
+- The pyro power stage, gate/source connections, and interlocks were corrected;
+  fire commands use J25, and J24 remains the 0603-sized pyro-arm solder link.
+- The squib outputs use the specified **2 A JST PH connectors**, and the board
+  is arranged by power, servo, logic, buzzer, and pyro function.
+- **The buzzer is on ribbon pin 46** (`GPIO_B`, on/off only, active buzzer), as
   recorded in `RIBBON_STANDARD.md` §3.4.
-- **Still open:** the pyro block
-  deserves its own board.
+- The best validated candidate closes one `BATT_PROTECTED` island using six
+  1.0 mm B.Cu segments. The eight remaining opens are concentrated around the
+  U2/C12/L2/R9 circuitry and the U4/C12 ground escapes; they must be resolved
+  or explicitly accepted before fabrication.
 
 ---
 
@@ -183,12 +235,21 @@ and 2, with the sourcing in `Power board servo + buzzer/SOURCING_v4.md`.
 
 ---
 
-## The order I'd do the work in
+## The next work, in order
 
-1. Finish the power board's placement - the 26 pyro parts are on the board
-   but not yet placed.
-2. Route all three boards.
-3. Settle the two open decisions: the buzzer's pin (ribbon 46 is PD9, which
-   has no timer output - see `RIBBON_STANDARD.md` §3.4) and whether to add
-   an HSE crystal to the flight controller (the main board currently runs
-   USB and CAN off the internal oscillators).
+1. Obtain integration authorization, then promote the strongest validated flight
+   and power scratch candidates into their project PCBs without changing their
+   preserved placements, project rules, or reserved routing. Re-run the full
+   checks after promotion; do not treat the candidates as fabrication-ready.
+2. Correct the daughterboard's confirmed `GNSS_RF_IN` defect as a short F.Cu
+   coplanar launch using the real manufacturer stackup and u-blox/Hirose
+   guidance. Add a continuous reference, local GND fence/return vias, and keep
+   digital aggressors out of the RF corridor. Do not alter J2's correct keepout.
+3. Resolve or explicitly accept the flight candidate's 54 residual copper-island
+   connections and the power candidate's eight residual connections. Preserve
+   power widths and the no-via-in-pad rule; broader coordinated rerouting may be
+   required around the power board's U2/C12/L2/R9 circuitry.
+4. Apply the verified USB, HSE, XSPI1, SPI1, and SPI4 corrections as an
+   authorized, separately validated routing pass. Preserve the documented good
+   F.Cu routes and reserved geometry, then regenerate DRC/ERC/parity reports and
+   per-layer views before any manufacturing release.

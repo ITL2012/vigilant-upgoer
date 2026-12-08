@@ -1,15 +1,17 @@
-# Flight Controller v2 — Ribbon Interface Standard (rev F)
+# Flight Controller v2 — Ribbon Interface Standard (rev G)
 
 **This file is the interface contract.** Any board that plugs into J1 or J2 must match it exactly.
 **J1 and J2 are electrically identical** — all 50 nets are the same on the same pin numbers — so a
 daughterboard works in either.
 
-> **rev F replaces rev E entirely.** Rev E described a **40-pin** `FH12-40S` and a 40-row pinout.
-> The board has carried a **50-pin** `FH12-50S` for some time, so rev E was ten pins out and its
-> ground list and totals were wrong. Everything below was read back out of the design: the pin
-> numbers and net names from `kicad-cli sch export netlist` on `Flight controller v2.kicad_sch`,
-> and the MCU pin for each net from the schematic's own symbol placements. Nothing here is copied
-> from a design note.
+> **rev G adds the power board's pyro control interface.** Pin 42 (`UART8_TX`) carries
+> `PYRO_ARM_MCU`, pin 43 (`UART8_RX`) carries `FIRE3_MCU`, pin 47 (`GPIO_C`) carries
+> `FIRE1_MCU`, and pin 48 (`GPIO_D`) carries `FIRE2_MCU`. Pin 49 (`GPIO_E`/`TIM4_CH1`)
+> remains free for a future PWM buzzer. These assignments leave the main-board net names
+> unchanged; the power board labels the signals by their local functions.
+>
+> The 50-pin map below was read back out of the design with `kicad-cli sch export netlist`.
+> Earlier revisions are retained for history at the end of this document.
 
 ## 1. Connector
 
@@ -70,13 +72,13 @@ daughterboard has to be compatible with, not a suggestion.
 | 39 | PWM7 | **PM5** / TIM1_CH4N (U1.118) | servo 7 |
 | 40 | PWM8 | **PA8** / TIM1_CH1 (U1.90) | servo 8 |
 | 41 | GND | (VSS) | **rev F**: rev E stopped its ground list at 30 and had nothing here |
-| 42 | UART8_TX | **PE1** (U1.141) | **rev F**: rev E's 40-pin map had no UART8 |
-| 43 | UART8_RX | **PE0** (U1.140) | |
+| 42 | UART8_TX | **PE1** (U1.141) | **`PYRO_ARM_MCU`** on the power board |
+| 43 | UART8_RX | **PE0** (U1.140) | **`FIRE3_MCU`** on the power board |
 | 44 | GND | (VSS) | guard |
 | 45 | GPIO_A | **PD8** (U1.65) | **`SERVO_EN`** on the power board — high turns the servo rail on |
 | 46 | GPIO_B | **PD9** (U1.66) | **`BUZZ_PWM`** on the power board — **this pin has no timer, see §3.4** |
-| 47 | GPIO_C | **PD10** (U1.67) | spare |
-| 48 | GPIO_D | **PD11** (U1.68) | spare |
+| 47 | GPIO_C | **PD10** (U1.67) | **`FIRE1_MCU`** on the power board |
+| 48 | GPIO_D | **PD11** (U1.68) | **`FIRE2_MCU`** on the power board |
 | 49 | GPIO_E | **PD12** (U1.71) | spare, and the only one of these five with a free timer (TIM4_CH1) |
 | 50 | GND | (VSS) | end guard |
 
@@ -192,8 +194,8 @@ grounds carry the supply return for the whole ribbon.
 ### 5.5 I2C1 and the pull-ups
 
 I2C1 is reserved for a servo driver (a PCA9685) and for the power board's MCP4725 DAC — the ribbon
-already carries it. **The pull-ups are on the far board, not here.** The power board has R10/R11
-(4.7 k to 3.3 V); the daughterboard's GNSS I²C relies on the receiver's internal pull-ups.
+already carries it. The power board has R10/R11 and the daughterboard has R4/R5, all 4.7 k to 3.3 V;
+with both boards connected the effective pull-up is 2.35 k.
 
 ## 6. Cable egress
 
@@ -216,3 +218,4 @@ to double back will not fit between two stacked boards on M2.5 standoffs.
 | rev D (draft, superseded) | Moved the ESP signals onto the ribbon by trimming PWM to four. |
 | rev E | ESP link on the ribbon: USART3 → 26/27, WIO_RST → 28, WIO_BOOT → 29. **Written for a 40-pin connector that the board no longer has.** |
 | **rev F** | **The board is 50-pin.** Rewritten from the design: 50-pin `FH12-50S`, the full 50-row map with a verified MCU pin per signal, 12 grounds (rev E listed 9), UART8 on 42/43 and GPIO_A–E on 45–49 (rev E had neither), WIO_RST/BOOT corrected from "U1 pad 53/52" to **PB13/PB12**, USART3 corrected to **PB10/PB11**, the 3.3 V source stated explicitly (the power board drives pins 2–5) with the per-conductor current worked out, the `SERVO_EN`/`BUZZ_PWM` convention added, and the **`GPIO_B` has-no-timer** defect recorded. |
+| **rev G** | Assigned the power-board pyro interface: pin 42 `PYRO_ARM_MCU`, pin 43 `FIRE3_MCU`, pin 47 `FIRE1_MCU`, and pin 48 `FIRE2_MCU`. Pin 49 remains free as `GPIO_E`/`TIM4_CH1`. |

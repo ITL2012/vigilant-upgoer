@@ -26067,7 +26067,7 @@
 		)
 		(uuid "cb66c625-1fe6-41b9-9d6e-c5693f10ff39")
 	)
-	(label "LED_MCU"
+	(label "LED_MCU_A"
 		(at 339.0900 240.0300 0)
 		(effects
 			(font
@@ -26087,7 +26087,7 @@
 		)
 		(uuid "2fa46b1e-8215-437d-88a0-f0c3d81fe835")
 	)
-	(label "LED_ERR"
+	(label "LED_MCU_A"
 		(at 335.2800 260.3500 0)
 		(effects
 			(font
@@ -26097,7 +26097,7 @@
 		)
 		(uuid "1cc57461-6d9e-4d40-a318-8d4d956033f8")
 	)
-	(label "LED_ERR"
+	(label "LED_ERR_A"
 		(at 354.3300 240.0300 0)
 		(effects
 			(font
@@ -29217,7 +29217,7 @@
 		)
 		(uuid "ea2073c5-e3da-4975-af29-f95af49aa917")
 	)
-	(global_label "GND"
+	(label "LED_ERR_A"
 		(at 350.5200 260.3500 0)
 		(effects
 			(font

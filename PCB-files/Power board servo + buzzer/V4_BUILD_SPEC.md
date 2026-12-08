@@ -1,11 +1,12 @@
 # Power board v4 — the build spec
 
-**Deliverable of the 2026-11-11 session.** The schematic on disk is still **v2** (ERC-clean).
-This file is the complete, reviewable build input for v4, written so the rebuild is mechanical.
-Part choices and their evidence are in `DESIGN.md` §10 (decisions taken) — read that first.
+Originally prepared on **2026-11-11** as the reviewable v4 build input. The v4
+schematic and PCB have since been populated, and fresh schematic ERC reports
+zero violations. This file remains the design/build reference for the conversion
+from v2; part choices and their evidence are in `DESIGN.md` §10.
 
-Nothing here has been written to the `.kicad_sch` yet. The v2 schematic is deliberately left
-working and ERC-clean while this is built out.
+Routing status and residual limitations are tracked in `../STATUS.md`. The
+strongest validated routing candidate is not yet a manufacturing release.
 
 ---
 
@@ -32,7 +33,7 @@ change list stays small. New refs continue v2's numbering.
 |---|---|---|---|---|
 | J1 | LiPo 2S | JST PH S2B-PH-SM4-TB | `Connector_JST:JST_PH_S2B-PH-SM4-TB_1x02-1MP_P2.00mm_Horizontal` | keep |
 | F1 | 6 A polyfuse | 1812 PTC | `Fuse:Fuse_1812_4532Metric` | **re-value** (was 4 A) |
-| D1 | SMBJ15A | 15 V bidirectional TVS, SMB | `Diode_SMD:D_SMB` | **swap** (was a 10 V TVS in an SMA — a 2S pack clamps straight through it) |
+| D1 | SMBJ9.0A | 9 V standoff unidirectional TVS, SMB | `Diode_SMD:D_SMB` | **swap** (was a 10 V TVS in an SMA — a 2S pack clamps straight through it) |
 | Q1 | AO4407A | -30 V P-FET, SOIC-8 | `Package_SO:SOIC-8_3.9x4.9mm_P1.27mm` | **re-footprint** (was SOT-23; it carries the whole servo current) |
 | R1 | 100k | | `Resistor_SMD:R_0603_1608Metric` | keep (Q1 gate to GND) |
 | C1, C2 | 22 uF 25 V | X5R/X7R | `Capacitor_SMD:C_1210_3225Metric` | **re-footprint** (was 1206) |
@@ -179,22 +180,22 @@ That belongs in `RIBBON_STANDARD.md`, which does not currently say it.
 ```
  1 GND          14 GND           27 USART3_RX   40 PWM8
  2 +3V3_RAW     15 SPI2_CS1      28 WIO_RST     41 GND
- 3 +3V3_RAW     16 SPI2_CS2      29 WIO_BOOT    42 UART8_TX
- 4 +3V3_RAW     17 GND           30 GND         43 UART8_RX
+ 3 +3V3_RAW     16 SPI2_CS2      29 WIO_BOOT    42 PYRO_ARM_MCU
+ 4 +3V3_RAW     17 GND           30 GND         43 FIRE3_MCU
  5 +3V3_RAW     18 I2C1_SCL      31 GPIO_ID_A   44 GND
  6 GND          19 I2C1_SDA      32 GPIO_ID_B   45 GPIO_A  (SERVO_EN)
  7 CAN1_TX      20 GND           33 PWM1        46 GPIO_B  (BUZZ_PWM)
- 8 CAN1_RX      21 UART4_TX      34 PWM2        47 GPIO_C
- 9 GND          22 UART4_RX      35 PWM3        48 GPIO_D
+ 8 CAN1_RX      21 UART4_TX      34 PWM2        47 FIRE1_MCU
+ 9 GND          22 UART4_RX      35 PWM3        48 FIRE2_MCU
 10 SPI2_SCK     23 UART7_TX      36 PWM4        49 GPIO_E
 11 GND          24 UART7_RX      37 PWM5        50 GND
 12 SPI2_MOSI    25 GND           38 PWM6
 13 SPI2_MISO    26 USART3_TX     39 PWM7
 ```
 
-Used here: 1-6 (power+GND), 18, 19, 33-40, 45, 46, and every GND.
+Used here: 1-6 (power+GND), 18, 19, 33-40, 42, 43, 45-48, and every GND.
 **No-connect** (this board does not use them): 7, 8, 10, 12, 13, 15, 16, 21, 22, 23, 24, 26, 27,
-28, 29, 31, 32, 42, 43, 47, 48, 49.
+28, 29, 31, 32, 49.
 
 Pins 2-5 are an **output** on this board (see `DESIGN.md` §10.3) and an input everywhere else.
 That asymmetry is worth a line in `RIBBON_STANDARD.md` too.
@@ -311,14 +312,15 @@ implementation corrected several things in it. **What the board actually carries
 | Q5, Q6, Q7 | AO3400A | `Package_TO_SOT_SMD:SOT-23` | the three squib switches. **The drain carries the squib and the source goes to ground.** The first version had them the other way round, so the switch could never have fired. |
 | Q8 | **AO3401A** | `Package_TO_SOT_SMD:SOT-23` | the high-side arm P-FET. It was an AO4407A in an SOIC-8: the 3-pin symbol put the gate on a source pad and pads 4-8 floated, and the SOIC-8 land pattern (7.49 x 5.49 mm) does not fit the board. AO3401A is -30 V / -4.1 A with the standard G-S-D map (`Transistor_FET:Q_PMOS_GSD`). |
 | Q9 | 2N7002 | `Package_TO_SOT_SMD:SOT-23` | the arm interlock switch: source to ground, drain to Q8's gate. |
-| J21, J22, J23 | squib outputs | **`Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical`** | **2.54 mm headers, not JST PH.** The JST PH footprint is 6.9 x 5.5 mm and the board has **no 6 x 5 mm hole** - its free space is strips of 3.0-3.5 mm, and the two 470 uF electrolytics, the buzzer, the inductor and the eight servo headers are all fixed by the mechanics. A 1-2 A squib pulse for a couple of milliseconds does not load a 2.54 mm contact thermally, but **the harness changes**: if the JST PH is wanted, this board needs a layout revision. |
+| J21, J22, J23 | squib outputs | **`Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_Vertical`** | the specified 2 mm JST PH vertical connectors, restored by the functional re-layout in §10. |
 | J24 | **arm link** | **`Capacitor_SMD:C_0603_1608Metric`** | the physical interlock is a **solder link** on a 0603-sized footprint, not a header: a link that has to be soldered is harder to defeat by accident than a shunt that can be plugged and unplugged. |
-| J25 | fire commands | `Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical` | FIRE1, FIRE2, FIRE3 to the node's own MCU, which is not in this design yet. |
+| J25 | fire commands and continuity sense | `Connector_PinHeader_2.54mm:PinHeader_2x04_P2.54mm_Vertical` | pins 1–3 FIRE1–FIRE3, pins 4–6 SENSE1–SENSE3, pin 7 GND, pin 8 ARM. |
 | R18, R19, R20 | 100 ohm | `Resistor_SMD:R_0603_1608Metric` | the three fire commands, in series with the gates |
 | R21, R22, R23 | 100 kohm | `Resistor_SMD:R_0603_1608Metric` | gate pull-downs **to ground** |
-| R24, R25, R26 | 100 kohm | `Resistor_SMD:R_0603_1608Metric` | the continuity-sense dividers |
-| R27, R28, R29 | 1 Mohm | `Resistor_SMD:R_0603_1608Metric` | the continuity-sense bleeds |
+| R24, R25, R26 | 100 kohm | `Resistor_SMD:R_0603_1608Metric` | upper continuity-sense divider resistors, fed from `PYRO_1_N`/`PYRO_2_N`/`PYRO_3_N` |
+| R27, R28, R29 | 47 kohm | `Resistor_SMD:R_0603_1608Metric` | lower continuity-sense divider resistors to ground; each SENSE node is the junction of the corresponding R24–R26 and R27–R29 pair |
 | R30, R31, R32 | 100 k, 100 k, 10 k | `Resistor_SMD:R_0603_1608Metric` | the arm pull-up, the arm pull-down and the link divider |
+| R33 | 10 kohm | `Resistor_SMD:R_0603_1608Metric` | `V_PYRO` reservoir bleed to ground |
 | C18 | 100 uF 25 V | `Capacitor_SMD:C_1210_3225Metric` | the pyro bus reservoir, to ground |
 
 **The arm chain, as built:** Q8's gate is pulled up to the pack by R30, so the arm

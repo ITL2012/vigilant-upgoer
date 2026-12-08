@@ -67,9 +67,9 @@ wanted for margin.
 
 ## 3. Still to source
 
-**U2 must be the no-IPEX variant — Seeed SKU 100079384 "Wio-S3-N"** (or the board has no antennas,
-since pins 18 and 37 are its antenna pads and are deliberately no-connected here). Seeed direct; not
-on DigiKey or JLCPCB.
+**U2 must be the IPEX variant — Seeed SKU 100020327 "Wio-S3-IPEX"**, which provides the
+IPEX Wi-Fi/Bluetooth and LoRa antenna connections. Do not substitute SKU 100079384 (-N). Seeed direct;
+not on DigiKey or JLCPCB.
 
 Not yet sourced on DigiKey: **U1 MAX-M10S-00B-01** (u-blox), J1 FH12-50S-0.5SH, J2 U.FL-R-SMT-1,
 J3 2×10 header, SW1 TL3342, and the passives.
