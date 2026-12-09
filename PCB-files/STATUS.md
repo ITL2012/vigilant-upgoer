@@ -94,9 +94,15 @@ high-speed route edits have been applied:
 
 - **Ground/decoupling first:** U6.4 GND, U1 VSS42/VSS50/VSS132/VSS138, U1
   VDD69/VDD133/VDD139, C31.1, and C7.2 are among the measured opens. Close these
-  before treating the affected interfaces as sound. One In1-zone/F.Cu-GND DRC
-  open also needs disposition; the saved In1 fill is continuous and contains all
-  78 GND vias, so that discrepancy is not evidence that the whole plane floats.
+  before treating the affected interfaces as sound. The In1-zone/F.Cu-GND open is
+  an island-level connectivity report, not evidence of a floating In1 plane: the
+  saved In1 fill is one continuous 2,909.961 mm² polygon, and all 78 through GND
+  vias have measured annular overlap with it. KiCad reports only the parent zone
+  UUIDs and their shared (77.516, 45.000) anchor, not the exact F.Cu island.
+  Independent collision checks confirmed physically isolated F.Cu islands,
+  including those touching U1.80 and C7.2. Repair these with short local GND
+  tracks/through vias in the authorized routing pass; do not alter In1 or add vias
+  there indiscriminately.
 - **USB:** reroute D+/D− as a symmetric, closely coupled F.Cu pair with short
   connector-side U10 shunt taps. D− currently reaches y=28.1436 and includes an
   11.649 mm horizontal detour; endpoint-path and ESD-branch asymmetry is severe.
