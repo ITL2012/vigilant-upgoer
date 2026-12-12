@@ -38,36 +38,38 @@ plugs into either.
 
 ## Where each board stands
 
-Measured 2026-12-11 with `kicad-cli` 10.0.6, zone refill enabled, fresh XML
+Measured 2026-12-12 with `kicad-cli` 10.0.6, zone refill enabled, fresh XML
 netlists, direct `pcbnew` geometry checks, and per-layer SVG renders.
 
-**Integration state:** these measurements are from the three project PCBs at
-commit `e3a76c1`. The reviewed flight and power routing candidates have been
-promoted; later additive and narrowly coordinated scratch repairs have not
-produced another valid improvement. The remaining unconnected items below are
-real limitations, not excluded warnings, so the flight and power boards are not
-manufacturing releases.
+**Integration state:** these measurements are from the three current project
+PCBs. The reviewed flight and power routing candidates, including coordinated
+C4 and R28/EN33 repairs, have been promoted; other additive and narrowly
+coordinated scratch repairs have not produced another valid improvement. The
+remaining unconnected items below are real limitations, not excluded warnings,
+so the flight and power boards are not manufacturing releases.
 
 | board | schematic ERC | project PCB DRC | tracks / vias | schematic ↔ PCB pad-net parity |
 |---|---|---|---|---|
-| **Flight controller v2** | **0 errors, 1 reviewed warning** (intentional USB-host ID grounding on U1 PM13) | **2 reviewed library warnings; 49 unconnected**; no other violations | **2,337 / 421** | **0 errors** (492 schematic nodes, 528 board pad keys) |
+| **Flight controller v2** | **0 errors, 1 reviewed warning** (intentional USB-host ID grounding on U1 PM13) | **2 reviewed library warnings; 48 unconnected**; no other violations | **2,338 / 421** | **0 errors** (492 schematic nodes, 528 board pad keys) |
 | **Daughterboard GPS + Wio-S3** | **0 errors, 0 warnings** | **0 violations; 0 unconnected** | **533 / 63** | **0 errors** (126 schematic nodes, 158 board pad keys) |
-| **Power board v4** | **0 errors, 0 warnings** | **3 reviewed library warnings; 6 unconnected**; no other violations | **787 / 114** | **0 errors** (255 schematic nodes, 275 board pad keys) |
+| **Power board v4** | **0 errors, 0 warnings** | **3 reviewed library warnings; 5 unconnected**; no other violations | **788 / 115** | **0 errors** (255 schematic nodes, 275 board pad keys) |
 
 All three boards were placed by functional block before routing. The validated
 project PCBs preserve footprint placements and pad-net assignments. Flight and
 power have **zero In1.Cu tracks**: the flight In1 layer remains a solid GND
 reference, and the power In1 layer remains pour-only.
 
-The flight board has no ordinary-signal opens; its residuals are **36 GND** and
-**13 +3V3** copper-island connections. The power board's residuals are **2 GND,
+The flight board has no ordinary-signal opens; its residuals are **35 GND** and
+**13 +3V3** copper-island connections. The power board's residuals are **1 GND,
 2 BATT_PROTECTED, 1 +3V3_RAW, and 1 SW_B**. A separate read-only review confirmed
-that all six power residuals are required electrical connections, not disposable
-DRC artifacts. Subsequent exact-shape searches found no compliant additive
-repair. A minimal coordinated SW_B attempt also remained blocked by fixed U2
-pads and PYRO_SENSE2 copper; a 0.025 mm BATT_PROTECTED search found no 0.50 mm
-escape from R9.1. Resolving these residuals requires broader local rerouting or
-placement changes, not power-width narrowing or via-in-pad.
+that all six original power residuals were required electrical connections, not
+disposable DRC artifacts. A coordinated EN33 relocation and R28 GND stitch closed
+the R28/C11 island without changing power or pyro copper. Other exact-shape
+searches found no compliant additive repair. A minimal coordinated SW_B attempt
+also remained blocked by fixed U2 pads and PYRO_SENSE2 copper; a 0.025 mm
+BATT_PROTECTED search found no 0.50 mm escape from R9.1. Resolving the remaining
+residuals requires broader local rerouting or placement changes, not power-width
+narrowing or via-in-pad.
 
 The remaining `lib_footprint_mismatch` warnings are reviewed customizations:
 flight J1/J2 and power U2/J21 have cosmetic silk/fab decluttering; power U1
@@ -89,9 +91,10 @@ Power J24's incorrect resistor footprint content was corrected to the specified
   regulator bypassed; VDD50USB must not be treated as a required 5 V rail in
   this configuration.
 - **X1 is a 16 MHz HSE crystal** on U1 PH0/PH1 with C43/C44 load capacitors.
-- The project PCB contains the validated integration and subsequent ground
-  repairs, leaving **49 unconnected items** without adding clearance, hole,
-  edge, dangling, crossing, short, or starved-thermal violations.
+- The project PCB contains the validated integration, subsequent ground
+  repairs, and a coordinated C4 +3V3/GND reroute, leaving **48 unconnected
+  items** without adding clearance, hole, edge, dangling, crossing, short, or
+  starved-thermal violations.
 
 ### Flight high-speed review — corrections required before release
 
@@ -116,8 +119,11 @@ high-speed route edits have been applied:
   C41.2 candidate was rejected after refill DRC exposed shorting, crossing, and
   solder-mask violations caused by endpoint-only spatial indexing; it was never
   promoted. Bounded C33.1/U1.123 and U1.115/U1.116 searches also found no short
-  legal +3V3 connection. These negative results require broader local rerouting,
-  not another repetition of the same via grids.
+  legal +3V3 connection. A later coordinated C4 +3V3 relocation freed a
+  1.768 mm C4.2–C3.2 GND link and closed one island without changing ordinary
+  signal routing, footprints, zones, or the In1 plane. The other negative
+  results require broader local rerouting, not another repetition of the same
+  via grids.
 - **USB:** reroute D+/D− as a symmetric, closely coupled F.Cu pair with short
   connector-side U10 shunt taps. D− currently reaches y=28.1436 and includes an
   11.649 mm horizontal detour; endpoint-path and ESD-branch asymmetry is severe.
@@ -170,11 +176,14 @@ timing certification. No reserved `SPI2_CS2`/`GPIO_ID_A` changes are proposed.
   is arranged by power, servo, logic, buzzer, and pyro function.
 - **The buzzer is on ribbon pin 46** (`GPIO_B`, on/off only, active buzzer), as
   recorded in `RIBBON_STANDARD.md` §3.4.
-- The project PCB retains the validated `BATT_PROTECTED` and Q9 ground repairs.
-  Six opens remain around U2/C12/L2/R9 and the local ground escapes; they must
-  be resolved or explicitly accepted before fabrication. The rejected
-  coordinated GND candidate's 0.075 mm pyro clearance and its shifted variant's
-  via-in-pad defect were not promoted.
+- The project PCB retains the validated `BATT_PROTECTED`, Q9 ground, and
+  coordinated R28/C11 ground repairs. The latter relocates a short EN33 branch
+  to free a 0.745 mm, 0.30 mm R28 GND link and a 0.50 mm through via; it does
+  not alter power, switching, or pyro copper. Five opens remain around
+  U2/C12/L2/R9 and the local ground escapes; they must be resolved or explicitly
+  accepted before fabrication. The rejected coordinated GND candidate's
+  0.075 mm pyro clearance and its shifted variant's via-in-pad defect were not
+  promoted.
 - A final coordinated battery experiment found that removing one PYRO_ARM_ON
   segment permits a 2.962 mm, 0.50 mm lower-battery path, but that path leaves no
   legal exact-endpoint restoration of the arm segment (4,791 reachable search
@@ -264,8 +273,8 @@ and 2, with the sourcing in `Power board servo + buzzer/SOURCING_v4.md`.
 
 ## The next work, in order
 
-1. Resolve or explicitly accept the flight board's 49 residual copper-island
-   connections and the power board's six residual connections. Preserve power
+1. Resolve or explicitly accept the flight board's 48 residual copper-island
+   connections and the power board's five residual connections. Preserve power
    widths and the no-via-in-pad rule. The measured power-board blockers require
    a broader coordinated reroute around U2/C12/L2/R9 or an explicit placement
    change; do not conceal them with long switching-node detours.
