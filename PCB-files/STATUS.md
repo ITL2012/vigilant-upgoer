@@ -38,20 +38,20 @@ plugs into either.
 
 ## Where each board stands
 
-Measured 2026-12-12 with `kicad-cli` 10.0.6, zone refill enabled, fresh XML
+Measured 2026-12-12–13 with `kicad-cli` 10.0.6, zone refill enabled, fresh XML
 netlists, direct `pcbnew` geometry checks, and per-layer SVG renders.
 
 **Integration state:** these measurements are from the three current project
 PCBs. The reviewed flight and power routing candidates, including coordinated
-C4, R28/EN33, and SW_B/GND/FB33 repairs, have been promoted; other additive and
-narrowly coordinated scratch repairs have not produced another valid
-improvement. The remaining unconnected items below are real limitations, not
-excluded warnings,
-so the flight and power boards are not manufacturing releases.
+C4, U1.69 VDD/GND, R28/EN33, and SW_B/GND/FB33 repairs, have been promoted;
+other additive and narrowly coordinated scratch repairs have not produced
+another valid improvement. The remaining unconnected items below are real
+limitations, not excluded warnings, so the flight and power boards are not
+manufacturing releases.
 
 | board | schematic ERC | project PCB DRC | tracks / vias | schematic ↔ PCB pad-net parity |
 |---|---|---|---|---|
-| **Flight controller v2** | **0 errors, 1 reviewed warning** (intentional USB-host ID grounding on U1 PM13) | **2 reviewed library warnings; 48 unconnected**; no other violations | **2,338 / 421** | **0 errors** (492 schematic nodes, 528 board pad keys) |
+| **Flight controller v2** | **0 errors, 1 reviewed warning** (intentional USB-host ID grounding on U1 PM13) | **2 reviewed library warnings; 47 unconnected**; no other violations | **2,345 / 421** | **0 errors** (492 schematic nodes, 528 board pad keys) |
 | **Daughterboard GPS + Wio-S3** | **0 errors, 0 warnings** | **0 violations; 0 unconnected** | **533 / 63** | **0 errors** (126 schematic nodes, 158 board pad keys) |
 | **Power board v4** | **0 errors, 0 warnings** | **3 reviewed library warnings; 4 unconnected**; no other violations | **794 / 117** | **0 errors** (255 schematic nodes, 275 board pad keys) |
 
@@ -61,7 +61,7 @@ power have **zero In1.Cu tracks**: the flight In1 layer remains a solid GND
 reference, and the power In1 layer remains pour-only.
 
 The flight board has no ordinary-signal opens; its residuals are **35 GND** and
-**13 +3V3** copper-island connections. The power board's residuals are **1 GND,
+**12 +3V3** copper-island connections. The power board's residuals are **1 GND,
 2 BATT_PROTECTED, and 1 +3V3_RAW**. A separate read-only review confirmed
 that all six original power residuals were required electrical connections, not
 disposable DRC artifacts. A coordinated EN33 relocation and R28 GND stitch closed
@@ -94,9 +94,9 @@ Power J24's incorrect resistor footprint content was corrected to the specified
   this configuration.
 - **X1 is a 16 MHz HSE crystal** on U1 PH0/PH1 with C43/C44 load capacitors.
 - The project PCB contains the validated integration, subsequent ground
-  repairs, and a coordinated C4 +3V3/GND reroute, leaving **48 unconnected
-  items** without adding clearance, hole, edge, dangling, crossing, short, or
-  starved-thermal violations.
+  repairs, and coordinated C4 and U1.69 +3V3/GND reroutes, leaving **47
+  unconnected items** without adding clearance, hole, edge, dangling, crossing,
+  short, or starved-thermal violations.
 
 ### Flight high-speed review — corrections required before release
 
@@ -105,7 +105,7 @@ the integrated candidate. They are not additional DRC violations, and no
 high-speed route edits have been applied:
 
 - **Ground/decoupling first:** U6.4 GND, U1 VSS42/VSS50/VSS132/VSS138, U1
-  VDD69/VDD133/VDD139, C31.1, and C7.2 are among the measured opens. Close these
+  VDD133/VDD139, C31.1, and C7.2 are among the measured opens. Close these
   before treating the affected interfaces as sound. The In1-zone/F.Cu-GND open is
   an island-level connectivity report, not evidence of a floating In1 plane: the
   saved In1 fill is one continuous 2,909.961 mm² polygon, and all 78 through GND
@@ -123,9 +123,11 @@ high-speed route edits have been applied:
   promoted. Bounded C33.1/U1.123 and U1.115/U1.116 searches also found no short
   legal +3V3 connection. A later coordinated C4 +3V3 relocation freed a
   1.768 mm C4.2–C3.2 GND link and closed one island without changing ordinary
-  signal routing, footprints, zones, or the In1 plane. The other negative
-  results require broader local rerouting, not another repetition of the same
-  via grids.
+  signal routing, footprints, zones, or the In1 plane. A subsequent U1.69 repair
+  added four 0.20 mm F.Cu +3V3 tracks and three 0.20 mm F.Cu GND tracks, joining
+  U1.69 to the R22.1 component while preserving C41.2/U1.70 and every prior
+  pad-to-pad connection; total opens fell to 47. The other negative results
+  require broader local rerouting, not another repetition of the same via grids.
 - **USB:** reroute D+/D− as a symmetric, closely coupled F.Cu pair with short
   connector-side U10 shunt taps. D− currently reaches y=28.1436 and includes an
   11.649 mm horizontal detour; endpoint-path and ESD-branch asymmetry is severe.
@@ -277,7 +279,7 @@ and 2, with the sourcing in `Power board servo + buzzer/SOURCING_v4.md`.
 
 ## The next work, in order
 
-1. Resolve or explicitly accept the flight board's 48 residual copper-island
+1. Resolve or explicitly accept the flight board's 47 residual copper-island
    connections and the power board's four residual connections. Preserve power
    widths and the no-via-in-pad rule. The measured power-board blockers require
    a broader coordinated reroute around U2/C12/L2/R9 or an explicit placement
