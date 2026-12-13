@@ -43,16 +43,17 @@ netlists, direct `pcbnew` geometry checks, and per-layer SVG renders.
 
 **Integration state:** these measurements are from the three current project
 PCBs. The reviewed flight and power routing candidates, including coordinated
-C4 and R28/EN33 repairs, have been promoted; other additive and narrowly
-coordinated scratch repairs have not produced another valid improvement. The
-remaining unconnected items below are real limitations, not excluded warnings,
+C4, R28/EN33, and SW_B/GND/FB33 repairs, have been promoted; other additive and
+narrowly coordinated scratch repairs have not produced another valid
+improvement. The remaining unconnected items below are real limitations, not
+excluded warnings,
 so the flight and power boards are not manufacturing releases.
 
 | board | schematic ERC | project PCB DRC | tracks / vias | schematic ↔ PCB pad-net parity |
 |---|---|---|---|---|
 | **Flight controller v2** | **0 errors, 1 reviewed warning** (intentional USB-host ID grounding on U1 PM13) | **2 reviewed library warnings; 48 unconnected**; no other violations | **2,338 / 421** | **0 errors** (492 schematic nodes, 528 board pad keys) |
 | **Daughterboard GPS + Wio-S3** | **0 errors, 0 warnings** | **0 violations; 0 unconnected** | **533 / 63** | **0 errors** (126 schematic nodes, 158 board pad keys) |
-| **Power board v4** | **0 errors, 0 warnings** | **3 reviewed library warnings; 5 unconnected**; no other violations | **788 / 115** | **0 errors** (255 schematic nodes, 275 board pad keys) |
+| **Power board v4** | **0 errors, 0 warnings** | **3 reviewed library warnings; 4 unconnected**; no other violations | **794 / 117** | **0 errors** (255 schematic nodes, 275 board pad keys) |
 
 All three boards were placed by functional block before routing. The validated
 project PCBs preserve footprint placements and pad-net assignments. Flight and
@@ -61,15 +62,16 @@ reference, and the power In1 layer remains pour-only.
 
 The flight board has no ordinary-signal opens; its residuals are **35 GND** and
 **13 +3V3** copper-island connections. The power board's residuals are **1 GND,
-2 BATT_PROTECTED, 1 +3V3_RAW, and 1 SW_B**. A separate read-only review confirmed
+2 BATT_PROTECTED, and 1 +3V3_RAW**. A separate read-only review confirmed
 that all six original power residuals were required electrical connections, not
 disposable DRC artifacts. A coordinated EN33 relocation and R28 GND stitch closed
-the R28/C11 island without changing power or pyro copper. Other exact-shape
-searches found no compliant additive repair. A minimal coordinated SW_B attempt
-also remained blocked by fixed U2 pads and PYRO_SENSE2 copper; a 0.025 mm
-BATT_PROTECTED search found no 0.50 mm escape from R9.1. Resolving the remaining
-residuals requires broader local rerouting or placement changes, not power-width
-narrowing or via-in-pad.
+the R28/C11 island without changing power or pyro copper. A later coordinated
+SW_B/GND/FB33 repair closed SW_B using a short two-layer connection, a local GND
+stitch, and small PYRO_SENSE2/FB33 jogs that preserve their endpoints, widths,
+and the pyro interlocks. Other exact-shape searches found no compliant additive
+repair. A 0.025 mm BATT_PROTECTED search found no 0.50 mm escape from R9.1.
+Resolving the remaining residuals requires broader local rerouting or placement
+changes, not power-width narrowing or via-in-pad.
 
 The remaining `lib_footprint_mismatch` warnings are reviewed customizations:
 flight J1/J2 and power U2/J21 have cosmetic silk/fab decluttering; power U1
@@ -176,10 +178,12 @@ timing certification. No reserved `SPI2_CS2`/`GPIO_ID_A` changes are proposed.
   is arranged by power, servo, logic, buzzer, and pyro function.
 - **The buzzer is on ribbon pin 46** (`GPIO_B`, on/off only, active buzzer), as
   recorded in `RIBBON_STANDARD.md` §3.4.
-- The project PCB retains the validated `BATT_PROTECTED`, Q9 ground, and
-  coordinated R28/C11 ground repairs. The latter relocates a short EN33 branch
-  to free a 0.745 mm, 0.30 mm R28 GND link and a 0.50 mm through via; it does
-  not alter power, switching, or pyro copper. Five opens remain around
+- The project PCB retains the validated `BATT_PROTECTED`, Q9 ground,
+  coordinated R28/C11 ground, and SW_B repairs. The R28/C11 repair relocates a
+  short EN33 branch to free a 0.745 mm, 0.30 mm R28 GND link and a 0.50 mm
+  through via. The SW_B repair connects U2.9 to L2.2 through one 0.60/0.30 mm
+  via, adds a Q6.2 GND stitch, and locally reroutes PYRO_SENSE2 and FB33 with
+  their original endpoints and 0.25 mm widths. Four opens remain around
   U2/C12/L2/R9 and the local ground escapes; they must be resolved or explicitly
   accepted before fabrication. The rejected coordinated GND candidate's
   0.075 mm pyro clearance and its shifted variant's via-in-pad defect were not
@@ -274,7 +278,7 @@ and 2, with the sourcing in `Power board servo + buzzer/SOURCING_v4.md`.
 ## The next work, in order
 
 1. Resolve or explicitly accept the flight board's 48 residual copper-island
-   connections and the power board's five residual connections. Preserve power
+   connections and the power board's four residual connections. Preserve power
    widths and the no-via-in-pad rule. The measured power-board blockers require
    a broader coordinated reroute around U2/C12/L2/R9 or an explicit placement
    change; do not conceal them with long switching-node detours.
