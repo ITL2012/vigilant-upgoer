@@ -19502,6 +19502,22 @@
 		(uuid "b2ee7300-f59d-4905-89bc-2f39e77b8f97")
 	)
 	(segment
+		(start 47.725 24.75)
+		(end 48.425 24.45)
+		(width 0.3)
+		(layer "B.Cu")
+		(net "GND")
+		(uuid "ba33ad56-da8d-4016-a488-6c8b4cbf1f19")
+	)
+	(via blind
+		(at 48.425 24.45)
+		(size 0.5)
+		(drill 0.3)
+		(layers "In1.Cu" "B.Cu")
+		(net "GND")
+		(uuid "a8723b51-80e7-4bc1-ac15-aa6e67287873")
+	)
+	(segment
 		(start 44.8 46.4375)
 		(end 44.8 45.2418)
 		(width 0.25)
