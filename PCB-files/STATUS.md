@@ -43,8 +43,8 @@ netlists, direct `pcbnew` geometry checks, and per-layer SVG renders.
 
 **Integration state:** these measurements are from the three current project
 PCBs. The reviewed flight and power routing candidates, including coordinated
-C4, U1.69 VDD/GND, R28/EN33, SW_B/GND/FB33, L2/+3V3_RAW, and C12/GND repairs,
-have been promoted;
+C4, U1.69 VDD/GND, R28/EN33, SW_B/GND/FB33, L2/+3V3_RAW, C12/GND, and
+R9/BATT_PROTECTED repairs, have been promoted;
 other additive and narrowly coordinated scratch repairs have not produced
 another valid improvement. The remaining unconnected items below are real
 limitations, not excluded warnings, so the flight and power boards are not
@@ -54,7 +54,7 @@ manufacturing releases.
 |---|---|---|---|---|
 | **Flight controller v2** | **0 errors, 1 reviewed warning** (intentional USB-host ID grounding on U1 PM13) | **2 reviewed library warnings; 47 unconnected**; no other violations | **2,345 / 421** | **0 errors** (492 schematic nodes, 528 board pad keys) |
 | **Daughterboard GPS + Wio-S3** | **0 errors, 0 warnings** | **0 violations; 0 unconnected** | **533 / 63** | **0 errors** (126 schematic nodes, 158 board pad keys) |
-| **Power board v4** | **0 errors, 0 warnings** | **3 reviewed library warnings; 2 unconnected**; no other violations | **801 / 119** | **0 errors** (255 schematic nodes, 275 board pad keys) |
+| **Power board v4** | **0 errors, 0 warnings** | **3 reviewed library warnings; 1 unconnected**; no other violations | **804 / 121** | **0 errors** (255 schematic nodes, 275 board pad keys) |
 
 All three boards were placed by functional block before routing. The validated
 project PCBs retain their reviewed functional-block placements and pad-net
@@ -64,16 +64,16 @@ footprints. Flight and power have **zero In1.Cu tracks**: the flight In1 layer
 remains a solid GND reference, and the power In1 layer remains pour-only.
 
 The flight board has no ordinary-signal opens; its residuals are **35 GND** and
-**12 +3V3** copper-island connections. The power board's residuals are **2
-BATT_PROTECTED** connections. A separate read-only review confirmed
+**12 +3V3** copper-island connections. The power board has **1 BATT_PROTECTED**
+residual connection. A separate read-only review confirmed
 that all six original power residuals were required electrical connections, not
 disposable DRC artifacts. A coordinated EN33 relocation and R28 GND stitch closed
 the R28/C11 island without changing power or pyro copper. A later coordinated
 SW_B/GND/FB33 repair closed SW_B using a short two-layer connection, a local GND
 stitch, and small PYRO_SENSE2/FB33 jogs that preserve their endpoints, widths,
-and the pyro interlocks. Other exact-shape searches found no compliant additive
-repair. A 0.025 mm BATT_PROTECTED search found no 0.50 mm escape from R9.1.
-Resolving the remaining residuals requires broader local rerouting or placement
+and the pyro interlocks. An early 0.025 mm direct-route search found no 0.50 mm
+escape from R9.1; the later validated repair uses blind vias and an In2.Cu link.
+Resolving the remaining residual requires broader local rerouting or placement
 changes, not power-width narrowing or via-in-pad.
 
 The remaining `lib_footprint_mismatch` warnings are reviewed customizations:
@@ -201,13 +201,19 @@ timing certification. No reserved `SPI2_CS2`/`GPIO_ID_A` changes are proposed.
   terminate inside the moved L2 pads. The C12 GND repair adds one 0.30 mm B.Cu
   track, 0.761577 mm long, from C12.2 to a 0.50/0.30 mm blind In1.Cu–B.Cu via
   at (48.425,24.45). It joins C12.2 to the 80-pad GND component without
-  removing or modifying existing copper, moving footprints, changing zones or
-  the outline, adding via-in-pad contact, or adding an In1.Cu track. Two opens
-  remain: both BATT_PROTECTED connections at R9.1. Fabrication outputs and
-  vendor capability must explicitly support the blind via span before release,
-  and the remaining opens must be resolved or explicitly accepted. The rejected
-  coordinated GND candidate's 0.075 mm pyro clearance and its shifted variant's
-  via-in-pad defect were not promoted.
+  removing or modifying existing copper, moving footprints, changing zone
+  definitions or the outline, adding via-in-pad contact, or adding an In1.Cu
+  track. The lower BATT_PROTECTED repair adds 0.50 mm F.Cu escapes from R9.1 at
+  (49.75,26.075) to (49.0,26.525) and from the Q8 island at (47.5,28.25) to
+  (47.1,27.175), joined by a 2.008109 mm, 0.50 mm In2.Cu link. Two 0.50/0.30 mm
+  blind F.Cu–In2.Cu vias join R9.1 to the 12-pad lower battery component; total
+  added track length is 4.029758 mm, with no removed copper, footprint moves,
+  or zone-definition changes. One open remains between R9.1 and the upper U2
+  BATT_PROTECTED island. Fabrication outputs and vendor capability must
+  explicitly support both blind spans, F.Cu–In2.Cu and In1.Cu–B.Cu, before
+  release, and the remaining open must be resolved or explicitly accepted. The
+  rejected coordinated GND candidate's 0.075 mm pyro clearance and its shifted
+  variant's via-in-pad defect were not promoted.
 - A final coordinated battery experiment found that removing one PYRO_ARM_ON
   segment permits a 2.962 mm, 0.50 mm lower-battery path, but that path leaves no
   legal exact-endpoint restoration of the arm segment (4,791 reachable search
@@ -298,11 +304,12 @@ and 2, with the sourcing in `Power board servo + buzzer/SOURCING_v4.md`.
 ## The next work, in order
 
 1. Resolve or explicitly accept the flight board's 47 residual copper-island
-   connections and the power board's two residual connections. Preserve power
-   widths and the no-via-in-pad rule. The measured power-board blockers require
-   further coordinated rerouting around R9 or validated local placement changes;
-   do not conceal them with long switching-node detours. Confirm vendor support
-   for the C12 repair's blind In1.Cu–B.Cu via before fabrication.
+   connections and the power board's remaining BATT_PROTECTED connection.
+   Preserve power widths and the no-via-in-pad rule. The measured power-board
+   blocker requires further coordinated rerouting around R9/U2 or validated
+   local placement changes; do not conceal it with long switching-node detours.
+   Confirm vendor support for both blind spans, F.Cu–In2.Cu and In1.Cu–B.Cu,
+   before fabrication.
 2. Correct the daughterboard's confirmed `GNSS_RF_IN` defect as a short F.Cu
    coplanar launch using the real manufacturer stackup and u-blox/Hirose
    guidance. Add a continuous reference, local GND fence/return vias, and keep
