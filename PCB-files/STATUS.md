@@ -214,11 +214,17 @@ timing certification. No reserved `SPI2_CS2`/`GPIO_ID_A` changes are proposed.
   release, and the remaining open must be resolved or explicitly accepted. The
   rejected coordinated GND candidate's 0.075 mm pyro clearance and its shifted
   variant's via-in-pad defect were not promoted.
-- A final coordinated battery experiment found that removing one PYRO_ARM_ON
-  segment permits a 2.962 mm, 0.50 mm lower-battery path, but that path leaves no
-  legal exact-endpoint restoration of the arm segment (4,791 reachable search
-  nodes exhausted). No edit was saved. Resolving this block requires a broader
-  topology review that preserves the pyro interlocks and switching loops.
+- A coordinated battery experiment found that removing one PYRO_ARM_ON segment
+  permits a 2.962 mm, 0.50 mm lower-battery path, but that path leaves no legal
+  exact-endpoint restoration of the arm segment (4,791 reachable search nodes
+  exhausted). No edit was saved. A later bounded B.Cu experiment tested Q8/U2
+  through-via access with coordinated PYRO_ARM_MCU and VAUX33 restoration. The
+  northern and southern access screens found 5/73 and 11/78 exact collisions;
+  local 0.025 mm searches at six U2 sites naturally exhausted VAUX33 restoration
+  after 1,512-1,581 expansions per site, with no legal merged plan. No candidate
+  or tracked PCB edit resulted. These are bounded negative results, not proof
+  that no route exists; any further repair requires a distinct topology review
+  that preserves the pyro interlocks and switching loops.
 
 ---
 
