@@ -63,28 +63,22 @@
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)
 			)
-			(layer "dielectric 2"
+			(layer "In1.Cu"
 				(type "copper")
 				(thickness 0.035)
-				(material "FR4")
-				(epsilon_r 4.5)
-				(loss_tangent 0.02)
 			)
-			(layer "dielectric 3"
+			(layer "dielectric 2"
 				(type "core")
 				(thickness 0.72)
 				(material "FR4")
 				(epsilon_r 4.5)
 				(loss_tangent 0.02)
 			)
-			(layer "dielectric 4"
+			(layer "In2.Cu"
 				(type "copper")
 				(thickness 0.035)
-				(material "FR4")
-				(epsilon_r 4.5)
-				(loss_tangent 0.02)
 			)
-			(layer "dielectric 5"
+			(layer "dielectric 3"
 				(type "prepreg")
 				(thickness 0.36)
 				(material "FR4")

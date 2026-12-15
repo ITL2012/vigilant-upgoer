@@ -38,7 +38,7 @@ plugs into either.
 
 ## Where each board stands
 
-Measured 2026-12-12–14 with `kicad-cli` 10.0.6, zone refill enabled, fresh XML
+Measured 2026-12-12–15 with `kicad-cli` 10.0.6, zone refill enabled, fresh XML
 netlists, direct `pcbnew` geometry checks, and per-layer SVG renders.
 
 **Integration state:** these measurements are from the three current project
@@ -178,6 +178,11 @@ timing certification. No reserved `SPI2_CS2`/`GPIO_ID_A` changes are proposed.
   fence required by `DESIGN.md` §§2 and 4. Re-route it from the actual fab
   stackup and vendor launch guidance, preserve J2's keepout, and repeat DRC and
   return-path review before fabrication.
+- The PCB setup now matches its two-layer, 1.6 mm design: F.Cu/B.Cu with one
+  1.51 mm FR4 core. This removes phantom inner-copper labels from the stackup
+  metadata only; routing, placements, zones, connectivity, and clean DRC/parity
+  are unchanged. It is not a vendor-specific impedance stackup and does not
+  close the RF-signoff requirement above.
 
 ## Power board
 
@@ -221,10 +226,18 @@ timing certification. No reserved `SPI2_CS2`/`GPIO_ID_A` changes are proposed.
   through-via access with coordinated PYRO_ARM_MCU and VAUX33 restoration. The
   northern and southern access screens found 5/73 and 11/78 exact collisions;
   local 0.025 mm searches at six U2 sites naturally exhausted VAUX33 restoration
-  after 1,512-1,581 expansions per site, with no legal merged plan. No candidate
-  or tracked PCB edit resulted. These are bounded negative results, not proof
-  that no route exists; any further repair requires a distinct topology review
-  that preserves the pyro interlocks and switching loops.
+  after 1,512-1,581 expansions per site, with no legal merged plan. A separate
+  alternate-source review tested R30.1's eastern F.Cu escape to U2 on 0.05 and
+  0.025 mm grids; three naturally exhausted searches totaled 15,360 expansions
+  with no path. No candidate or tracked PCB edit resulted from either search.
+  These are bounded negative results, not proof that no route exists; any
+  further repair requires a distinct topology review that preserves the pyro
+  interlocks and switching loops.
+- The four-layer setup now names In1.Cu and In2.Cu explicitly, matching the
+  actual copper layer list and the flight board's stackup. This metadata-only
+  correction leaves all routing, placements, zones, connectivity, and DRC
+  results unchanged. Fabrication outputs and vendor capability must still
+  explicitly support both blind spans, F.Cu–In2.Cu and In1.Cu–B.Cu.
 
 ---
 
