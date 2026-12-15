@@ -160,7 +160,12 @@ not connected on a given board. Verified per board from each schematic's exporte
 |---|---|---|
 | **Flight controller v2** | all 50 (it is the hub) | none |
 | **Daughterboard GPS + Wio-S3** | GND 1, 6, 9, 11, 14, 17, 20, 25, 30, 41, 44, 50 · power 2–5 (in) · **26, 27, 28, 29** (USART3 + WIO_RST/BOOT) · **33** (PWM1 → Wio) · and to its 2×10 spare header: 7, 8, 10, 12, 13, 15, 16, 18, 19, 21, 22, 23, 24, 31, 32 | **34, 35, 36, 37, 38, 39, 40, 42, 43, 45, 46, 47, 48, 49** — 14 conductors |
-| **Power board (v4)** | GND 1, 6, 9, 11, 14, 17, 20, 25, 30, 41, 44, 50 · **power 2–5 (OUT — this board drives them)** · 18, 19 (I2C1 to its DAC and pull-ups) · **33–40** (the eight servo signals) · **45** (`SERVO_EN`) · **46** (`BUZZ_PWM`) | 7, 8, 10, 12, 13, 15, 16, 21, 22, 23, 24, 26, 27, 28, 29, 31, 32, 42, 43, 47, 48, 49 — 22 conductors |
+| **Power board (v4)** | GND 1, 6, 9, 11, 14, 17, 20, 25, 30, 41, 44, 50 · **power 2–5 (OUT — this board drives them)** · 18, 19 (I2C1 to its DAC and pull-ups) · **33–40** (the eight servo signals) · **42** (`PYRO_ARM_MCU`) · **43** (`FIRE3_MCU`) · **45** (`SERVO_EN`) · **46** (`BUZZ_PWM`) · **47** (`FIRE1_MCU`) · **48** (`FIRE2_MCU`) | 7, 8, 10, 12, 13, 15, 16, 21, 22, 23, 24, 26, 27, 28, 29, 31, 32, 49 — 18 conductors |
+
+A fresh netlist readback on 2026-12-15 found zero pin-map mismatches: flight J1
+and J2 are identical on all 50 pins, and daughterboard J1 and power J7 match the
+table above. On the power board, `SERVO_EN` and `BUZZ_PWM` are the local
+functions of the nets named `GPIO_A` and `GPIO_B`.
 
 **Pins 2–5 are an OUTPUT on exactly one board.** The power board drives them; every other board
 takes them as an input. That asymmetry is the single most important thing in this document — getting
