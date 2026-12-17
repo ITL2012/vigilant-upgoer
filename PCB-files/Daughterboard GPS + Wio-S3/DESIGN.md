@@ -40,6 +40,18 @@ Per the project rules, **no PWM pin is ever used as a ground**.
   two signal vias, 14.308 mm on B.Cu, and incomplete opposite-layer GND coverage.
   Re-route and verify the launch against the real fab stackup before fabrication;
   see `../STATUS.md`.
+  The controlling references are u-blox `UBX-20053088` R05 (2026-04-28),
+  section 4.4, and Hirose's U.FL Series Catalog (2025-08-01), receptacle page 12.
+  u-blox requires a 50 ohm coplanar waveguide with ground on the second layer,
+  solid GND beneath all RF parts, the shortest practical route, and GND vias
+  filling the surrounding plane. Keep digital currents and circuits out of the
+  RF area, terminate plane stubs with vias, and review the specified 5 mm RF
+  separation requirement. Hirose's recommended mounting pattern and its
+  no-conductive-traces area govern J2; retain and verify `top_keepout` during
+  the correction. The saved 1.51 mm FR4 / Er 4.5 / 35 um copper stackup is
+  nominal metadata, not a manufacturer-qualified impedance stackup: obtain
+  the fabricator's dielectric, copper, plating, and solder-mask data before
+  fixing the final CPWG width and gap or claiming 50 ohm compliance.
 - Backup supply: V_BCKP pin -> 100 nF to GND (or to a small supercap if the
   backup time matters). Datasheet says leave open if unused; we tie it to a
   100 nF. **It does not keep time across a power cycle**: the bridging time is
