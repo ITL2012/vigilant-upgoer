@@ -230,6 +230,18 @@ timing certification. No reserved `SPI2_CS2`/`GPIO_ID_A` changes are proposed.
   alternate-source review tested R30.1's eastern F.Cu escape to U2 on 0.05 and
   0.025 mm grids; three naturally exhausted searches totaled 15,360 expansions
   with no path. No candidate or tracked PCB edit resulted from either search.
+  Two later placement probes were also rejected in scratch. Rotating R9 from
+  90° to 0° at (49.75,25.25), with local BATT_PROTECTED/EN33 restoration,
+  produced 10 exact collisions including via-in-pad; refill DRC found 20
+  violations (seven foreign-net shorts) and retained one open. Relocating R30
+  to (52.75,19.35) at -90° and probing new F.Cu battery/arm corridors produced
+  11 refill-DRC violations, including two SW_A/BATT_PROTECTED shorts, pyro
+  crossings, 0.1358 mm clearance against the 0.1500 mm requirement, and a
+  dangling battery via, with one open. Removing the original R30 branch also
+  meant it no longer bridged U2 to the lower R9/Q8 battery component. Neither
+  probe edited the tracked PCB. Fresh real-board refill DRC remains three
+  reviewed library warnings and one BATT_PROTECTED open; fresh normalized XML
+  parity remains zero errors across 255 schematic nodes and 275 board pad keys.
   These are bounded negative results, not proof that no route exists; any
   further repair requires a distinct topology review that preserves the pyro
   interlocks and switching loops.
